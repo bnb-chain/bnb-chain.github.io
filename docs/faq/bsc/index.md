@@ -17,3 +17,5 @@ title: "BSC FAQs"
 - [Request for offline full block and transaction data](../request-for-offline-full-block-and-transaction-data.md)
 - [Which reth-bsc version should node operators use?](../which-reth-bsc-version-should-node-operators-use.md)
 - [Where can I find the current BSC MEV Sentry release and configure gRPC?](../where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc.md)
+- [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](../how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
+- [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](../mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)

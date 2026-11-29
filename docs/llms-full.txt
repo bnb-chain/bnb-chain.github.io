@@ -1606,10 +1606,16 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [Request for offline full block and transaction data](../request-for-offline-full-block-and-transaction-data.md)
 - [Which reth-bsc version should node operators use?](../which-reth-bsc-version-should-node-operators-use.md)
 - [Where can I find the current BSC MEV Sentry release and configure gRPC?](../where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc.md)
+- [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](../how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
+- [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](../mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)
 ## Frequently Asked Questions
 > Source: https://docs.bnbchain.org/faq/
 
 # Frequently Asked Questions
+
+## General FAQs
+
+- [Does BNB Chain Studio support paid B402 selling for Altana?](./does-bnb-chain-studio-support-paid-b402-selling-for-altana.md)
 
 ## BSC
 
@@ -1624,6 +1630,8 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [Request for offline full block and transaction data](./request-for-offline-full-block-and-transaction-data.md)
 - [Which reth-bsc version should node operators use?](./which-reth-bsc-version-should-node-operators-use.md)
 - [Where can I find the current BSC MEV Sentry release and configure gRPC?](./where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc.md)
+- [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](./how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
+- [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](./mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)
 ## How do I update my validator node's profile name, logo, and contact information? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/
 
@@ -1948,6 +1956,67 @@ Check the [BSC MEV Sentry releases](https://github.com/bnb-chain/bsc-mev-sentry/
 Version 1.8.1 adds gRPC forwarding for BEP-675 `SendBidBlock` between the builder, MEV Sentry and validator. The existing JSON-RPC APIs remain supported. To enable gRPC, configure `GRPCListenAddr` for the sentry endpoint and `GRPCURL` for each target validator, as described in the [v1.8.1 release notes](https://github.com/bnb-chain/bsc-mev-sentry/releases/tag/v1.8.1).
 
 Refer to the current [bsc-mev-info validator configuration](https://github.com/bnb-chain/bsc-mev-info) for public endpoint examples. Do not include a private host in public configuration. Test your configuration after updating it.
+
+---
+
+Applies to: BSC MEV Sentry
+
+## Does BNB Chain Studio support paid B402 selling for Altana? - FAQs
+> Source: https://docs.bnbchain.org/faq/does-bnb-chain-studio-support-paid-b402-selling-for-altana/
+
+### Does BNB Chain Studio support paid B402 selling for Altana?
+
+### Answer
+Yes. The selling guide bundled with studio-cli 0.0.16 lists `altana` as a supported PAID B402 payout wallet, alongside `evm-local`, `twak`, and `turnkey`.
+
+Payout goes to the configured `pay_to`, or otherwise to `[wallet].address`. Register B402 merchant credentials for that exact payout address. FREE x402 bypasses B402 and has no payout.
+
+This describes receiving seller payouts. Buyer payment compatibility depends separately on the network, asset, method and wallet; payout support does not imply every buyer payment flow is supported.
+
+### Reference
+- [studio-cli 0.0.16 selling guide](https://app.unpkg.com/@bnbagent/studio-cli@0.0.16/files/skills/references/bnbagent-studio-selling-via-b402.md#L219)
+
+---
+
+Applies to: studio-cli 0.0.16 documentation
+
+## How should builders investigate MEV endpoint timeouts or HTTP 403 responses? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/
+
+### How should builders investigate MEV endpoint timeouts or HTTP 403 responses?
+
+### Problem
+A builder may encounter gRPC bidblock timeouts or HTTP 403 responses from a validator endpoint. A timeout or a failure near a particular payload size does not establish the cause.
+
+### What to check
+Record the endpoint, protocol, method, timestamp, payload size, response status and error text. Compare small and larger requests and ask the endpoint operator to correlate them with proxy, load-balancer, firewall and Sentry logs. Confirm the matching rule or configuration before changing it. Do not broadly bypass security rules based only on a suspected size boundary.
+
+Test JSON-RPC and gRPC separately: recovery of one does not prove the other has recovered. In the source incident, JSON-RPC recovery was confirmed while gRPC remained unavailable; the precise cause of the reported 8,192-byte HTTP 403 boundary was not confirmed.
+
+Use an alternative protocol only when the endpoint operator confirms it is supported for the required method.
+
+---
+
+Applies to: BSC MEV Builders and Validators
+
+## MEV builders encounter "validator hostname not found" error when sending bids via gRPC - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/
+
+### MEV builders encounter "validator hostname not found" error when sending bids via gRPC
+
+### Problem
+A builder receives `validator hostname not found` from MEV Sentry. A successful health check or HTTP 200 response alone does not prove bid submission works.
+
+### Routing checks
+1. Read the Sentry `validator not found` log and identify the hostname actually used for lookup. Confirm the running instance loaded the intended configuration and that the corresponding `[[Validators]]` entry has the matching `PublicHostName`. Apply configuration changes using the operator's normal restart procedure.
+2. For gRPC `SendBidBlock`, send the intended validator hostname in the request body's `validator_host_name`. The current Sentry implementation requires this field and uses it to select the validator; forwarding an HTTP Host header does not replace it.
+3. For JSON-RPC requests that rely on HTTP Host routing, check whether the proxy preserves the external hostname. Keep the upstream connection address separate from the public routing hostname.
+4. Investigate connection-refused, malformed RLP, firewall blocks and timeouts separately, using the corresponding logs. A hostname error does not justify disabling WAF rules. Retest the actual bid submission after changes.
+
+### References
+- [gRPC request routing](https://github.com/bnb-chain/bsc-mev-sentry/blob/main/service/grpc.go)
+- [Validator lookup](https://github.com/bnb-chain/bsc-mev-sentry/blob/main/service/sentry.go)
+- [Configuration example](https://github.com/bnb-chain/bsc-mev-sentry/blob/main/configs/config-example.toml)
 
 ---
 
