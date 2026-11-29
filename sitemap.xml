@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-11-23</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -961,8 +961,20 @@
          <lastmod>2026-10-19</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/does-bnb-chain-studio-support-paid-b402-selling-for-altana/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/</loc>
          <lastmod>2026-10-28</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/</loc>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/prop-amm-and-relayer-benefits-for-trading/</loc>
@@ -998,7 +1010,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-11-23</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
