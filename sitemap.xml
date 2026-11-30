@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -959,6 +959,10 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc-validator-node-fails-to-start-with-missing-ancient-data-file-when-using-prun/</loc>
          <lastmod>2026-10-19</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun/</loc>
+         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/does-bnb-chain-studio-support-paid-b402-selling-for-altana/</loc>
@@ -1010,7 +1014,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-11-29</lastmod>
+         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
