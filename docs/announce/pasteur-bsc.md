@@ -27,6 +27,10 @@ There are 3 BEPs in Pasteur, as listed in [BEP-673: Hardfork Meta-Pasteur](https
 
 - BEP-675 does not require a hard fork by itself. The validator-side `SendBidBlock` path is only enabled after Pasteur activates, giving builders time to integrate before it is turned on via RPC.
 
+## Legacy Beacon Chain bridge
+
+The legacy bridge between Beacon Chain and BSC was retired in November 2024 as part of the [Beacon Chain Final Sunset](final-sunset-bc-mainnet.md). A `deprecated` response from the legacy relay contract is expected and is not a Pasteur regression. The [historical replay fixes](https://github.com/bnb-chain/reth-bsc/issues/625#issuecomment-6788468146) do not restore the bridge.
+
 ## Upgrade Notice
 
 Before upgrading, review the following deprecated flags and config fields and confirm their removal has no impact on your node:
