@@ -17,7 +17,7 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 | Use Access Tooling  | Wallet                | [Binance Web3 Wallet](https://www.binance.com/en/web3wallet), [Metamask](https://metamask.io/), [TrustWallet](https://trustwallet.com/), [Particle Network](https://wallet.particle.network/), [Gem Wallet](https://gemwallet.com/), [OKX Wallet](https://www.okx.com/nl/web3), [MathWallet](https://mathwallet.org/en-us/),  [Sequence.build](https://sequence.build/landing), [Avatar](https://avatarwallet.io/), [Openfort](https://openfort.xyz) |
 |                     | Bridges               | [opBNB Bridge](https://opbnb-bridge.bnbchain.org/deposit),[PolyHedra](https://zkbridge.com/), [rhino.fi](https://app.rhino.fi/bridge?token=BNB&chainOut=OPBNB&chain=BINANCE)                                                                                                                                                                                                                                       |
 |                     | dApp Store            | [dApp Bay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                                                                                                                       |
-| Oracles             | Price Feeds, VRF      | [Binance Oracle](https://oracle.binance.com/), [Supra](https://supraoracles.com/)                                                                                                                                                                                                                                                                                                                                  |
+| Oracles             | Price Feeds           | [Supra](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks), [Oracle migration guidance](#oracle) |
 | Storage             | Decentralized Storage | [BNB Greenfield](https://greenfield.bnbchain.org/en)                                                                                                                                                                                                                                                                                                                                                               |
 | Security            |                       | [AvengerDAO](https://www.avengerdao.org/)                                                                                                                                                                                                                                                                                                                                                                          |
 | Account Abstraction |                       | [Particle Network](https://wallet.particle.network/), [Biconomy](https://docs.biconomy.io/supportedchains/), [CyberConnect](https://cyberconnect.me/), [Openfort](https://openfort.xyz)                                                                                                                                                                                                                                                                |
@@ -79,13 +79,15 @@ Essential component as the BNB Chain moves towards decentralization. [XDao](http
 
 ## Oracle
 
-[Binance Oracle](https://oracle.binance.com/docs/) has started supporting opBNB since Day1. Feel free to reach Binance Oracle for product support and demo.
+[Supra's pull oracle network list](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks) documents opBNB Mainnet price feeds. Refer to it for current contract addresses.
+
+For projects migrating to [Atlas Oracle](https://docs.atlasoracle.io/), follow the [official transition guidance](https://www.binance.com/en/academy/articles/what-is-binance-oracle) and confirm current opBNB deployment details with the Atlas team before integrating.
 
 # For Game/Social Media
 
 ## VRF
 
-[Binance Oracle](https://oracle.binance.com/docs/vrf/overview) has support for opBNB VRF. Feel free to reach Binance Oracle for product support and demo. 
+Before integrating a VRF provider, confirm that it documents a deployment on the opBNB mainnet or testnet you use. Price feed support and BSC deployments do not establish opBNB VRF support. For BSC deployments, see [VRF on BNB Smart Chain](../../bnb-smart-chain/developers/vrf.md).
 
 ## NFT Marketplace & Minting
 
