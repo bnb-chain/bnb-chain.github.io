@@ -252,9 +252,6 @@ Supra charges callback transaction gas plus a service fee of **30% of that gas c
 ## Test an integration
 
 Get tBNB from the [BSC testnet faucet](./faucet.md), fund the provider subscription, and register your consumer contract. Submit a randomness request and confirm that the matching callback succeeds and stores the random result in your consumer before moving to mainnet. A deployed contract or a successful request transaction alone does not confirm that randomness was delivered.
-
----
-
 ## JSON-RPC-Endpoint
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/
 
