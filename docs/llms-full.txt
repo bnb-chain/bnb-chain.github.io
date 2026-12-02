@@ -2070,6 +2070,7 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 # Summary 
 
 
+
 | Categories          | Sub Categories        | Infrastructure and Toolings                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------------- | --------------------- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | DAO Governance      | DAO Governance        | [XDao](https://www.xdao.app/204),[Snapshot](https://snapshot.org/#/?filter=networks&q=opbnb)                                                                                                                                                                                                                                                                                                                       |
@@ -2087,7 +2088,6 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 | Data Analytics      |                       | [DefiLlama](https://defillama.com/chain/opBNB), [CoinGecko](https://www.coingecko.com/en/chains/opbnb), [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                |
 | Indexing            |                       | NodeReal’s opBNB Graph QL                                                                                                                                                                                                                                                                                                                                                                                          |
 | NFT                 | NFT Marketplace       | [Element’s NFT Marketplace](https://element.market/opbnb)
-
 ## Quick Guide
 > Source: https://docs.bnbchain.org/bnb-opbnb/developers/quick-guide/
 
@@ -2171,7 +2171,6 @@ You can refer to the [sending data between L1 and L2](https://docs.optimism.io/b
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb) 
 
 For more tools and details, you can refer to [this doc](./developer-tools.md).
-
 ## Build on opBNB FAQs
 > Source: https://docs.bnbchain.org/bnb-opbnb/faq/build-on-opbnb-faqs/
 
@@ -2253,7 +2252,6 @@ To form _data argument we need:
 1. Function name.
 2. Owner address + argument1 + argument2 + etc. Then copy "Encoded data", add "0x" at the beginning of the text and past it as _data (Bytes) argument. For details, please refer to [openzeppelin docs](https://forum.openzeppelin.com/t/how-to-verify-upgradeable-contract-on-opbnb-testnet-by-hardhat/39495/6?u=serghd). An easier way is to look at the input data of the creation transaction for your proxy: https://testnet.opbnbscan.com/tx/0xa287b0b69472cb4961c528b16e799136a520f700b5407595314c3cdd0a21f8d6?tab=overview 
 3. You can see that the encoded constructor arguments are at the last portion of the bytecode.
-
 ## Quick Guide
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/
 
@@ -2331,7 +2329,6 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/bnb-smart-chain)
 
 For more tools and details, you can refer to [BSC Dev Tools](https://www.bnbchain.org/en/dev-tools).
-
 ## VRF on BNB Smart Chain
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/
 
