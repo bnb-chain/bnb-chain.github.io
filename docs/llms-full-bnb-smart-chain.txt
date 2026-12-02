@@ -173,6 +173,10 @@ For the mainnet, you can withdraw tokens directly from a centralized exchange (C
 Interacting with BSC requires sending requests to specific JSON-RPC API methods. BSC's APIs are compatible with Geth.
 - [JSON-RPC API](json_rpc/json-rpc-endpoint.md)
 
+## Official Developer Kit
+
+Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../developer-kit/).
+
 ## Developer Tools
 - Explorer
     - [NodeReal BSC Scan](https://bsctrace.com/)
@@ -215,11 +219,6 @@ Interacting with BSC requires sending requests to specific JSON-RPC API methods.
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/bnb-smart-chain)
 
 For more tools and details, you can refer to [BSC Dev Tools](https://www.bnbchain.org/en/dev-tools).
-
----
-
----
-
 ## VRF on BNB Smart Chain
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/
 
