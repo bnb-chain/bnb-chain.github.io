@@ -60,7 +60,7 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [Sequence.build](https://sequence.build/landing)
     - [Avatar](https://avatarwallet.io/)
 - Oracle
-    - [Binance Oracle](https://oracle.binance.com/docs/)
+    - [Atlas Oracle (price feeds)](https://docs.atlasoracle.io/)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)

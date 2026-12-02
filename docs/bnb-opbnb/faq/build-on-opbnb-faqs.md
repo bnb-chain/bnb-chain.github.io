@@ -44,9 +44,7 @@ We want to clarify that there is NO airdrop planned for opBNB as of now. Please 
 
 ### What oracles and VRF does opBNB support?
 
-opBNB is a permissionless chain that allows any VRF and oracle services to be integrated. The
-first two services that have been launched on opBNB are Binance Oracle and Polythera, which
-provide reliable and secure data feeds for smart contracts.
+See the [oracle providers and Atlas migration guidance](../developers/developer-tools.md#oracle) for price feeds and the [VRF guidance](../developers/developer-tools.md#vrf) for randomness integrations. Confirm that your provider documents a deployment on the opBNB network you use; price-feed support and BSC deployments do not establish opBNB VRF support.
 
 ### What to do if there is trouble verifying smart contract with all available methods using the <https://opbnbscan.com/verifyContract>
 
