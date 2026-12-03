@@ -97,6 +97,7 @@ nav:
     - Ecosystem: https://dappbay.bnbchain.org/
     - Developers:
         - Quick Guide: ./bnb-smart-chain/developers/quick-guide.md
+        - VRF: ./bnb-smart-chain/developers/vrf.md
         - Official Developer Kit: ./developer-kit/index.md
         - Dev-Tools: https://www.bnbchain.org/en/dev-tools
         - JSON-RPC:

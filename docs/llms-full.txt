@@ -2069,3 +2069,304 @@ If your wallet extension cannot sign for Beacon Chain, report the wallet/version
 ---
 
 Applies to: BC Fusion / BEP-333
+
+## Developer Tools
+> Source: https://docs.bnbchain.org/bnb-opbnb/developers/developer-tools/
+
+One of our main objectives is to expand the adoption and utility of opBNB as a high performance and low cost Layer 2 chain on the BNB Smart Chain. To achieve this goal, we have to ensure that our underlying technology is robust, scalable and user-friendly. That is why we are committed to developing and improving the core infrastructure and tools that support opBNB and its community of users, hosts and developers. Below are the ecosystem we are building for the opBNB.
+
+# Summary 
+
+
+
+| Categories          | Sub Categories        | Infrastructure and Toolings                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | --------------------- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DAO Governance      | DAO Governance        | [XDao](https://www.xdao.app/204),[Snapshot](https://snapshot.org/#/?filter=networks&q=opbnb)                                                                                                                                                                                                                                                                                                                       |
+| Node Providers      | Node Provider         | [NodeReal](https://nodereal.io/meganode)                                                                                                                                                                                                                                                                                                                                                                           |
+| Explorer            | Explorer              | [NodeReal opBNB Scan](https://mainnet.opbnbscan.com), [BSCScan](https://opbnb.bscscan.com/)                                                                                                                                                                                                                                                                                                                        |
+|                     | Developer Platforms   | [Truffle](https://trufflesuite.com/), [Foundry](https://book.getfoundry.sh/), [Hardhat](https://hardhat.org/), [Remix](https://remix.ethereum.org/)                                                                                                                                                                                                                                                                |
+| Use Access Tooling  | Wallet                | [Binance Web3 Wallet](https://www.binance.com/en/web3wallet), [Metamask](https://metamask.io/), [TrustWallet](https://trustwallet.com/), [Particle Network](https://wallet.particle.network/), [Gem Wallet](https://gemwallet.com/), [OKX Wallet](https://www.okx.com/nl/web3), [MathWallet](https://mathwallet.org/en-us/),  [Sequence.build](https://sequence.build/landing), [Avatar](https://avatarwallet.io/), [Openfort](https://openfort.xyz) |
+|                     | Bridges               | [opBNB Bridge](https://opbnb-bridge.bnbchain.org/deposit),[PolyHedra](https://zkbridge.com/), [rhino.fi](https://app.rhino.fi/bridge?token=BNB&chainOut=OPBNB&chain=BINANCE)                                                                                                                                                                                                                                       |
+|                     | dApp Store            | [dApp Bay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                                                                                                                       |
+| Oracles             | Price Feeds           | [Supra](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks), [Oracle migration guidance](#oracle) |
+| Storage             | Decentralized Storage | [BNB Greenfield](https://greenfield.bnbchain.org/en)                                                                                                                                                                                                                                                                                                                                                               |
+| Security            |                       | [AvengerDAO](https://www.avengerdao.org/)                                                                                                                                                                                                                                                                                                                                                                          |
+| Account Abstraction |                       | [Particle Network](https://wallet.particle.network/), [Biconomy](https://docs.biconomy.io/supportedchains/), [CyberConnect](https://cyberconnect.me/), [Openfort](https://openfort.xyz)                                                                                                                                                                                                                                                                |
+| MultiSig            |                       | [BNB Chain Multi-Sig Wallet](multisig-wallet.md)                                                                                                                                                                                                                                                                                                                                                                    |
+| Data Analytics      |                       | [DefiLlama](https://defillama.com/chain/opBNB), [CoinGecko](https://www.coingecko.com/en/chains/opbnb), [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                |
+| Indexing            |                       | NodeReal’s opBNB Graph QL                                                                                                                                                                                                                                                                                                                                                                                          |
+| NFT                 | NFT Marketplace       | [Element’s NFT Marketplace](https://element.market/opbnb)
+## Quick Guide
+> Source: https://docs.bnbchain.org/bnb-opbnb/developers/quick-guide/
+
+If you're a developer seeking to build on opBNB, you've come to the right place.
+This document provides all the information you need to develop opBNB applications.
+
+## Official Developer Kit
+
+Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../developer-kit/).
+
+## Getting Started 
+
+The opBNB network is the Layer 2 scaling solution for the BNB Smart Chain(BSC) powered by [OP Stack](https://docs.optimism.io/).
+
+If you are brand new to opBNB, you can try start with the guide on [creating a fullstack dapp](../advanced/full-stack-dapp.md) on opBNB.
+It will familiarize you with the basic steps of deploying a smart contract on opBNB and interacting with it from a dapp.
+
+opBNB is [EVM equivalent](https://web.archive.org/web/20231127160757/https://medium.com/ethereum-optimism/introducing-evm-equivalence-5c2021deb306) so you can feel confident that your existing Ethereum smart contract skills will transfer seamlessly to opBNB.
+There are a few small differences between Ethereum and opBNB, so make sure to be aware of them. You can refer to the [optimism documentation](https://docs.optimism.io/chain/differences) for more information.
+
+## Connecting
+
+Here are some resources to help you get connected to the opBNB network:
+
+- [Network Information and RPC Providers](../get-started/network-info.md)
+- [Wallet Configuration](../get-started/wallet-configuration.md)
+
+## Get Tokens
+
+opBNB is a Layer 2 on BSC, so tokens can be moved between the two chains using bridges.
+For the testnet, you can use the faucet to obtain some test tokens on BSC and then bridge them to opBNB using the official bridge.
+For the mainnet, you can bridge tokens from BSC to opBNB using various bridges, or you can withdraw tokens directly from a centralized exchange (CEX) which supports opBNB network(e.g. Binance).
+
+- [opBNB Testnet Faucet](./network-faucet.md)
+- bridges
+    - [opBNB Official bridge](https://opbnb-bridge.bnbchain.org)
+    - [zkBridge](https://www.zkbridge.com/opbnb/token)
+    - [rhino.fi](https://app.rhino.fi/bridge?token=BNB&chainOut=OPBNB&chain=BINANCE)
+- If you need to bridge tokens that are not supported by the bridges and CEXs yet, you can deploy your own L2 mirror token contract on opBNB and bridge them according to [this guide](../developers/bep20-crosschain.md).
+
+## Cross-Chain Interoperability
+
+To build cross-chain applications between BSC and opBNB, you should understand how cross-chain message passing works.
+You can refer to the [sending data between L1 and L2](https://docs.optimism.io/builders/app-developers/bridging/messaging) guide for more information.
+
+## Developer Tools
+
+- Explorer
+    - [NodeReal opBNB Scan](https://mainnet.opbnbscan.com)
+    - [BSCScan](https://opbnb.bscscan.com/)
+- SDK. If you are only using the SDK for Ethereum-compatible functions, then all Ethereum SDKs should work with opBNB. If you want to use opBNB-specific functions, it's recommended to use [op-viem with OP Stack Extensions](https://viem.sh/op-stack).
+    - [ethers.js](https://docs.ethers.io)
+    - [web3.js](https://web3js.readthedocs.io)
+    - [viem](https://viem.sh/)
+- Tools
+    - [Remix](https://remix.ethereum.org)
+    - [Hardhat](https://hardhat.org)
+    - [Foundry](https://book.getfoundry.sh/)
+- [BNB Chain Multi-Sig Wallet](./multisig-wallet.md)
+- Wallets
+    - [Binance Web3 Wallet](https://www.binance.com/en/web3wallet)
+    - [Metamask](https://metamask.io/)
+    - [TrustWallet](https://trustwallet.com/)
+    - [Particle Network](https://wallet.particle.network/)
+    - [Gem Wallet](https://gemwallet.com/)
+    - [OKX Wallet](https://www.okx.com/nl/web3)
+    - [MathWallet](https://mathwallet.org/en-us/)
+    - [Sequence.build](https://sequence.build/landing)
+    - [Avatar](https://avatarwallet.io/)
+- Oracle
+    - [Oracle providers and migration guidance](./developer-tools.md#oracle)
+- Account Abstraction
+    - [Particle Network](https://wallet.particle.network/)
+    - [Biconomy](https://docs.biconomy.io/supportedchains/)
+    - [CyberConnect](https://cyberconnect.me/) 
+- Storage
+    - [BNB Greenfield](https://greenfield.bnbchain.org/en)
+- Data Analytics
+    - [DefiLlama](https://defillama.com/chain/opBNB)
+    - [CoinGecko](https://www.coingecko.com/en/chains/opbnb)
+    - [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb) 
+
+For more tools and details, you can refer to [this doc](./developer-tools.md).
+## Build on opBNB FAQs
+> Source: https://docs.bnbchain.org/bnb-opbnb/faq/build-on-opbnb-faqs/
+
+### How to check if a smart contract is verified on opBNB using an API GET request?
+
+With the [API key](https://nodereal.io/meganode) and smart contract address, you can retrieve the contract's verification status, source code & ABI.
+
+- For opBNB mainnet, `https://open-platform.nodereal.io/{{yourAPIkey}}/op-bnb-mainnet/contract/?action=getsourcecode&address={{contract address}}`
+- For opBNB testnet, `https://open-platform.nodereal.io/{{yourAPIkey}}/op-bnb-testnet/contract/?action=getsourcecode&address={{contract address}}`
+
+### Why does token info (like name, symbol) is not displayed on opBNBscan despite having contract verified?
+
+If the deployed contract is a proxy contract, then the info. will not be displayed as opBNBscan uses enhanced API to fetch the token details like name, symbol etc. In this case, enhanced API needs to call the implementation contract to fetch the token details.
+Currently, this feature is under development where enhanced API will make call to implementation contract when token info. returned from proxy contract is empty.
+
+### Are there any grants or financial support for projects on opBNB?
+
+Yes, we provide the same support for opBNB as for BNB Smart Chain when it comes to grants or financing projects. Check [here](https://www.bnbchain.org/en/developers/developer-programs) for the complete details.
+
+### Is there an ability to run nodes on opBNB?
+
+Check out the official [documentation](../advanced/local-node.md) to learn how to run nodes on opBNB.
+
+### Can a native project on opBNB issues its token natively on opBNB?
+
+Yes, it is up to the project.
+
+### What is the recommended approach for launching projects, should the project be natively launched on opBNB and then bridged to L1 or the other way around?
+
+The choice of L2 or L1 depends on the specific needs of the project. L2 offers better performance and lower cost, so it is advisable to use L2 as the starting point if these factors are important for the project.
+
+### Is there a possibility of a shared sequencer/liquidity with other chains built on OPStack in the future?
+
+Unfortunately, no, in short term, this is BNB Chain team`s goal yet.
+
+### What programming language is used for the opBNB chain and contracts?
+
+The pre-deployed smart contracts are written in Solidity, and opBNB is built with OP Stack framework. For details, please refer to [official docs](../core-concepts/why-opstack.md) for more details.
+
+### Are there any airdrops for opBNB?
+
+We want to clarify that there is NO airdrop planned for opBNB as of now. Please be cautious and aware of any claims or messages suggesting otherwise. Protect yourself from potential scams by staying vigilant and verifying information from official sources.
+
+### What oracles and VRF does opBNB support?
+
+See the [oracle providers and migration guidance](../developers/developer-tools.md#oracle) for price feeds and the [VRF guidance](../developers/developer-tools.md#vrf) for randomness integrations. Verify that your provider documents a deployment on the opBNB network you use; price feed support and BSC deployments do not establish opBNB VRF support.
+
+### What to do if there is trouble verifying smart contract with all available methods using the <https://opbnbscan.com/verifyContract>
+
+Try using the alternative explorer <https://opbnb-testnet.bscscan.com/> for verifying your smart contracts.
+
+### How do we set hardhat verification parameters for opBNB?
+
+Refer to the official Hardhat documentation [here](https://hardhat.org/hardhat-runner/plugins/nomicfoundation-hardhat-verify#adding-support-for-other-networks)
+
+### How does opBNB handle the storage and execution of metadata associated with NFTs on its optimistic rollup?
+
+The process of creating and storing NFTs on the opBNB is similar to other blockchains. You need to have a smart contract that defines the properties and functions of your NFT, and then deploy it on the opBNB. To store the metadata of your NFT, such as the name, description, image, and other attributes, you can use various storage solutions. Some examples are BNB Greenfield, IPFS, and Filecoin.
+
+### Why my opBNB node is unable to catch up with current blocks?
+
+There is a possibility that the node's chain has been forked and is different from other nodes.
+
+In the event that the chain is forked due to a hard fork, it is recommended to reset the blockchain and synchronize it with the latest version of the program:
+
+1. Clear the data directory in OP Geth 
+2. Update the opbnb to latest version: `git clone -b v0.x.x git@github.com:bnb-chain/opbnb.git`
+3. Update the op-geth to latest version: `git clone -b v0.x.x git@github.com:bnb-chain/op-geth.git`
+
+Follow the instructions [here](../advanced/local-node.md) to re-sync the node. Just note that make sure to use the latest version of opbnb and op-geth, and use the new version `genesis.json` and `rollup.json`.
+
+### How to verify ERC1967Proxy upgradeable contract on opbnb-testnet by Hardhat?
+
+You can follow the instructions from How to verify a contract on [Etherscan/BscScan/PolygonScan](https://forum.openzeppelin.com/t/how-to-verify-a-contract-on-etherscan-bscscan-polygonscan/14225#if-proxy-is-not-verified-10) to use the solc-input.json to verify the proxy.
+
+### How to get proxy's constructor arguments for verification?
+To form _data argument we need: 
+
+1. Function name.
+2. Owner address + argument1 + argument2 + etc. Then copy "Encoded data", add "0x" at the beginning of the text and past it as _data (Bytes) argument. For details, please refer to [openzeppelin docs](https://forum.openzeppelin.com/t/how-to-verify-upgradeable-contract-on-opbnb-testnet-by-hardhat/39495/6?u=serghd). An easier way is to look at the input data of the creation transaction for your proxy: https://testnet.opbnbscan.com/tx/0xa287b0b69472cb4961c528b16e799136a520f700b5407595314c3cdd0a21f8d6?tab=overview 
+3. You can see that the encoded constructor arguments are at the last portion of the bytecode.
+## Quick Guide
+> Source: https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/
+
+If you are a developer looking to build applications on the BNB Smart Chain (BSC), this document provides all the essential information you need.
+
+## Getting Started
+
+BNB Smart Chain (BSC) is a high-performance blockchain network.
+
+Since BSC is EVM-compatible, your existing Ethereum smart contract skills will seamlessly transfer to BSC.
+
+## Connecting
+
+Here are some resources to help you get connected to the BSC network:
+
+- [Network Information and RPC Providers](json_rpc/json-rpc-endpoint.md)
+- [Wallet Configuration](./wallet-configuration.md)
+
+## Get Tokens
+
+BNB is the native utility token of BNB Smart Chain and is used to pay transaction fees. For the testnet, you can use the faucet to obtain test tokens on BSC.
+
+- [BSC Testnet Faucet](./faucet.md)
+
+For the mainnet, you can withdraw tokens directly from a centralized exchange (CEX) which supports BSC network(e.g. Binance).
+
+## JSON-RPC API
+
+Interacting with BSC requires sending requests to specific JSON-RPC API methods. BSC's APIs are compatible with Geth.
+- [JSON-RPC API](json_rpc/json-rpc-endpoint.md)
+
+## Official Developer Kit
+
+Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../developer-kit/).
+
+## Developer Tools
+- Explorer
+    - [NodeReal BSC Scan](https://bsctrace.com/)
+    - [BSCScan](https://bscscan.com/)
+- SDK. If you are only using the SDK for Ethereum-compatible functions, then all Ethereum SDKs should work with BSC.
+    - [ethers.js](https://docs.ethers.io)
+    - [web3.js](https://web3js.readthedocs.io)
+- Tools
+    - [Remix](https://remix.ethereum.org)
+    - [Hardhat](https://hardhat.org)
+    - [Foundry](https://book.getfoundry.sh/)
+- Indexing
+    - [TheGraph](https://thegraph.com/)
+    - [Covalent](https://www.covalenthq.com)
+    - [Others](https://www.alchemy.com/dapps/list-of/indexing-tools-on-ethereum)
+- Wallets
+    - [Binance Web3 Wallet](https://www.binance.com/en/web3wallet)
+    - [Metamask](https://metamask.io/)
+    - [TrustWallet](https://trustwallet.com/)
+    - [Particle Network](https://wallet.particle.network/)
+    - [Gem Wallet](https://gemwallet.com/)
+    - [OKX Wallet](https://www.okx.com/nl/web3)
+    - [MathWallet](https://mathwallet.org/en-us/)
+    - [Sequence.build](https://sequence.build/landing)
+    - [Avatar](https://avatarwallet.io/)
+- Oracle
+    - [Atlas Oracle — price feeds](https://docs.atlasoracle.io/)
+    - [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md)
+    - [Supra dVRF V3](https://docs.supra.com/dvrf/learn-supra-dvrf/networks)
+    - [VRF providers and integration guides](./vrf.md)
+- Account Abstraction
+    - [Particle Network](https://wallet.particle.network/)
+    - [Biconomy](https://docs.biconomy.io/supportedchains/)
+    - [CyberConnect](https://cyberconnect.me/)
+- Storage
+    - [BNB Greenfield](https://greenfield.bnbchain.org/en)
+- Data Analytics
+    - [DefiLlama](https://defillama.com/chain/BSC)
+    - [CoinGecko](https://www.coingecko.com/en/chains/binance-smart-chain)
+    - [DappBay](https://dappbay.bnbchain.org/ranking/chain/bnb-smart-chain)
+
+For more tools and details, you can refer to [BSC Dev Tools](https://www.bnbchain.org/en/dev-tools).
+## VRF on BNB Smart Chain
+> Source: https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/
+
+# VRF on BNB Smart Chain
+
+A verifiable random function (VRF) provides randomness with a proof that smart contracts can verify. Applications can use VRF for randomized game outcomes, NFT attributes, and participant selection.
+
+## Providers
+
+The following providers document deployments on both BNB Smart Chain mainnet (chain ID **56**) and testnet (chain ID **97**).
+
+| Provider | BSC mainnet | BSC testnet | Funding model |
+| --- | --- | --- | --- |
+| [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md) | Supported | Supported | Subscription funded with LINK or native BNB (tBNB on testnet) |
+| [Supra dVRF V3](https://docs.supra.com/dvrf/learn-supra-dvrf/networks) | Supported | Supported | Prepaid subscription deposit with consumer contract whitelisting |
+
+Use each provider's network page for current contract addresses, fees, and request limits. Select the BSC mainnet or BSC testnet deployment for your network.
+
+## Chainlink VRF v2.5
+
+Use the [subscription method](https://docs.chain.link/vrf/v2-5/subscription/create-manage.md) to create and fund a subscription, then add your consumer contract to it. Configure the consumer with the coordinator address and gas lane key hash from the BNB Chain section of the [supported networks](https://docs.chain.link/vrf/v2-5/supported-networks.md) page.
+
+Requests can be paid in LINK or native BNB. On testnet, funding the subscription with tBNB and enabling native payment avoids the need to obtain testnet LINK. Follow the [request and callback guide](https://docs.chain.link/vrf/v2-5/subscription/get-a-random-number.md) to configure payment and receive randomness through `fulfillRandomWords`.
+
+## Supra dVRF V3
+
+[Create a subscription](https://docs.supra.com/dvrf/build-third-party-evm-networks/create-your-subscription) using the BSC deposit contract, [whitelist your consumer contract](https://docs.supra.com/dvrf/build-third-party-evm-networks/add-contracts-to-subscription), and [deposit funds](https://docs.supra.com/dvrf/build-third-party-evm-networks/deposit-and-withdraw-funds) to cover requests. Configure the router and deposit addresses from the BNB Mainnet or BNB Testnet entry in the [network list](https://docs.supra.com/dvrf/learn-supra-dvrf/networks).
+
+Supra charges callback transaction gas plus a service fee of **30% of that gas cost**, deducted automatically from the subscription deposit. Follow its [request and callback guide](https://docs.supra.com/dvrf/build-third-party-evm-networks/request-random-numbers) and restrict the consumer callback to the configured router.
+
+## Test an integration
+
+Get tBNB from the [BSC testnet faucet](./faucet.md), fund the provider subscription, and register your consumer contract. Submit a randomness request and confirm that the matching callback succeeds and stores the random result in your consumer before moving to mainnet. A deployed contract or a successful request transaction alone does not confirm that randomness was delivered.

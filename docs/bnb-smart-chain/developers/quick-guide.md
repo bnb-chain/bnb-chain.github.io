@@ -60,7 +60,10 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [Sequence.build](https://sequence.build/landing)
     - [Avatar](https://avatarwallet.io/)
 - Oracle
-    - [Binance Oracle](https://oracle.binance.com/docs/)
+    - [Atlas Oracle — price feeds](https://docs.atlasoracle.io/)
+    - [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md)
+    - [Supra dVRF V3](https://docs.supra.com/dvrf/learn-supra-dvrf/networks)
+    - [VRF providers and integration guides](./vrf.md)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)
