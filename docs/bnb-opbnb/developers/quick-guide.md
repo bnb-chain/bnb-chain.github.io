@@ -72,7 +72,7 @@ You can refer to the [sending data between L1 and L2](https://docs.optimism.io/b
     - [Sequence.build](https://sequence.build/landing)
     - [Avatar](https://avatarwallet.io/)
 - Oracle
-    - [Binance Oracle](https://oracle.binance.com/docs/)
+    - [Oracle providers and Atlas migration guidance](./developer-tools.md#oracle)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)
