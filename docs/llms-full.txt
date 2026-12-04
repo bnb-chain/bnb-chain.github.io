@@ -1609,6 +1609,9 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](../how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
 - [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](../mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](../can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
+- [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](../what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
+- [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](../how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)
+
 ## Frequently Asked Questions
 > Source: https://docs.bnbchain.org/faq/
 
@@ -1634,6 +1637,9 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](./how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
 - [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](./mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](./can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
+- [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](./what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
+- [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](./how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)
+
 ## How do I update my validator node's profile name, logo, and contact information? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/
 
@@ -1697,9 +1703,9 @@ Applies to: Reth-BSC deployments using an ext4 blobstore
 The BSC Mainnet Jenner hardfork is scheduled for **December 8, 2026, at 02:30:00 UTC** (Unix timestamp `1796697000`).
 
 ### Who must upgrade?
-This is a mandatory upgrade for all BSC Mainnet node operators, MEV builders, and sentry operators. Replace the BSC Geth binary with **v1.8.2** and restart before activation. Upgrade early enough to check that your node is running correctly.
+This is a mandatory upgrade for all BSC Mainnet node operators, MEV builders, and sentry operators. Replace the BSC Geth binary with **v1.8.2-hotfix** and restart before activation. Upgrade early enough to check that your node is running correctly.
 
-If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release; v1.8.2 is the BSC Geth version.
+If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release; v1.8.2 is the original BSC Geth Jenner release; v1.8.2-hotfix includes the subsequent BlobPool deadlock fix. Follow the [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify the binary checksum, and check synchronization after restarting.
 
 ### Do applications need new RPC URLs?
 Jenner does not itself prescribe new third-party RPC URLs. If you use a hosted RPC service, follow your provider's upgrade and endpoint notices; do not treat the hardfork as a guarantee that any particular provider URL will remain available. If you operate the underlying nodes, you must upgrade them.
@@ -1710,12 +1716,13 @@ The v1.8.1 notes document BEP-706 changes to `blockOverrides.prevRandao` for `et
 The Payment Lane is a separate change under **BEP-703**: it reserves 5% of block gas by default for eligible payments, with the ratio and eligible contract list governed on-chain.
 
 ### Official references
+- [BSC v1.8.2-hotfix release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)
 - [BSC v1.8.2 release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2)
 - [BSC v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1)
 
 ---
 
-Applies to: v1.8.2
+Applies to: BSC Geth v1.8.2 / v1.8.2-hotfix
 
 ## Request for offline full block and transaction data - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/request-for-offline-full-block-and-transaction-data/
@@ -2069,3 +2076,47 @@ If your wallet extension cannot sign for Beacon Chain, report the wallet/version
 ---
 
 Applies to: BC Fusion / BEP-333
+## How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/
+
+### How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?
+
+### Problem
+BSC Mainnet operators reported that Geth v1.8.2 nodes stopped importing blocks and that RPC calls touching the transaction pool could hang. The reported deadlock involves BlobPool transaction events being sent while the pool lock is held, together with the transaction announcement path waiting for metadata from that pool.
+
+### Resolution
+The official **v1.8.2-hotfix** release includes the BlobPool deadlock fix. It sends transaction events after releasing the pool lock in both Add and Reset. The release is recommended especially for public P2P node operators.
+
+Download the appropriate binary from the [official v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify its published SHA-256 checksum, replace the binary, and restart the node. Confirm that block synchronization and the affected RPC calls resume; a completed upgrade alone is not evidence that a particular node has recovered.
+
+### References
+- [Official release notes and downloads](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)
+- [BlobPool fix PR #3915](https://github.com/bnb-chain/bsc/pull/3915)
+- [Original report and maintainer guidance](https://github.com/bnb-chain/bsc/issues/3871)
+
+---
+
+Applies to: BSC Geth v1.8.2
+
+## What should I do when BSC legacy sync repeatedly hits the request tracker limit? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/
+
+### What should I do when BSC legacy sync repeatedly hits the request tracker limit?
+
+### Reported behavior
+A BSC Geth v1.8.2 report describes legacy synchronization repeatedly failing with `request limit reached` and `Request tracker exceeded allowance`. A full per-peer tracker can prevent new sync requests while the peer remains eligible for selection. The original cause of the accumulated requests is unconfirmed.
+
+### Recommended mitigation
+A maintainer recommends trying the official [v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix). Follow its binary replacement and restart procedure, then verify synchronization progress. Its history-sync selection change can reduce repeated selection of the same source in the conditions described in [PR #3842](https://github.com/bnb-chain/bsc/pull/3842); it does not guarantee that a tracker-saturated peer cannot be selected again.
+
+For an affected node you administer, the report describes a local Geth console workaround: inspect `admin.peers`, identify the affected peer, and call `admin.removePeer` with that peer's full enode URL. If static-peer configuration or reconnect automation reintroduces it, update that configuration as appropriate. Peer cleanup is asynchronous; check the logs and block height afterward.
+
+### Fix status
+As of December 4, 2026, [PR #3876](https://github.com/bnb-chain/bsc/pull/3876), which proposes dropping peers on `tracker.ErrLimitReached`, remains open and unmerged. Do not describe the hotfix as a verified complete fix for this separate error-handling path.
+
+[Original report, workaround, and maintainer guidance](https://github.com/bnb-chain/bsc/issues/3875)
+
+---
+
+Applies to: BSC Geth legacy history sync; reported on v1.8.2
+
