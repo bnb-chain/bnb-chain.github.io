@@ -7,9 +7,9 @@ title: "When is the deadline for the BSC v1.8.2 mainnet Jenner hardfork upgrade?
 The BSC Mainnet Jenner hardfork is scheduled for **December 8, 2026, at 02:30:00 UTC** (Unix timestamp `1796697000`).
 
 ### Who must upgrade?
-This is a mandatory upgrade for all BSC Mainnet node operators, MEV builders, and sentry operators. Replace the BSC Geth binary with **v1.8.2** and restart before activation. Upgrade early enough to check that your node is running correctly.
+This is a mandatory upgrade for all BSC Mainnet node operators, MEV builders, and sentry operators. Replace the BSC Geth binary with **v1.8.2-hotfix** and restart before activation. Upgrade early enough to check that your node is running correctly.
 
-If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release; v1.8.2 is the BSC Geth version.
+If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release; v1.8.2 is the original BSC Geth Jenner release; v1.8.2-hotfix includes the subsequent BlobPool deadlock fix. Follow the [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify the binary checksum, and check synchronization after restarting.
 
 ### Do applications need new RPC URLs?
 Jenner does not itself prescribe new third-party RPC URLs. If you use a hosted RPC service, follow your provider's upgrade and endpoint notices; do not treat the hardfork as a guarantee that any particular provider URL will remain available. If you operate the underlying nodes, you must upgrade them.
@@ -20,9 +20,10 @@ The v1.8.1 notes document BEP-706 changes to `blockOverrides.prevRandao` for `et
 The Payment Lane is a separate change under **BEP-703**: it reserves 5% of block gas by default for eligible payments, with the ratio and eligible contract list governed on-chain.
 
 ### Official references
+- [BSC v1.8.2-hotfix release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)
 - [BSC v1.8.2 release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2)
 - [BSC v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1)
 
 ---
 
-Applies to: v1.8.2
+Applies to: BSC Geth v1.8.2 / v1.8.2-hotfix
