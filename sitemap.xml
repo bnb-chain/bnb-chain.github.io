@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -967,6 +967,10 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/does-bnb-chain-studio-support-paid-b402-selling-for-altana/</loc>
          <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/</loc>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/</loc>
@@ -1001,8 +1005,12 @@
          <lastmod>2026-11-09</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/when-is-the-deadline-for-the-bsc-v182-mainnet-jenner-hardfork-upgrade/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc/</loc>
@@ -1014,7 +1022,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
