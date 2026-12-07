@@ -23,7 +23,6 @@
 - [Ecosystem](https://dappbay.bnbchain.org/)
 - **Developers**
   - [Quick Guide](https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/): Everything a developer needs to start building on BSC.
-  - [Migrate from Binance Oracle to Atlas](https://docs.bnbchain.org/bnb-smart-chain/developers/oracle-migration/): Verify network, price-feed access, and VRF separately.
   - [Official Developer Kit](https://docs.bnbchain.org/developer-kit/): Official SDK guides and middleware for BSC, opBNB, and Greenfield.
   - [Dev-Tools](https://www.bnbchain.org/en/dev-tools)
   - **JSON-RPC**

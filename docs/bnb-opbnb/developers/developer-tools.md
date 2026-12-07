@@ -79,13 +79,13 @@ Essential component as the BNB Chain moves towards decentralization. [XDao](http
 
 ## Oracle
 
-[Binance Oracle](https://oracle.binance.com/docs/) has started supporting opBNB since Day1. Feel free to reach Binance Oracle for product support and demo.
+Use a price-feed provider that documents the exact opBNB network and feed contract you intend to use. BSC price-feed addresses do not apply to opBNB.
 
 # For Game/Social Media
 
 ## VRF
 
-[Binance Oracle](https://oracle.binance.com/docs/vrf/overview) has support for opBNB VRF. Feel free to reach Binance Oracle for product support and demo. 
+Use a VRF provider only if it documents a current deployment on your opBNB network. Chainlink's BSC VRF listing does not establish opBNB support.
 
 ## NFT Marketplace & Minting
 
