@@ -89,4 +89,3 @@ Use a VRF provider only if it documents a current deployment on your opBNB netwo
 ## NFT Marketplace & Minting
 
 [Element’s NFT Marketplace](https://element.market/opbnb) is already live on opBNB. Minting feature will be ready soon in Nov. 
-
