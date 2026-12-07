@@ -2091,9 +2091,6 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 
 
 
-## Binance Exchange
-
-
 ## Quick Guide
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/
 
@@ -2202,7 +2199,6 @@ For a one-off request, [use direct funding](https://docs.chain.link/vrf/v2-5/dir
 ## Test an integration
 
 Get tBNB from the [BSC testnet faucet](./faucet.md), then fund your subscription and register the consumer, or fund your direct-funding consumer. Submit a randomness request and confirm that the matching callback succeeds and stores the random result in your consumer before moving to mainnet. A deployed contract or a successful request transaction alone does not confirm that randomness was delivered.
-
 ## Quick Guide
 > Source: https://docs.bnbchain.org/bnb-opbnb/developers/quick-guide/
 
@@ -2286,7 +2282,6 @@ You can refer to the [sending data between L1 and L2](https://docs.optimism.io/b
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb) 
 
 For more tools and details, you can refer to [this doc](./developer-tools.md).
-
 ## Build on opBNB FAQs
 > Source: https://docs.bnbchain.org/bnb-opbnb/faq/build-on-opbnb-faqs/
 
