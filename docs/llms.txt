@@ -29,7 +29,6 @@
     - [JSON-RPC-Endpoint](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/): JSON-RPC endpoints for BNB Smart Chain Mainnet and Testnet, provider list, and API compatibility.
     - [Bsc API List- BSC Develop](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/bsc-api-list/): Complete list of BSC JSON-RPC API methods, finality APIs, and blob APIs.
   - [Faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/): Get testnet tBNB tokens for BSC development.
-  - [VRF on BNB Smart Chain](https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/): Chainlink VRF v2.5 subscription and direct funding on BSC mainnet and testnet.
   - **Node Operators**
     - [Node Best Practices](https://docs.bnbchain.org/bnb-smart-chain/developers/node_operators/node_best_practices/): Choosing and tuning the right BSC node type for your workload.
     - **Node Types**

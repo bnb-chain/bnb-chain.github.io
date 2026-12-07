@@ -23,6 +23,12 @@ BNB is the native utility token of BNB Smart Chain and is used to pay transactio
 
 - [BSC Testnet Faucet](./faucet.md)
 
+### Verifiable randomness (VRF)
+
+| Provider | Networks | Funding |
+| --- | --- | --- |
+| [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks) | BSC mainnet and testnet (Chapel) | BNB or LINK; tBNB or test LINK on Chapel |
+
 For the mainnet, you can withdraw tokens directly from a centralized exchange (CEX) which supports BSC network(e.g. Binance).
 
 ## JSON-RPC API

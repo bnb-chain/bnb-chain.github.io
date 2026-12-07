@@ -103,7 +103,6 @@ nav:
             - Json Rpc Endpoint: ./bnb-smart-chain/developers/json_rpc/json-rpc-endpoint.md
             - Bsc Api list: ./bnb-smart-chain/developers/json_rpc/bsc-api-list.md
         - Faucet: ./bnb-smart-chain/developers/faucet.md
-        - VRF: ./bnb-smart-chain/developers/vrf.md
         - Node Operators:
             - Node Best Practices: ./bnb-smart-chain/developers/node_operators/node_best_practices.md
             - Node Types:
