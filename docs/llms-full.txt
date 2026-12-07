@@ -2087,7 +2087,11 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 | MultiSig            |                       | [BNB Chain Multi-Sig Wallet](multisig-wallet.md)                                                                                                                                                                                                                                                                                                                                                                    |
 | Data Analytics      |                       | [DefiLlama](https://defillama.com/chain/opBNB), [CoinGecko](https://www.coingecko.com/en/chains/opbnb), [DappBay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                |
 | Indexing            |                       | NodeReal’s opBNB Graph QL                                                                                                                                                                                                                                                                                                                                                                                          |
-| NFT                 | NFT Marketplace       | [Element’s NFT Marketplace](https://element.market/opbnb)
+| NFT                 | NFT Marketplace       | [Element’s NFT Marketplace](https://element.market/opbnb)                                                                                                                                                                                                                                                                                                                                                           |
+
+
+
+## Binance Exchange
 ## Quick Guide
 > Source: https://docs.bnbchain.org/bnb-opbnb/developers/quick-guide/
 
