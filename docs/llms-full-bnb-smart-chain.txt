@@ -142,7 +142,11 @@ Proof of Staked Authority brings in decentralization and community involvement. 
 
 ---
 
-## Quick Guide
+## Quick Guide - BNB Smart Chain (BSC)
+> Source: https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/
+
+## Quick Guide - BNB Smart Chain (BSC)
+
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/
 
 If you are a developer looking to build applications on the BNB Smart Chain (BSC), this document provides all the essential information you need.
@@ -172,6 +176,10 @@ For the mainnet, you can withdraw tokens directly from a centralized exchange (C
 
 Interacting with BSC requires sending requests to specific JSON-RPC API methods. BSC's APIs are compatible with Geth.
 - [JSON-RPC API](json_rpc/json-rpc-endpoint.md)
+
+## Official Developer Kit
+
+Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../developer-kit/).
 
 ## Developer Tools
 - Explorer
@@ -213,11 +221,6 @@ Interacting with BSC requires sending requests to specific JSON-RPC API methods.
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/bnb-smart-chain)
 
 For more tools and details, you can refer to [BSC Dev Tools](https://www.bnbchain.org/en/dev-tools).
-
----
-
----
-
 ## JSON-RPC-Endpoint
 > Source: https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/
 
