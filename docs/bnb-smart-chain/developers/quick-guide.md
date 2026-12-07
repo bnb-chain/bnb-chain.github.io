@@ -61,6 +61,7 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [Avatar](https://avatarwallet.io/)
 - Oracle
     - [Atlas Oracle (price feeds)](https://docs.atlasoracle.io/)
+    - [APRO (BSC mainnet price feeds)](https://docs.apro.com/en/data-push/price-feed-contract#bnb-smart-chain-mainnet)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)
