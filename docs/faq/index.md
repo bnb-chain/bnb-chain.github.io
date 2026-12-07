@@ -26,3 +26,5 @@ title: "Frequently Asked Questions"
 - [How should builders investigate MEV endpoint timeouts or HTTP 403 responses?](./how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses.md)
 - [MEV builders encounter "validator hostname not found" error when sending bids via gRPC](./mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via.md)
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](./can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
+- [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](./what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
+- [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](./how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)

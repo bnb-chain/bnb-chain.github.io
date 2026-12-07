@@ -59,12 +59,8 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [MathWallet](https://mathwallet.org/en-us/)
     - [Sequence.build](https://sequence.build/landing)
     - [Avatar](https://avatarwallet.io/)
-- Price feeds
-    - [Atlas Oracle](https://docs.atlasoracle.io/)
-    - [APRO (BSC mainnet price feeds)](https://docs.apro.com/en/data-push/price-feed-contract#bnb-smart-chain-mainnet)
-- Verifiable randomness (VRF)
-    - [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md)
-    - [BSC VRF integration guide](./vrf.md)
+- Oracle
+    - [Binance Oracle](https://oracle.binance.com/docs/)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)

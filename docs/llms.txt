@@ -23,13 +23,13 @@
 - [Ecosystem](https://dappbay.bnbchain.org/)
 - **Developers**
   - [Quick Guide](https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/): Everything a developer needs to start building on BSC.
-  - [VRF on BNB Smart Chain](https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/): Chainlink VRF v2.5 subscription and direct funding on BSC mainnet and testnet.
   - [Official Developer Kit](https://docs.bnbchain.org/developer-kit/): Official SDK guides and middleware for BSC, opBNB, and Greenfield.
   - [Dev-Tools](https://www.bnbchain.org/en/dev-tools)
   - **JSON-RPC**
     - [JSON-RPC-Endpoint](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/): JSON-RPC endpoints for BNB Smart Chain Mainnet and Testnet, provider list, and API compatibility.
     - [Bsc API List- BSC Develop](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/bsc-api-list/): Complete list of BSC JSON-RPC API methods, finality APIs, and blob APIs.
   - [Faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/): Get testnet tBNB tokens for BSC development.
+  - [VRF on BNB Smart Chain](https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/): Chainlink VRF v2.5 subscription and direct funding on BSC mainnet and testnet.
   - **Node Operators**
     - [Node Best Practices](https://docs.bnbchain.org/bnb-smart-chain/developers/node_operators/node_best_practices/): Choosing and tuning the right BSC node type for your workload.
     - **Node Types**
@@ -123,7 +123,7 @@
   - [Gas and Fees FAQs](https://docs.bnbchain.org/bnb-opbnb/faq/gas-and-fees-faqs/): opBNB can make small daily transactions possible because the transaction fees are very low, around…
   - [opBNB Bridge FAQs](https://docs.bnbchain.org/bnb-opbnb/faq/opbnb-bridge-faqs/): opBNB is a project that aims to bring the benefits of L2 scaling and user-friendly UX to the BNB…
   - [Cross Chain FAQs](https://docs.bnbchain.org/bnb-opbnb/faq/cross-chain-faqs/): opBNB relies on a mechanism called "fraud proofs" to ensure data availability and security.
-  - [Build on opBNB FAQs](https://docs.bnbchain.org/bnb-opbnb/faq/build-on-opbnb-faqs/): Frequently asked questions about building on opBNB.
+  - [Build on opBNB FAQs](https://docs.bnbchain.org/bnb-opbnb/faq/build-on-opbnb-faqs/): With the API key and smart contract address, you can retrieve the contract's verification status,…
 
 ## BNB Greenfield
 
@@ -292,3 +292,6 @@
 - [How should builders investigate MEV endpoint timeouts or HTTP 403 responses? - BSC FAQs](https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/): How should builders investigate MEV endpoint timeouts or HTTP 403 responses? - BSC FAQs
 - [MEV builders encounter "validator hostname not found" error when sending bids via gRPC - BSC FAQs](https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/): MEV builders encounter "validator hostname not found" error when sending bids via gRPC - BSC FAQs
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)? - BSC FAQs](https://docs.bnbchain.org/faq/can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun/): Recovery options for validator staking funds and testnet tBNB after the Beacon Chain sunset.
+- [When is the deadline for the BSC v1.8.2 mainnet Jenner hardfork upgrade? - BSC FAQs](https://docs.bnbchain.org/faq/when-is-the-deadline-for-the-bsc-v182-mainnet-jenner-hardfork-upgrade/): Mandatory BSC Geth upgrade deadline, hosted RPC endpoints, and BEP-706 RPC behavior.
+- [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/): How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?
+- [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/): What should I do when BSC legacy sync repeatedly hits the request tracker limit?
