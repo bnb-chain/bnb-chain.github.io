@@ -2080,7 +2080,7 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 | Use Access Tooling  | Wallet                | [Binance Web3 Wallet](https://www.binance.com/en/web3wallet), [Metamask](https://metamask.io/), [TrustWallet](https://trustwallet.com/), [Particle Network](https://wallet.particle.network/), [Gem Wallet](https://gemwallet.com/), [OKX Wallet](https://www.okx.com/nl/web3), [MathWallet](https://mathwallet.org/en-us/),  [Sequence.build](https://sequence.build/landing), [Avatar](https://avatarwallet.io/), [Openfort](https://openfort.xyz) |
 |                     | Bridges               | [opBNB Bridge](https://opbnb-bridge.bnbchain.org/deposit),[PolyHedra](https://zkbridge.com/), [rhino.fi](https://app.rhino.fi/bridge?token=BNB&chainOut=OPBNB&chain=BINANCE)                                                                                                                                                                                                                                       |
 |                     | dApp Store            | [dApp Bay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                                                                                                                       |
-| Oracles             | Price Feeds           | [Supra](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks), [Oracle migration guidance](#oracle) |
+| Oracles             | Integration guidance  | [Price feeds and Atlas migration](#oracle), [VRF deployment checks](#vrf) |
 | Storage             | Decentralized Storage | [BNB Greenfield](https://greenfield.bnbchain.org/en)                                                                                                                                                                                                                                                                                                                                                               |
 | Security            |                       | [AvengerDAO](https://www.avengerdao.org/)                                                                                                                                                                                                                                                                                                                                                                          |
 | Account Abstraction |                       | [Particle Network](https://wallet.particle.network/), [Biconomy](https://docs.biconomy.io/supportedchains/), [CyberConnect](https://cyberconnect.me/), [Openfort](https://openfort.xyz)                                                                                                                                                                                                                                                                |
@@ -2314,8 +2314,8 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [Avatar](https://avatarwallet.io/)
 - Oracle
     - [Atlas Oracle — price feeds](https://docs.atlasoracle.io/)
+    - [APRO (BSC mainnet price feeds)](https://docs.apro.com/en/data-push/price-feed-contract#bnb-smart-chain-mainnet)
     - [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md)
-    - [Supra dVRF V3](https://docs.supra.com/dvrf/learn-supra-dvrf/networks)
     - [VRF providers and integration guides](./vrf.md)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
@@ -2338,12 +2338,11 @@ A verifiable random function (VRF) provides randomness with a proof that smart c
 
 ## Providers
 
-The following providers document deployments on both BNB Smart Chain mainnet (chain ID **56**) and testnet (chain ID **97**).
+Chainlink VRF v2.5 documents deployments on both BNB Smart Chain mainnet (chain ID **56**) and testnet (chain ID **97**).
 
 | Provider | BSC mainnet | BSC testnet | Funding model |
 | --- | --- | --- | --- |
 | [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks.md) | Supported | Supported | Subscription funded with LINK or native BNB (tBNB on testnet) |
-| [Supra dVRF V3](https://docs.supra.com/dvrf/learn-supra-dvrf/networks) | Supported | Supported | Prepaid subscription deposit with consumer contract whitelisting |
 
 Use each provider's network page for current contract addresses, fees, and request limits. Select the BSC mainnet or BSC testnet deployment for your network.
 
@@ -2353,12 +2352,10 @@ Use the [subscription method](https://docs.chain.link/vrf/v2-5/subscription/crea
 
 Requests can be paid in LINK or native BNB. On testnet, funding the subscription with tBNB and enabling native payment avoids the need to obtain testnet LINK. Follow the [request and callback guide](https://docs.chain.link/vrf/v2-5/subscription/get-a-random-number.md) to configure payment and receive randomness through `fulfillRandomWords`.
 
-## Supra dVRF V3
+## Native direct funding
 
-[Create a subscription](https://docs.supra.com/dvrf/build-third-party-evm-networks/create-your-subscription) using the BSC deposit contract, [whitelist your consumer contract](https://docs.supra.com/dvrf/build-third-party-evm-networks/add-contracts-to-subscription), and [deposit funds](https://docs.supra.com/dvrf/build-third-party-evm-networks/deposit-and-withdraw-funds) to cover requests. Configure the router and deposit addresses from the BNB Mainnet or BNB Testnet entry in the [network list](https://docs.supra.com/dvrf/learn-supra-dvrf/networks).
-
-Supra charges callback transaction gas plus a service fee of **30% of that gas cost**, deducted automatically from the subscription deposit. Follow its [request and callback guide](https://docs.supra.com/dvrf/build-third-party-evm-networks/request-random-numbers) and restrict the consumer callback to the configured router.
+For a one-off request, [use direct funding](https://docs.chain.link/vrf/v2-5/direct-funding/get-a-random-number) and the VRF wrapper listed for your network. Set native payment and fund the consumer contract with enough BNB or tBNB to cover the wrapper's quoted request cost. This route does not require a subscription or testnet LINK, but still requires tBNB for the request and transaction gas.
 
 ## Test an integration
 
-Get tBNB from the [BSC testnet faucet](./faucet.md), fund the provider subscription, and register your consumer contract. Submit a randomness request and confirm that the matching callback succeeds and stores the random result in your consumer before moving to mainnet. A deployed contract or a successful request transaction alone does not confirm that randomness was delivered.
+Get tBNB from the [BSC testnet faucet](./faucet.md), then fund your subscription and register the consumer, or fund your direct-funding consumer. Submit a randomness request and confirm that the matching callback succeeds and stores the random result in your consumer before moving to mainnet. A deployed contract or a successful request transaction alone does not confirm that randomness was delivered.

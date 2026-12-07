@@ -23,7 +23,7 @@
 - [Ecosystem](https://dappbay.bnbchain.org/)
 - **Developers**
   - [Quick Guide](https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/): Everything a developer needs to start building on BSC.
-  - [VRF on BNB Smart Chain](https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/): Chainlink VRF v2.5 and Supra dVRF V3 subscriptions on BSC mainnet and testnet.
+  - [VRF on BNB Smart Chain](https://docs.bnbchain.org/bnb-smart-chain/developers/vrf/): Chainlink VRF v2.5 subscription and direct funding on BSC mainnet and testnet.
   - [Official Developer Kit](https://docs.bnbchain.org/developer-kit/): Official SDK guides and middleware for BSC, opBNB, and Greenfield.
   - [Dev-Tools](https://www.bnbchain.org/en/dev-tools)
   - **JSON-RPC**
