@@ -31,3 +31,4 @@ title: "Frequently Asked Questions"
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](./why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated.md)

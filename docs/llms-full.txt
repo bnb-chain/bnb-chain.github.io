@@ -1614,6 +1614,7 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](../how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](../is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](../does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](../why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated.md)
 
 ## Frequently Asked Questions
 > Source: https://docs.bnbchain.org/faq/
@@ -1645,6 +1646,7 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](./why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated.md)
 
 ## How do I update my validator node's profile name, logo, and contact information? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/
@@ -2187,3 +2189,17 @@ https://github.com/bnb-chain/bsc/releases/tag/v1.8.2
 ---
 
 Applies to: BSC Geth v1.8.2 / v1.8.2-hotfix
+
+## Why does the legacy Beacon Chain–BSC bridge return deprecated? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated/
+
+### Why does the legacy Beacon Chain–BSC bridge return `deprecated`?
+
+### Answer
+The legacy bridge between Beacon Chain and BSC was retired in November 2024 when BNB Chain Fusion ended cross-chain communication between those two chains. The deployed legacy relay contract intentionally returns `deprecated` for these calls. That response is expected; it is not a Pasteur regression.
+
+Fixes for replaying historical blocks do not restore the bridge for new transfers. This answer applies to the retired Beacon Chain–BSC relay, not to other BSC bridge routes.
+
+### References
+- [Beacon Chain Final Sunset](../announce/final-sunset-bc-mainnet.md)
+- [Maintainer clarification](https://github.com/bnb-chain/reth-bsc/issues/625#issuecomment-6788468146)

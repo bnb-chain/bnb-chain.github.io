@@ -300,3 +300,5 @@
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs](https://docs.bnbchain.org/faq/how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix/): How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs
 
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs](https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/): Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs
+
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated? - BSC FAQs](https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated/): Why the retired Beacon Chain–BSC relay returns deprecated and historical replay fixes do not restore new transfers.
