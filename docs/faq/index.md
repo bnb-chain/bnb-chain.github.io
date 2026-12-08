@@ -28,3 +28,6 @@ title: "Frequently Asked Questions"
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](./can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
 - [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](./what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
 - [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](./how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)
+- [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
+- [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
+- [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
