@@ -290,3 +290,15 @@
 - [Does BNB Chain Studio support paid B402 selling for Altana? - FAQs](https://docs.bnbchain.org/faq/does-bnb-chain-studio-support-paid-b402-selling-for-altana/): Does BNB Chain Studio support paid B402 selling for Altana? - FAQs
 - [How should builders investigate MEV endpoint timeouts or HTTP 403 responses? - BSC FAQs](https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/): How should builders investigate MEV endpoint timeouts or HTTP 403 responses? - BSC FAQs
 - [MEV builders encounter "validator hostname not found" error when sending bids via gRPC - BSC FAQs](https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/): MEV builders encounter "validator hostname not found" error when sending bids via gRPC - BSC FAQs
+- [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)? - BSC FAQs](https://docs.bnbchain.org/faq/can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun/): Recovery options for validator staking funds and testnet tBNB after the Beacon Chain sunset.
+- [When is the deadline for the BSC v1.8.2 mainnet Jenner hardfork upgrade? - BSC FAQs](https://docs.bnbchain.org/faq/when-is-the-deadline-for-the-bsc-v182-mainnet-jenner-hardfork-upgrade/): Mandatory BSC Geth upgrade deadline, hosted RPC endpoints, and BEP-706 RPC behavior.
+- [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/): How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?
+- [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/): What should I do when BSC legacy sync repeatedly hits the request tracker limit?
+
+- [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet? - BSC FAQs](https://docs.bnbchain.org/faq/does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet/): Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet? - BSC FAQs
+
+- [How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs](https://docs.bnbchain.org/faq/how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix/): How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs
+
+- [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs](https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/): Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs
+
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated? - BSC FAQs](https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chain-bsc-bridge-return-deprecated/): Why the retired Beacon Chain–BSC relay returns deprecated and historical replay fixes do not restore new transfers.

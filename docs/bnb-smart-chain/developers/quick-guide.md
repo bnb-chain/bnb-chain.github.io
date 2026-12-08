@@ -23,6 +23,12 @@ BNB is the native utility token of BNB Smart Chain and is used to pay transactio
 
 - [BSC Testnet Faucet](./faucet.md)
 
+### Verifiable randomness (VRF)
+
+| Provider | Networks | Funding |
+| --- | --- | --- |
+| [Chainlink VRF v2.5](https://docs.chain.link/vrf/v2-5/supported-networks) | BSC mainnet and testnet (Chapel) | BNB or LINK; tBNB or test LINK on Chapel |
+
 For the mainnet, you can withdraw tokens directly from a centralized exchange (CEX) which supports BSC network(e.g. Binance).
 
 ## JSON-RPC API
@@ -59,8 +65,6 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [MathWallet](https://mathwallet.org/en-us/)
     - [Sequence.build](https://sequence.build/landing)
     - [Avatar](https://avatarwallet.io/)
-- Oracle
-    - [Binance Oracle](https://oracle.binance.com/docs/)
 - Account Abstraction
     - [Particle Network](https://wallet.particle.network/)
     - [Biconomy](https://docs.biconomy.io/supportedchains/)
@@ -73,3 +77,10 @@ Official tools index (SDK cards, MCP, Ask AI): [BNB Chain Developer Kit](../../d
     - [DappBay](https://dappbay.bnbchain.org/ranking/chain/bnb-smart-chain)
 
 For more tools and details, you can refer to [BSC Dev Tools](https://www.bnbchain.org/en/dev-tools).
+
+### Price feeds
+
+| Provider | Network |
+| --- | --- |
+| [Atlas Oracle](https://docs.atlasoracle.io/) | BSC mainnet |
+| [APRO](https://docs.apro.com/en/data-push/price-feed-contract#bnb-smart-chain-mainnet) | BSC mainnet |

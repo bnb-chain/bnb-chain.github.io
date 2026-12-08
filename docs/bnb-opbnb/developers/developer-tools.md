@@ -17,7 +17,6 @@ One of our main objectives is to expand the adoption and utility of opBNB as a h
 | Use Access Tooling  | Wallet                | [Binance Web3 Wallet](https://www.binance.com/en/web3wallet), [Metamask](https://metamask.io/), [TrustWallet](https://trustwallet.com/), [Particle Network](https://wallet.particle.network/), [Gem Wallet](https://gemwallet.com/), [OKX Wallet](https://www.okx.com/nl/web3), [MathWallet](https://mathwallet.org/en-us/),  [Sequence.build](https://sequence.build/landing), [Avatar](https://avatarwallet.io/), [Openfort](https://openfort.xyz) |
 |                     | Bridges               | [opBNB Bridge](https://opbnb-bridge.bnbchain.org/deposit),[PolyHedra](https://zkbridge.com/), [rhino.fi](https://app.rhino.fi/bridge?token=BNB&chainOut=OPBNB&chain=BINANCE)                                                                                                                                                                                                                                       |
 |                     | dApp Store            | [dApp Bay](https://dappbay.bnbchain.org/ranking/chain/opbnb)                                                                                                                                                                                                                                                                                                                                                       |
-| Oracles             | Price Feeds, VRF      | [Binance Oracle](https://oracle.binance.com/), [Supra](https://supraoracles.com/)                                                                                                                                                                                                                                                                                                                                  |
 | Storage             | Decentralized Storage | [BNB Greenfield](https://greenfield.bnbchain.org/en)                                                                                                                                                                                                                                                                                                                                                               |
 | Security            |                       | [AvengerDAO](https://www.avengerdao.org/)                                                                                                                                                                                                                                                                                                                                                                          |
 | Account Abstraction |                       | [Particle Network](https://wallet.particle.network/), [Biconomy](https://docs.biconomy.io/supportedchains/), [CyberConnect](https://cyberconnect.me/), [Openfort](https://openfort.xyz)                                                                                                                                                                                                                                                                |
@@ -79,13 +78,13 @@ Essential component as the BNB Chain moves towards decentralization. [XDao](http
 
 ## Oracle
 
-[Binance Oracle](https://oracle.binance.com/docs/) has started supporting opBNB since Day1. Feel free to reach Binance Oracle for product support and demo.
+Use a price-feed provider that documents the exact opBNB network and feed contract you intend to use. BSC price-feed addresses do not apply to opBNB.
 
 # For Game/Social Media
 
 ## VRF
 
-[Binance Oracle](https://oracle.binance.com/docs/vrf/overview) has support for opBNB VRF. Feel free to reach Binance Oracle for product support and demo. 
+Use a VRF provider only if it documents a current deployment on your opBNB network. Chainlink's BSC VRF listing does not establish opBNB support.
 
 ## NFT Marketplace & Minting
 
