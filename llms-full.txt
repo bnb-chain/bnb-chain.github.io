@@ -1611,6 +1611,9 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](../can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
 - [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](../what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
 - [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](../how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)
+- [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](../how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
+- [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](../is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
+- [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](../does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
 
 ## Frequently Asked Questions
 > Source: https://docs.bnbchain.org/faq/
@@ -1639,6 +1642,9 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [Can I recover validator staking funds or testnet tBNB after the Beacon Chain sunset (BEP-333)?](./can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun.md)
 - [What should I do when BSC legacy sync repeatedly hits the request tracker limit?](./what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit.md)
 - [How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?](./how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182.md)
+- [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
+- [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
+- [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
 
 ## How do I update my validator node's profile name, logo, and contact information? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/
@@ -1700,12 +1706,12 @@ Applies to: Reth-BSC deployments using an ext4 blobstore
 
 ### When is the deadline for the BSC v1.8.2 mainnet Jenner hardfork upgrade?
 
-The BSC Mainnet Jenner hardfork is scheduled for **December 8, 2026, at 02:30:00 UTC** (Unix timestamp `1796697000`).
+The BSC Mainnet Jenner hardfork was scheduled for **December 8, 2026, at 02:30:00 UTC** (Unix timestamp `1796697000`). That scheduled activation time has passed.
 
 ### Who must upgrade?
-This is a mandatory upgrade for all BSC Mainnet node operators, MEV builders, and sentry operators. Replace the BSC Geth binary with **v1.8.2-hotfix** and restart before activation. Upgrade early enough to check that your node is running correctly.
+All BSC Mainnet node operators, MEV builders, and sentry operators were required to run a Jenner-compatible release before the scheduled activation. **v1.8.2** is the original BSC Geth Jenner compatibility release. **v1.8.2-hotfix** adds the later BlobPool deadlock fix and is recommended, especially for public P2P nodes; its release notes do not establish a separate mandatory hotfix minimum for every node.
 
-If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release; v1.8.2 is the original BSC Geth Jenner release; v1.8.2-hotfix includes the subsequent BlobPool deadlock fix. Follow the [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify the binary checksum, and check synchronization after restarting.
+If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release. Follow the [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify the binary checksum, and check synchronization after restarting.
 
 ### Do applications need new RPC URLs?
 Jenner does not itself prescribe new third-party RPC URLs. If you use a hosted RPC service, follow your provider's upgrade and endpoint notices; do not treat the hardfork as a guarantee that any particular provider URL will remain available. If you operate the underlying nodes, you must upgrade them.
@@ -2120,3 +2126,64 @@ As of December 4, 2026, [PR #3876](https://github.com/bnb-chain/bsc/pull/3876), 
 
 Applies to: BSC Geth legacy history sync; reported on v1.8.2
 
+
+## Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet/
+
+### Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?
+
+### Question
+Does BSC v1.8.2-hotfix apply to both Mainnet and Testnet?
+
+### Answer
+Do not infer network support from the audience of a single announcement. The official v1.8.2-hotfix release includes both mainnet.zip and testnet.zip configuration assets. The announcement discussed in the source case targeted Mainnet; that does not establish that the release is Mainnet-only or determine Testnet upgrade deadlines.
+
+The release recommends upgrading, especially for public P2P nodes. Use the configuration for the network you operate and check that network's current upgrade instructions and activation schedule. Keep this hotfix recommendation separate from the mandatory v1.8.2 Jenner compatibility upgrade for BSC Mainnet.
+
+### Reference
+https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix
+
+---
+
+Applies to: BSC Geth v1.8.2-hotfix
+
+## How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix/
+
+### How should I interpret the release status of BSC Geth v1.8.2-hotfix?
+
+### Answer
+As checked on December 8, 2026, the official GitHub release for v1.8.2-hotfix is not marked as a pre-release. Its release notes recommend upgrading, especially for public P2P nodes, and describe replacing the binary and restarting.
+
+The hotfix fixes a BlobPool deadlock that can stall transaction processing and block synchronization, improves history-sync peer selection, and removes a deprecated field from the chain-status script.
+
+If you previously saw a pre-release label, check the current official release page. Do not assume that BSC uses this label merely to distinguish hotfixes from numbered releases; no such general policy was established in the source case. A release label alone is not a guarantee of production safety. Review the official instructions and compatibility requirements for your current version and network before upgrading.
+
+### Reference
+https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix
+
+---
+
+Applies to: BSC Geth v1.8.2-hotfix
+
+## Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/
+
+### Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?
+
+### Answer
+The v1.8.2-hotfix release is recommended, especially for public P2P nodes. It fixes a BlobPool deadlock that can block transaction processing and stall synchronization.
+
+First identify the node role, current client version, symptoms, and whether the node exposes RPC or P2P services to the public internet. Do not assume that a validator or a non-public node can safely defer an upgrade. In the source support case, the engineer asked whether the affected node was an RPC node and said publicly exposed nodes could upgrade; no blanket delay exemption for validators was confirmed.
+
+Keep the hotfix recommendation separate from the mandatory BSC Mainnet Jenner compatibility upgrade in v1.8.2. Its scheduled activation was December 8, 2026 at 02:30 UTC. The release notes do not make v1.8.2-hotfix a separate mandatory minimum for every node.
+
+A gRPC configuration issue is not by itself evidence of the BlobPool deadlock. Provide the exact error, relevant configuration with secrets removed, client version, and when the failure occurs so support can diagnose it.
+
+### References
+https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix
+https://github.com/bnb-chain/bsc/releases/tag/v1.8.2
+
+---
+
+Applies to: BSC Geth v1.8.2 / v1.8.2-hotfix

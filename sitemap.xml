@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -969,6 +969,10 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/</loc>
          <lastmod>2026-12-04</lastmod>
     </url>
@@ -979,6 +983,14 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/</loc>
          <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/</loc>
@@ -1010,7 +1022,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/when-is-the-deadline-for-the-bsc-v182-mainnet-jenner-hardfork-upgrade/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc/</loc>
@@ -1022,7 +1034,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
