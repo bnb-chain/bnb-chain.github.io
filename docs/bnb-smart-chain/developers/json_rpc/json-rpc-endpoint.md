@@ -64,6 +64,8 @@ You could find more endpoints from **[here](https://chainlist.org/chain/56)**.
 
 * **Blockmachine:** <https://blockmachine.io/bnb-chain-rpc>
 
+* **Holosol:** <https://holosol.xyz/> (`POST https://holosol.xyz/evm/bnb`, pay-per-call via x402 v2, no API keys)
+
 ### Starting HTTP JSON-RPC
 
 You can start the HTTP JSON-RPC with the --http flag
