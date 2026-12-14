@@ -32,7 +32,7 @@ For one transaction, `gasUsed` should not exceed its declared limit. If it looks
 
 | Area | Notes |
 |---|---|
-| EVM semantics | Full Prague from genesis, no fork ramp. |
+| EVM semantics | Fresh devnets activate Osaka at genesis. Check the target deployment with `eth_config`. |
 | Gas asset | BNB. |
 | Staking & governance contracts | `ValidatorSet`, `SlashIndicator`, `SystemReward`, `StakeHub`, `StakeCredit`, `Governor`, `GovToken`, `Timelock` at their BSC addresses ([details](../governance/system-contracts.md)). |
 | Consensus | Parlia + BLS fast finality, with `parlia_getSnapshot` / `parlia_getValidators` / `parlia_getJustifiedNumber`. |
@@ -52,7 +52,7 @@ Bytecode runs as-is. What changes meaning is anything that reasons about time or
 ## Submitting Transactions
 
 - **The base fee is pinned to zero (BEP-222), so the tip is the price:** `min(maxFeePerGas, maxPriorityFeePerGas)`. Tipping `0` pays nothing and is rejected. Fees route through the system address to `ValidatorSet`, with BEP-95 burning its share.
-- **No global mempool.** For ordinary submissions the node tries its configured TEE Gateway first, then uses validator forwarding if the Gateway is unavailable. [Private submissions and bundles](../core-concepts/mev.md) require the Gateway. No `txpool_*`, and `eth_subscribe("newPendingTransactions")` shows only this node's admissions.
+- **No global mempool.** The node accepts ordinary submissions locally and delivers them asynchronously to configured Gateways. Validator forwarding opens on incomplete coverage or prolonged non-inclusion. [Private submissions and bundles](../core-concepts/mev.md) require the Gateway. No `txpool_*`, and `eth_subscribe("newPendingTransactions")` shows only this node's admissions.
 - **Replace-by-fee needs a 10% bump and is local only.** It displaces the incumbent just in the pools holding it.
 - **Pooled transactions expire after 3 hours by default**, and that timeout is operator-configurable. A nonce more than 256 ahead is rejected at submission.
 - **`eth_getTransactionCount(addr, "latest")` returns the ordered-tip nonce and does not look ahead.** Track nonces client-side when pipelining.

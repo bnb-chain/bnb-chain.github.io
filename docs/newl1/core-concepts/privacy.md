@@ -55,7 +55,7 @@ The wallet, proving and aggregation steps describe the integration expected by t
 | Native `0x77` V1 | A public payer signs with an account nonce and declares gas and fee caps | Submit a batch using the native envelope. The proof authorizes the spends. |
 | Native `0x77` V2 EXIT | The notes fund the quoted fee. No outer payer signature or account nonce is required. | Exit using the immutable EXIT profile registered for the program. |
 
-For V1, pass the unsigned `privacyBatch` declaration to `newl1_estimateGas` before signing. For V2, read the registered fee with `quoteExit(bytes)` on the pool. Submit canonical V1 or V2 bytes to a node RPC with `eth_sendRawTransaction`. The TEE Gateway rejects native privacy envelopes, including bundle members. An encrypted note and a private route to a block builder protect different information.
+For V1, pass the unsigned `privacyBatch` declaration to `newl1_estimateGas` before signing. For V2, read the registered fee with `quoteExit(bytes)` on the pool. Submit either envelope as an individual transaction. For a private route, send the canonical bytes directly to the authenticated Gateway with `eth_sendRawTransaction`, or use `newl1_sendPrivateTransaction` on a configured node. Ordinary `eth_sendRawTransaction` on a node also permits validator forwarding. Gateway-built blocks can include V2 EXIT. An encrypted note and a private route to a block builder protect different information.
 
 ## Accessing EVM contracts with AtomicCall
 
@@ -71,7 +71,7 @@ On chain, `quoteExit(bytes)` resolves the registered program's fixed fee. The po
 
 Read `newl1_getPrivacyChainConfig("finalized")` to identify the pool, chain, and executed snapshot. For a public deposit, match the published owner commitment locally and verify the note commitment. For encrypted outputs, replay receiving-key registration, rotation, and retirement events from the pool and use the matching private viewing material. `register`, `rotateMlkem`, and `retireMlkem` manage receiving-key versions.
 
-Wallets should reconcile live log notifications against complete finalized ranges, including insertion and spending history. A missing range leaves the recovered balance unknown. Full historical pool logs may require an archive provider.
+Reconcile live notifications against finalized insertion and spending logs. If `eth_getLogs` returns `-32002` with `kind: "publicationPending"`, retry the page with `toBlock` set to the returned `completeThroughBlock`. If that height precedes the next required block, wait and retry. Advance the scan cursor past the requested range only after a successful response. A missing range leaves the recovered balance unknown. Full historical pool logs may require an archive provider.
 
 ## Security assumptions
 
@@ -87,6 +87,6 @@ The temporary BN254 Groth16 wrapper introduces a trusted-setup assumption during
 |---|---|
 | Deposit | The pool checks the immediate caller against the on-chain blacklist. Governance can pause deposits and restrict admitted token contracts. |
 | Withdrawal and EXIT | The pool screens the disclosed payout recipient against the blacklist. A later claim of payout credit also checks its destination. Hidden note owners are outside these address checks. |
-| AtomicCall | The call switch must be enabled, the entry-point address allowlisted, and the proof-bound policy ID registered for that target. The check applies to the entry address, including a proxy. It does not pin individual function selectors or the implementation behind a proxy. |
+| AtomicCall | Disabling `transferEnabled` reverts the whole batch before any input is consumed. For an otherwise accepted AtomicCall, disabling `callEnabled` or failing the target allowlist or registered policy check consumes the inputs and fee and returns the principal as an Open Note (member outcome `0x03`). The check applies to the entry address, including a proxy. It does not pin individual function selectors or the implementation behind a proxy. |
 
 For confidentiality *before ordering* through a TEE, see [MEV and the TEE Gateway](mev.md).

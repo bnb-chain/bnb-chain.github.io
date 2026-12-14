@@ -8,8 +8,6 @@ After submission, a client can track canonical ordering, execution, and finality
 
 ![New L1 transaction lifecycle](../../assets/newl1-transaction-lifecycle.svg)
 
-The diagram labels the earlier pre-confirmation feed. For the current client, subscribe to signed SubBlocks with `newl1_subscribe` and `["subblocks"]` on the [Gateway WebSocket](../core-concepts/tx-preconfirmation.md#how-to-subscribe).
-
 ## Submit Through Node RPC
 
 For ordinary transactions, submit signed bytes to a node RPC:
@@ -19,11 +17,11 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
   --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xSIGNED_TX"],"id":1}'
 ```
 
-When a Gateway is configured, the RPC node tries it first. Ordinary flow can fall back to validator forwarding. Private submissions and bundles require an authenticated Gateway and return an error if it is unavailable. For direct submission and the trust boundary of each path, see [MEV and the TEE Gateway](../core-concepts/mev.md).
+The returned hash confirms local admission. With Gateway ingress configured, the node wakes its delivery worker and returns while delivery proceeds asynchronously. An ordinary transaction can be forwarded to validators once the coverage window expires with an unacknowledged target, or once its inclusion-age limit is reached. Private submission through `newl1_sendPrivateTransaction` waits for the authenticated Gateway acknowledgement. For direct submission and the trust boundary of each path, see [MEV and the TEE Gateway](../core-concepts/mev.md).
 
 ## Pool States
 
-These states describe transactions admitted to the queried node’s local pool. When the Gateway acknowledges a submission, the RPC node returns the transaction hash without adding it to its own pool. Use canonical block and receipt queries to track inclusion and execution.
+These states describe transactions admitted to the queried node’s local pool. Query the submitting node while its Gateway worker delivers the ordinary transaction. Use canonical block and receipt queries to track inclusion and execution.
 
 | Pool state | Meaning |
 |---|---|

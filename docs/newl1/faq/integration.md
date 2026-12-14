@@ -85,7 +85,7 @@ The lane registry configures minimum gas capacity. There is no lane-specific gas
 
 Ordinary transactions are primarily ordered by effective gas price, subject to nonce and capacity constraints; increasing `gasLimit` alone does not improve rank. FIFO is not guaranteed. Higher fees cannot reorder already-emitted SubBlocks.
 
-The Gateway compares bundles by their declared-gas-weighted effective tip, with arrival sequence and hash as tie-breakers. See [bundle admission and ordering](../core-concepts/mev.md#bundle-admission-and-ordering).
+The Gateway compares bundles by their declared-gas-weighted effective tip, with arrival sequence and hash as tie-breakers between bundles. At equal score, eligible ordinary transactions go first. See [bundle admission and ordering](../core-concepts/mev.md#bundle-admission-and-ordering).
 
 ### Can one account send independent transactions concurrently using nonce_key?
 
@@ -151,11 +151,11 @@ The current Gateway gives searchers no fixed backrun window. Its configurable 20
 
 ### Are bundles supported, and can they change an earlier SubBlock's order?
 
-Yes, the Gateway admits bundles after simulation and detection checks. It appends an admitted bundle as a contiguous ordered group. A successful simulation cannot guarantee the same outcome against the eventual execution state.
+Submit signed legacy transactions in execution order to the public Gateway HTTPS adapter. A typed member rejects the whole bundle before simulation. The Gateway appends an admitted bundle as a contiguous ordered group. A successful simulation cannot guarantee the same outcome against the eventual execution state.
 
 ### Can a gateway operator run its own backrun strategy? Will independent searchers have equal access?
 
-External searchers can submit bundles under the Gateway's published scoring and detection rules. An open-source built-in backrun strategy and explicit profit distribution are future work. The chain already distinguishes proved and local blocks for protocol fees. See [fee distribution and unproved blocks](../core-concepts/mev.md#fee-distribution-and-unproved-blocks).
+External searchers can submit bundles under the Gateway's published scoring and detection rules. The registered builder can claim its accrued share of protocol fees from proved blocks. A built-in backrun strategy and sharing additional arbitrage profits remain future work. See [fee distribution and unproved blocks](../core-concepts/mev.md#fee-distribution-and-unproved-blocks).
 
 ### Does no global mempool or TEE ordering eliminate harmful MEV?
 

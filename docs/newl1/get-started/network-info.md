@@ -25,7 +25,7 @@ title: Network Information - New L1
 | Consensus | enhanced Parlia (turn rotation + BLS fast finality) |
 | Block interval | 200 ms |
 | Turn length (blocks per validator, per rotation) | 16 |
-| EVM | Full Prague from genesis, no fork ramp |
+| EVM | Osaka from genesis on fresh devnets. Check older deployments with `eth_config`. |
 | Base fee | Pinned to `0` (BEP-222), so the priority fee is the entire price |
 | Fee model | Charged on the declared gas limit, not gas used ([details](./migrate-from-bsc.md#you-pay-for-your-declared-gas-limit)) |
 | Per-transaction gas cap | 16,777,216 (BEP-652 / EIP-7825) |

@@ -8,7 +8,7 @@ New L1 is designed for open, auditable MEV and low-latency trading. Searchers ca
 
 ## Transaction flow and latency
 
-New L1 has no global mempool. Direct routing removes the wait for network-wide transaction propagation from the path to the builder. With a Gateway configured, a node RPC sends ordinary transactions to the TEE first over prewarmed HTTP/2 connections. Bounded batching and separate submission and block-production connections keep a block build from holding up new transactions. The Gateway packs incrementally on a configurable 20 or 50 ms tick and can emit early when enough bytes accumulate. Subscribers can observe the prefix ahead of the target 200 ms block interval. These are packing and block intervals. A user's time to inclusion also depends on network transit, nonce readiness, capacity and the permit deadline.
+New L1 has no global mempool. Direct routing removes the wait for network-wide transaction propagation from the path to the builder. An RPC node accepts ordinary submissions into its local pool. When Gateway ingress is configured, the node wakes its delivery worker and returns the transaction hash. The worker delivers the transaction asynchronously over prewarmed HTTP/2 connections. Bounded batching and separate submission and block-production connections keep a block build from holding up new transactions. The Gateway packs incrementally on a configurable 20 or 50 ms tick and can emit early when enough bytes accumulate. Subscribers can observe the prefix ahead of the target 200 ms block interval. These are packing and block intervals. A user's time to inclusion also depends on network transit, nonce readiness, capacity and the permit deadline.
 
 ![Wallet and searcher flow through RPC routing, TEE SubBlocks, validator fallback, and on-chain settlement](../../assets/newl1-mev.svg)
 
@@ -16,13 +16,15 @@ New L1 has no global mempool. Direct routing removes the wait for network-wide t
 
 | Submission | Who sees the transaction before ordering? | If the Gateway is unavailable |
 |---|---|---|
-| Ordinary transaction through an RPC node | The RPC operator and the configured next hop | The RPC node can forward ordinary transactions to validators. |
+| Ordinary transaction through an RPC node | The RPC operator, configured ingress Gateways and any validators reached by fallback | The RPC node can forward ordinary transactions to validators. |
 | `newl1_sendPrivateTransaction` through a configured RPC | The RPC operator and the authenticated Gateway | The request fails. Private flow stays out of validator forwarding. |
 | Transaction or bundle sent directly to the Gateway | TLS terminates inside the TEE. The client checks the registered TLS key before sending. | The request fails. Direct submission has no fallback. |
 
-There are two fallback decisions. An ordinary RPC submission can go straight to the validator forwarding path if no Gateway is configured or the Gateway request fails. A validator that has already *issued a production permit* must wait for its expiry before building locally. Private transactions and bundles never enter the ordinary forwarding path. An intermediary RPC operator sees the bytes it receives.
+Without Gateway ingress, ordinary submissions use validator forwarding. With ingress configured, forwarding opens after the initial coverage window if any target lacks a valid acknowledgement. Even with full coverage, a transaction still awaiting inclusion becomes eligible for forwarding at `max_unincluded_age_ms` (default 30 seconds from local admission). Gateway retries continue after forwarding opens.
 
-The Gateway uses New L1 transaction decoding and lane-aware packing, including eligible native AA batches (`0x76`). One integration exception is native privacy (`0x77`): Gateway admission rejects this type, including inside bundles. Submit V1 batches and V2 EXIT through the standard node RPC's `eth_sendRawTransaction` and ordinary validator path. A private-only Gateway request cannot deliver them.
+A validator that has issued a production permit waits for that permit to expire before building locally. This deadline governs block production independently of the RPC node’s forwarding timers. Private submissions and bundles use only the selected Gateway.
+
+Single-transaction Gateway ingress accepts native AA (`0x76`) and both native privacy (`0x77`) envelopes, V1 and V2 EXIT. Send the signed or proof-authorized bytes directly with `eth_sendRawTransaction` on the authenticated Gateway, or use `newl1_sendPrivateTransaction` on a configured node. The latter returns the hash after it verifies the Gateway acknowledgement. A Gateway-built block can include EXIT.
 
 ## What users can audit
 
@@ -46,15 +48,15 @@ On the Gateway's public WebSocket adapter, a searcher can subscribe to signed Su
 
 Each `newl1_subscription` notification carries a signed chunk. Searchers can evaluate a backrun against a published trade and submit a bundle for the remaining suffix. The service exposes a stream of published transactions. It does not give searchers a global feed of pending private orders or guarantee an arbitrage window. An optional built-in backrun strategy is a future design.
 
-On a Gateway with the public adapter enabled, submit one object to `newl1_sendBundle`. Replace each placeholder with a signed EIP-2718 transaction in execution order.
+Submit one object to `newl1_sendBundle` on the public Gateway HTTPS adapter. Replace each placeholder with a signed legacy transaction in execution order. A typed member, including an EIP-1559 transfer, causes the entire bundle to fail admission before simulation.
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"newl1_sendBundle","params":[{"transactions":["0xSIGNED_TX_1","0xSIGNED_TX_2"]}]}
+{"jsonrpc":"2.0","id":1,"method":"newl1_sendBundle","params":[{"transactions":["0xSIGNED_LEGACY_TX_1","0xSIGNED_LEGACY_TX_2"]}]}
 ```
 
 The Gateway simulates the bundle on an executed ancestor of the target parent. A revert, failed simulation, timeout, or detected sandwich rejects the bundle. Detection covers swaps from configured V2/V3 pools within that bundle. Cross-bundle activity and unconfigured pools fall outside its coverage. The admission response identifies the simulation ancestor. State can change before the transactions execute.
 
-An admitted bundle competes as one contiguous item. Its score is the sum of each transaction's effective tip times its declared gas limit, divided by total declared gas. Ties use arrival sequence, then hash. The Gateway can append to a streamed prefix. It preserves the bundle's internal order, while each transaction still has its own execution outcome. The request takes only the ordered transactions and accepts no target block. The service accepts up to 32 transactions, 5 million declared gas, and 254 KiB per bundle. Pending bundles expire after 60 seconds or when an executed nonce consumes a constituent transaction.
+An admitted bundle competes as one contiguous item. Its score is the sum of each transaction's effective tip times its declared gas limit, divided by total declared gas. At equal score, the packer selects eligible ordinary transactions first. Between bundles with equal scores, arrival sequence breaks the tie, followed by bundle hash. The Gateway can append to a streamed prefix. It preserves the bundle's internal order, while each transaction still has its own execution outcome. The request takes only the ordered transactions and accepts no target block. The service accepts up to 32 transactions, 5 million declared gas, and 254 KiB per bundle. Pending bundles expire after 60 seconds or when an executed nonce consumes a constituent transaction.
 
 ## Custom ordering for application lanes
 
@@ -70,12 +72,12 @@ Packing carries nonce, gas, byte and [lane budgets](multi-lane.md#guarantees) ac
 
 ## Fee distribution and unproved blocks
 
-Anyone can reproduce the **protocol fee split** for a source block using its body and the historical rates from `ValidatorSet.mevPolicyAt(epoch)`. With the initial rates, 10,000 units of transaction fees pay 1,000 to burn, 625 to SystemReward and 8,375 to the validator. The validator receives any rounding remainder. The same initial split applies to both production modes.
+To reproduce the **protocol fee split**, take the actual `value` of the fee-deposit system transaction settling the source block. A payer’s available balance at execution can cap collection below its declared fee. Read the source epoch’s rates from `ValidatorSet.mevPolicyAt(epoch)` and, for a proved block, `mevBuilderRewardAt(epoch)`. Apply the burn, SystemReward and builder rates to the amount collected, rounding each share down. The validator receives the remainder. With the initial builder rate of zero, 10,000 units collected pay 1,000 to burn, 625 to SystemReward and 8,375 to the validator.
 
 | Proof in the block | On-chain result |
 |---|---|
-| Valid permit carrier at the end of the transaction list | Apply the proved-block reward rate. |
-| No carrier | The local block is valid under the fallback rate. Governance can increase the fallback share paid to SystemReward, reducing the validator's share. The initial policy imposes no extra financial penalty for missing proof. |
+| Valid permit carrier at the end of the transaction list | A positive builder rate settles through `depositGateway` and credits the registered builder. A zero builder rate settles through `depositWithPolicy`. |
+| No carrier | The local block settles through `depositFallback` under the fallback rate. Governance can increase the fallback share paid to SystemReward, reducing the validator's share. The initial policy imposes no extra financial penalty for missing proof. |
 | Present but invalid carrier | Reject the block. It cannot qualify for fallback settlement. |
 
-A searcher's arbitrage profit is separate from these transaction fees. Additional MEV profit attribution, Gateway/validator revenue sharing and claims are roadmap items. The current chain exposes the protocol fee policy and proof evidence. It does not settle a fixed share of off-chain arbitrage profits.
+The registered builder can read its accrued fees with `builderRewards(builder)` and call `claimBuilderReward(recipient)` to collect them. Sharing additional arbitrage profits remains a roadmap item.

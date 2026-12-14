@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="727" viewBox="0 0 800 727" role="img" aria-labelledby="title desc">
   <title id="title">MEV transaction lifecycle</title>
-  <desc id="desc">Ordinary RPC traffic tries the TEE first and may fall back to validators. Searchers read published SubBlocks and submit bundles. A validator checks a complete candidate with the permit proof, or builds locally after expiry. Fee policy follows the source block.</desc>
+  <desc id="desc">Ordinary RPC submissions enter the local pool. A worker delivers them to configured Gateways while coverage and age timers govern validator forwarding. Searchers read published SubBlocks and submit bundles. A validator checks a complete candidate with the permit proof, or builds locally after expiry. Fee policy follows the source block.</desc>
   <style>
     text { font-family: Helvetica, Arial, sans-serif; fill: #1f2937; }
     .title { font-size: 26px; font-weight: bold; }
@@ -20,12 +20,12 @@
   <g transform="translate(0 70)">
     <rect x="24" y="16" width="367" height="85" rx="9" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
     <text x="207.5" y="43.5" text-anchor="middle" class="label">Wallet via node RPC</text>
-    <text x="207.5" y="63.5" text-anchor="middle" class="body">Ordinary flow tries the TEE first.</text>
-    <text x="207.5" y="83.5" text-anchor="middle" class="body">Private RPC submissions fail closed.</text>
+    <text x="207.5" y="63.5" text-anchor="middle" class="body">Admit locally, then deliver asynchronously.</text>
+    <text x="207.5" y="83.5" text-anchor="middle" class="body">Private RPC waits for Gateway acknowledgement.</text>
     <rect x="409" y="16" width="367" height="85" rx="9" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
     <text x="592.5" y="43.5" text-anchor="middle" class="label">Searcher or direct client</text>
     <text x="592.5" y="63.5" text-anchor="middle" class="body">Pin the registered TLS key.</text>
-    <text x="592.5" y="83.5" text-anchor="middle" class="body">Submit signed transactions or a bundle.</text>
+    <text x="592.5" y="83.5" text-anchor="middle" class="body">Send one transaction or a legacy-only bundle.</text>
     <rect x="208" y="143" width="568" height="86" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
     <text x="492.0" y="171.0" text-anchor="middle" class="label">TEE Gateway admits and orders</text>
     <text x="492.0" y="191.0" text-anchor="middle" class="body">Simulate bundles and screen configured pools.</text>
@@ -36,8 +36,8 @@
     <text x="592.5" y="323.5" text-anchor="middle" class="body">Searchers can backrun a published trade.</text>
     <rect x="24" y="255" width="367" height="87" rx="9" fill="#eef6ff" stroke="#6c8ebf" stroke-width="2" />
     <text x="207.5" y="283.5" text-anchor="middle" class="label">Direct validator forwarding</text>
-    <text x="207.5" y="303.5" text-anchor="middle" class="body">If Gateway submission fails, forward</text>
-    <text x="207.5" y="323.5" text-anchor="middle" class="body">ordinary transactions to validators.</text>
+    <text x="207.5" y="303.5" text-anchor="middle" class="body">Forward on incomplete coverage after the</text>
+    <text x="207.5" y="323.5" text-anchor="middle" class="body">initial window, or at the inclusion-age limit.</text>
     <rect x="409" y="373" width="367" height="86" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
     <text x="592.5" y="401.0" text-anchor="middle" class="label">Complete Gateway candidate</text>
     <text x="592.5" y="421.0" text-anchor="middle" class="body">Append signed permit + acknowledgement</text>
