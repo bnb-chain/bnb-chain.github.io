@@ -300,3 +300,9 @@
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs](https://docs.bnbchain.org/faq/how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix/): How should I interpret the release status of BSC Geth v1.8.2-hotfix? - BSC FAQs
 
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs](https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/): Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency? - BSC FAQs
+
+- [New L1 local devnet: claim error selector differs from the delivered schema - BSC FAQs](https://docs.bnbchain.org/faq/new-l1-local-devnet-claim-error-selector-differs-from-the-delivered-schema/): New L1 local devnet: claim error selector differs from the delivered schema - BSC FAQs
+
+- [What daily test-token limits apply to dedicated BNB Chain support groups? - BSC FAQs](https://docs.bnbchain.org/faq/what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups/): What daily test-token limits apply to dedicated BNB Chain support groups? - BSC FAQs
+
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated? - FAQs](https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated/): Why does the legacy Beacon Chain–BSC bridge return deprecated? - FAQs
