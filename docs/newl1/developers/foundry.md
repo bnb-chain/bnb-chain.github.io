@@ -14,23 +14,21 @@ Foundry (`forge`, `cast`, `anvil`) works against New L1's standard JSON-RPC. Rea
 ```toml
 # foundry.toml
 [profile.default]
-evm_version = "prague"
+evm_version = "osaka"
+code_size_limit = 65536
 ```
 
-New L1 runs Prague rules. Recent Foundry versions compile and test for Osaka by default, so local tests can use features the chain doesn't have (see [EVM Differences](#evm-differences)).
+New L1 runs Osaka rules, the version recent Foundry versions compile and test for by default. Pinning `evm_version` keeps local tests on the chain's rules when Foundry's default moves on. `code_size_limit = 65536` sets the limit `forge build --sizes` checks to New L1's 65,536 bytes, in place of Osaka's 24,576 (see [EVM Differences](#evm-differences)).
 
 ```sh
 RPC=https://newl1-devnet-rpc.bnbchain.org/
 
-anvil --fork-url $RPC --hardfork prague
-# In another terminal, mine one block before using the fork
-cast rpc anvil_mine 0x1 --rpc-url http://127.0.0.1:8545
+anvil --fork-url $RPC --hardfork osaka
 
 forge script script/Deploy.s.sol --rpc-url $RPC --broadcast --gas-estimate-multiplier 110
 ```
 
-- `--hardfork prague` keeps the blocks anvil mines on top of the fork on the chain's rules.
-- Mine one block before using the fork. Block headers don't include `excessBlobGas`, so calls on a fresh fork can fail with `Excess blob gas not set` until anvil mines its own block. On Foundry 1.8 this happens even with `--hardfork prague`. `forge test --fork-url` and `forge script` aren't affected.
+- `--hardfork osaka` keeps the blocks anvil mines on top of the fork on the chain's rules.
 - `--gas-estimate-multiplier 110` replaces Foundry's default of 130. See [Gas](#gas).
 - Sign with `--private-key`, `--account`, or a hardware wallet. The RPC manages no accounts (`eth_accounts` is empty and `eth_sendTransaction` isn't served), so `--unlocked` doesn't work.
 - Foundry doesn't know chain ID 1105 by name, so pass `--rpc-url` instead of a chain alias. Foundry also labels amounts as ETH. On New L1 they are BNB.
@@ -43,6 +41,7 @@ New L1 charges every transaction its full declared gas limit with no refund, and
 - **Keep a small margin anyway.** Estimates run against executed state, which trails the newest ordered block by a few blocks, and a transaction that runs out of gas is still charged its full limit. 5–10% is a reasonable start when a call's gas doesn't depend on fast-changing state.
 - **Storage refunds are never paid**, so refund-based gas optimizations save nothing.
 - **Gas reports measure execution, not cost.** `forge test --gas-report` and `forge snapshot` report EVM gas, not what a transaction is charged on chain.
+- **Local runs underprice three precompiles.** Foundry's EVM, and anvil in fork mode too, charge Ethereum's prices for ecAdd (`0x06`), ecPairing (`0x08`), and point evaluation (`0x0a`), which cost more on New L1 ([prices](../get-started/migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc)). `forge script` sets each gas limit from its local run, so a script that reaches them can run out of gas and still pay its full limit. For such a script, pass `--skip-simulation` so that `forge script` asks the node's `eth_estimateGas`, or set the limit from `cast estimate --rpc-url $RPC`.
 - **Per-transaction cap.** A transaction can declare at most 16,777,216 gas. Foundry's local test gas limit is far higher, so a large deployment can pass locally and be rejected on submission. With the default 130% multiplier, any estimate above about 12.9 million gas exceeds the cap.
 
 ## Fees
@@ -51,22 +50,17 @@ The base fee is always 0, so the priority fee is the entire gas price. Foundry e
 
 ## EVM Differences
 
-- **Prague, not Osaka.** `CLZ` (EIP-7939) isn't activated. Executing it halts and consumes all gas given to the call, while the same code passes a local test compiled for Osaka. The P256VERIFY precompile at `0x100` (EIP-7951) doesn't exist, so libraries such as OpenZeppelin's `P256` fall back to a much more expensive Solidity implementation. `evm_version = "prague"` makes local tests match the chain.
+- **Contracts can be larger than Osaka allows.** Deployed code may be up to 65,536 bytes and initcode up to 131,072 bytes, instead of Osaka's 24,576 and 49,152. The node also caps a signed transaction at 131,072 bytes, so a top-level create can't carry the full initcode limit. `CREATE` and `CREATE2` from a contract can. `eth_estimateGas` doesn't apply the transaction size cap, so a top-level create near 131,072 bytes gets an estimate and is then refused with `oversized data` on submission.
 - **`block.prevrandao` differs between fork tests and the chain.** On chain it returns the Parlia difficulty: `2` for an in-turn block, `1` for an out-of-turn one. Foundry's fork mode returns the block's `mixHash` instead, which on New L1 holds the timestamp's milliseconds. Never use it as a source of randomness.
 - **`block.timestamp` repeats.** Timestamps are whole seconds and blocks are 200 ms apart, so about five consecutive blocks share one. The milliseconds are in the low 8 bytes of `mixHash`. Code that assumes timestamps strictly increase from block to block breaks.
+- **Sub-second time comes from `0x70`.** `address(0x70).staticcall("")` returns the executing block's Unix time in milliseconds as a 32-byte big-endian `uint256`, and dividing it by 1,000 gives `block.timestamp`. In `eth_call`, `latest` and `pending` are the newest executed block, so `0x70` can trail the block your transaction lands in.
 - **No beacon roots.** The EIP-4788 beacon-roots contract (`0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02`) isn't deployed, so a call to it returns no data.
 
 ### New L1 Precompiles
 
-| Address | Purpose |
-|---|---|
-| `0x66` | BLS vote-key signature verification |
-| `0x67` | Poseidon2 permutation |
-| `0x68` | Double-sign evidence verification |
-| `0x4000` | `AccountKeychain`, the [account abstraction](../core-concepts/account-abstraction.md) key registry |
-| `0x4001` | `SignatureVerifier` |
+New L1 adds precompiles at `0x66`, `0x68`, `0x69`, `0x6a`, `0x70`, `0x4000`, and `0x4001`. [System Contracts](../governance/system-contracts.md#precompiles) lists what each one does and what it costs.
 
-Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`.
+Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`. A mocked call costs almost nothing, so size a transaction that reaches them with `eth_estimateGas` against a New L1 node.
 
 ### Lanes
 

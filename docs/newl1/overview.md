@@ -42,7 +42,7 @@ BNB is the native asset of New L1, and no new token is issued. It pays for gas a
 
 ## What This Means for Developers
 
-Existing Solidity contracts and standard wallet flows run unchanged. Contracts, opcodes, and EVM behave exactly as on any other EVM chain, since execution builds on [reth](https://github.com/paradigmxyz/reth) and [revm](https://github.com/bluealloy/revm). Four things around it changed:
+Existing Solidity contracts and standard wallet flows run unchanged. Contracts and opcodes follow Ethereum's Osaka rules. The differences include larger contract size limits, [higher prices for three precompiles](./get-started/migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc), and New L1's own precompiles ([all differences](./get-started/migrate-from-bsc.md#contracts)). The node builds on [reth](https://github.com/paradigmxyz/reth) and executes blocks with [evm2](https://github.com/alloy-rs/evm2). Four things around the EVM changed:
 
 - **You pay for your declared gas limit, not gas used.** Block space is sold by declared gas before execution runs ([details](./get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit)).
 - **There is no global mempool.** Transactions go directly to the current and next block producer, which is part of what makes pre-confirmation and Multi-Lane packing possible.
