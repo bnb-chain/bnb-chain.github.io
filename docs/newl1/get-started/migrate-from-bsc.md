@@ -70,7 +70,7 @@ Every opcode and every other Ethereum precompile keeps its Osaka price, includin
 
 A contract that forwards a fixed gas budget to a repriced precompile needs that budget measured on New L1. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
 
-New L1 also has two of BSC's own precompiles. `0x66` costs more than on BSC, and `0x68` costs the same:
+New L1 also has three of BSC's own precompiles, and only `0x66` is priced differently. `0x68` costs the same as on BSC, and so does the BEP-706 timestamp precompile at `0x70` ([price](../governance/system-contracts.md#new-l1-precompiles)):
 
 | Operation | Address | BSC | New L1 |
 |---|---|---|---|
