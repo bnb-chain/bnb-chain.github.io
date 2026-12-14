@@ -8,7 +8,7 @@ New L1 controls protocol parameters through fully on-chain, token-weighted gover
 
 ## What's Governable
 
-Protocol and system parameters: staking and slashing constants, and New L1–specific configuration such as the [Multi-Lane](../core-concepts/multi-lane.md) quotas in `LaneRegistry`. Validator-set membership itself is not a governance vote; it's decided automatically by a stake-weighted election that runs once per day (see below), while the parameters that shape staking and elections are governable.
+Protocol and system parameters: staking and slashing constants, New L1–specific configuration such as the [Multi-Lane](../core-concepts/multi-lane.md) quotas in `LaneRegistry`, and the [Cross-Chain Bridge](../core-concepts/cross-chain-bridge.md#governance)'s limits, blacklist, and guardians on both chains. Validator-set membership itself is not a governance vote; it's decided automatically by a stake-weighted election that runs once per day (see below), while the parameters that shape staking and elections are governable.
 
 ## Voting Power
 
@@ -25,7 +25,7 @@ Protocol and system parameters: staking and slashing constants, and New L1–spe
 5. **Timelock delay.** A mandatory minimum delay must elapse before the change can execute, giving the community time to react to a passed but not-yet-active change.
 6. **Execute.** The `Timelock` calls `GovHub.updateParam`, which forwards `updateParam(key, value)` to the target system contract.
 
-Two access-control gates make this the only path to change anything governed: every governed target only accepts calls from `GovHub`, and `GovHub` only accepts calls from the `Timelock`.
+Two access-control gates make this the only path to change anything governed: every governed target only accepts calls from `GovHub`, and `GovHub` only accepts calls from the `Timelock`. The bridge is the exception: bridge proposals call `CrossChainHub` directly, and it accepts those calls only from the `Timelock`, without going through `GovHub`.
 
 !!! note
     [Multi-Lane](../core-concepts/multi-lane.md) changes take effect when the delayed epoch rotation adopts the registry state from its branch-specific executed checkpoint. Read the parent snapshot configuration before relying on a new reservation.
