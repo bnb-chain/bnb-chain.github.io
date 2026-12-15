@@ -63,9 +63,9 @@ title: New L1 - High-Performance EVM L1
         <div>Governance</div>
         <p>On-chain, token-weighted parameter and validator-set governance</p>
     </a>
-    <a href="./developers/json_rpc/json-rpc-endpoint">
-        <div>JSON-RPC Reference</div>
-        <p>Standard eth_* methods plus New L1 extensions</p>
+    <a href="./developers/api/endpoint">
+        <div>API Reference</div>
+        <p>Node RPC and Gateway endpoints and methods</p>
     </a>
     <a href="./faq/">
         <div>FAQ</div>

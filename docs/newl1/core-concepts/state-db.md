@@ -106,4 +106,4 @@ Finalized accumulators are archived one 2 KB row per block, written in the same 
 - **Snap sync does not exist.** It replicates a hashed state tree, and there isn't one to replicate. New nodes backfill over the chain's own P2P protocol; a checkpoint-accumulator state sync is planned to replace it.
 - **Whole-state debug reads reject with `-32004`:** `debug_dumpBlock`, `debug_accountRange`, `debug_storageRangeAt`, `debug_stateSize`, `debug_intermediateRoots`. They fail with an explicit "not supported here" rather than `-32601`, so clients don't waste a retry against another endpoint. Per-block and per-account reads are unaffected.
 
-See [JSON-RPC Endpoint](../developers/json_rpc/json-rpc-endpoint.md) for the complete RPC-surface differences.
+See [Divergences from Geth](../developers/api/rpc-api-list.md#divergences-from-geth) for the complete RPC-surface differences.

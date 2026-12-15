@@ -71,7 +71,7 @@ Foundry's EVM has none of these, in fork mode too. A call to one reaches an empt
 
 ### Lanes
 
-A lane with a nonempty scope checks nested account accesses against its scope, authenticated participants, and protocol exceptions. A violation rolls back user writes and retains the declared gas charge. Unscoped lanes have ordinary EVM access. Run simulations against a matching node and inspect [the adopted lane configuration](./json_rpc/newl1-api-list.md#newl1_laneconfig).
+A lane with a nonempty scope checks nested account accesses against its scope, authenticated participants, and protocol exceptions. A violation rolls back user writes and retains the declared gas charge. Unscoped lanes have ordinary EVM access. Run simulations against a matching node and inspect [the adopted lane configuration](./api/rpc-api-list.md#newl1_laneconfig).
 
 ### System Transactions
 
@@ -89,7 +89,7 @@ Fees never accrue to `block.coinbase`. They are collected at the system address 
 ## RPC Behavior
 
 - **Nonces.** `eth_getTransactionCount` counts ordered transactions but not those still waiting in the pool, and `"pending"` returns the same as `"latest"`. Back-to-back `cast send --async` calls can therefore sign two transactions with the same nonce. The second is rejected with `replacement transaction underpriced`, `nonce N already occupied by pooled tx …`, or, once the first is in a block, `nonce too low`. If its tip is higher by at least 10% and at least 1 wei, it replaces the first instead, and the first never executes. Wait until each transaction is in a block (`cast tx` shows a `blockNumber`), or pass `--nonce`. `forge script` assigns nonces itself and isn't affected.
-- **Receipts.** `eth_getTransactionReceipt` returns error `-38004`, not `null`, while the transaction's block is ordered but not yet executed. Foundry stops waiting when a receipt request returns an error, so `cast send` can exit with `-38004` even though the transaction was accepted and will execute. Run `cast receipt <TX_HASH>` again a moment later.
+- **Receipts.** `eth_getTransactionReceipt` returns `null` while execution is pending or the hash is unknown. Check `cast tx <TX_HASH>` for a block hash and retry `cast receipt <TX_HASH>` after execution.
 - **Log queries.** One `eth_getLogs` request may span at most 1,000 blocks (about 3.3 minutes) and return at most 10,000 logs and 8 MiB. Exceeding any of these fails with `-32005` instead of truncating. `cast logs` doesn't split a range for you, so query in chunks.
 - **Unexecuted blocks.** A block that is ordered but not yet executed can still be fetched by explicit number, with `stateRoot`, `receiptsRoot`, `logsBloom`, and `gasUsed` set to `null`. `cast`, and anything else that decodes blocks with alloy, rejects such a block with `invalid type: null`. Block numbers from `eth_blockNumber` never hit this, but numbers from `newl1_subscribeNewHeads` or from a transaction's `blockNumber` can. The devnet genesis block also returns these fields as `null`, so `cast block 0` and `cast chain` fail the same way.
 - **No state proofs.** `eth_getProof` fails with `-32004`, so `cast proof` doesn't work (see [State DB](../core-concepts/state-db.md)).

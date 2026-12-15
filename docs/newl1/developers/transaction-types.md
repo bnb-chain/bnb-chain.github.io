@@ -48,7 +48,7 @@ One transaction, signed by an account or by a delegated key, carrying a batch of
 - **`nonce_key` must be zero.** Parallel nonce lanes are reserved but not enabled.
 - **One nonce per transaction.** An inline `key_authorization` is prepended as a call, so combining it with a `CREATE` in the same transaction is rejected. Do the authorization first, or deploy from a standalone transaction.
 - **Session-key spend limits count gas.** It is counted at the declared gas limit, like everything else.
-- **Key state is readable at any time** via [`newl1_getKey(account, keyId)`](./json_rpc/newl1-api-list.md#newl1_getkey). Keys can also be managed from an ordinary transaction by calling `authorizeKey` / `revokeKey` on the `AccountKeychain` precompile at `0x…4000`, so you don't need an AA transaction to bootstrap one.
+- **Key state is readable at any time** via [`newl1_getKey(account, keyId)`](./api/rpc-api-list.md#newl1_getkey). Keys can also be managed from an ordinary transaction by calling `authorizeKey` / `revokeKey` on the `AccountKeychain` precompile at `0x…4000`, so you don't need an AA transaction to bootstrap one.
 
 ## `0x77` Shielded Transaction
 
@@ -61,4 +61,4 @@ Two versioned envelopes reach [PrivacyPool](../core-concepts/privacy.md). Submit
 | Gas | The payer is charged the declared limit, including for a failed execution. | Pool policy fixes the gas and price. An invalid EXIT is rejected before inclusion. |
 | RPC identity | `from` and `nonce` belong to the payer. | `from` is the last 20 bytes of the transaction hash and `nonce` displays zero. Neither identifies a paying account. |
 
-For V1, pass an unsigned `privacyBatch` request to `newl1_estimateGas`, then sign with the chosen gas limit. For V2, call the pool's `quoteExit(bytes)` on the envelope. Submit either envelope individually using `eth_sendRawTransaction` at the Gateway or ordinary node RPC. For private delivery through a configured node, use `newl1_sendPrivateTransaction`. Both versions expose `privacyVersion` and canonical `raw` in transaction queries and count toward General gas. To submit a service batch from an ordinary account, call `applyBatch(bytes)` on the pool. See [Privacy RPC](json_rpc/newl1-api-list.md#privacy-api).
+For V1, pass an unsigned `privacyBatch` request to `newl1_estimateGas`, then sign with the chosen gas limit. For V2, call the pool's `quoteExit(bytes)` on the envelope. Submit either envelope individually using `eth_sendRawTransaction` at the Gateway or ordinary node RPC. For private delivery through a configured node, use `newl1_sendPrivateTransaction`. Both versions expose `privacyVersion` and canonical `raw` in transaction queries and count toward General gas. To submit a service batch from an ordinary account, call `applyBatch(bytes)` on the pool. See [Privacy RPC](api/rpc-api-list.md#privacy-api).
