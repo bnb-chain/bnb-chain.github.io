@@ -132,6 +132,8 @@ Use `eth_subscribe` with `"newHeads"` for executed blocks or `"newPendingTransac
 
 Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. Use the returned `gasLimit` when signing. For native V1 use the [privacy request](#privacy-api). Standard transactions use `eth_estimateGas`. A signed raw envelope returns `-32602`.
 
+For a [post-quantum signature](../../core-concepts/post-quantum-accounts.md#gas) in v0.1.3, set `sigType` to `"ml-dsa-44"` or `"slh-dsa-sha2-128s"`. Include `keyId` for a delegate and omit it for a PQ root. The upgrade transaction itself uses `"secp256k1"`.
+
 ### newl1_getKey
 
 Reads the on-chain state of a delegated key in the `AccountKeychain` precompile, the key registry behind the native `0x76` [account-abstraction transaction](../transaction-types.md).
@@ -157,8 +159,8 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 
 ```jsonc
 {
-  "sigType": "0x0",                 // 0x0 secp256k1, 0x1 P256, 0x2 WebAuthn
-  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized
+  "sigType": "0x0",
+  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized or revoked
   "isRevoked": false,
   "isAdmin": false,
   "scoped": true,
@@ -167,6 +169,8 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
   "spent": "0x…"
 }
 ```
+
+Here `sigType` is a hex quantity. The values are `0x0` (secp256k1), `0x1` (P256), `0x2` (WebAuthn), `0x5` (ML-DSA-44), and `0x7` (SLH-DSA-SHA2-128s). To read the PQ root or a delegate's public-key commitment, call the [keychain views](../../core-concepts/post-quantum-accounts.md#read-key-state).
 
 This simulates `AccountKeychain.getKey` against executed state, so it accepts the same block locators as `eth_call`.
 

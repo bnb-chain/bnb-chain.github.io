@@ -179,6 +179,7 @@ nav:
       - Multi-Lane: ./newl1/core-concepts/multi-lane.md
       - Pre-confirmation: ./newl1/core-concepts/tx-preconfirmation.md
       - Account Abstraction: ./newl1/core-concepts/account-abstraction.md
+      - Post-Quantum Accounts: ./newl1/core-concepts/post-quantum-accounts.md
       - Privacy: ./newl1/core-concepts/privacy.md
       - Cross-Chain Bridge: ./newl1/core-concepts/cross-chain-bridge.md
     - Governance:

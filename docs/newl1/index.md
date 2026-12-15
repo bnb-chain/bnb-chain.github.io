@@ -37,7 +37,7 @@ title: New L1 - High-Performance EVM L1
     </a>
     <a href="./core-concepts/account-abstraction">
         <div>Native Account Abstraction</div>
-        <p>Batched calls, session keys, and sponsored gas, with no bundler required</p>
+        <p>Batched calls, session keys, sponsored gas, and post-quantum signatures</p>
     </a>
     <a href="./core-concepts/tx-preconfirmation">
         <div>Transaction Pre-confirmation</div>

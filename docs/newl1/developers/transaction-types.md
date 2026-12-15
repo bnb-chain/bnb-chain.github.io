@@ -8,7 +8,7 @@ Standard Ethereum transactions (legacy, EIP-2930, EIP-1559) work exactly as you'
 
 | Type | Name | Use it for |
 |---|---|---|
-| `0x76` | [Account abstraction](#0x76-account-abstraction) | Atomic call batches, session/admin keys, passkey signing, gas sponsorship |
+| `0x76` | [Account abstraction](#0x76-account-abstraction) | Atomic call batches, session/admin keys, passkey and post-quantum signing, gas sponsorship |
 | `0x77` | [Shielded transaction](#0x77-shielded-transaction) | Signed service batches and proof-funded exits |
 
 Both are submitted through plain `eth_sendRawTransaction` and produce ordinary receipts (with `type` `0x76` / `0x77`). EIP-4844 (`0x03`) and EIP-7702 (`0x04`) are rejected. The two types above sit in a high, self-assigned range so a future upstream type can't collide with them.
@@ -39,8 +39,9 @@ One transaction, signed by an account or by a delegated key, carrying a batch of
 
 1. **Sponsor first, if any.** The fee payer signs `fee_payer_signature_hash(sender)`, a hash over the transaction body and the sender address, so a sponsorship can't be lifted onto a different sender. Self-sponsorship is rejected.
 2. **Then the account.**
-    - A root key signs the transaction's own signing hash directly.
-    - A keychain key (admin or access) signs an account-bound hash instead: the signing hash re-hashed together with the account address, so a key's signature can't be replayed against another account. Secp256k1, P256, and WebAuthn signatures are all accepted.
+    - A classical root key signs the transaction's own signing hash directly.
+    - A classical delegated key (admin or access) signs an account-bound hash instead: the signing hash re-hashed together with the account address, so a key's signature can't be replayed against another account. Secp256k1, P256, and WebAuthn signatures are all accepted.
+    - A post-quantum root or delegate signs an [algorithm-specific message](../core-concepts/post-quantum-accounts.md#sign-a-transaction) bound to the account. Both include the public key in the signature.
 3. Submit the EIP-2718 payload via `eth_sendRawTransaction`.
 
 ### Gotchas
@@ -48,7 +49,7 @@ One transaction, signed by an account or by a delegated key, carrying a batch of
 - **`nonce_key` must be zero.** Parallel nonce lanes are reserved but not enabled.
 - **One nonce per transaction.** An inline `key_authorization` is prepended as a call, so combining it with a `CREATE` in the same transaction is rejected. Do the authorization first, or deploy from a standalone transaction.
 - **Session-key spend limits count gas.** It is counted at the declared gas limit, like everything else.
-- **Key state is readable at any time** via [`newl1_getKey(account, keyId)`](./api/rpc-api-list.md#newl1_getkey). Keys can also be managed from an ordinary transaction by calling `authorizeKey` / `revokeKey` on the `AccountKeychain` precompile at `0x…4000`, so you don't need an AA transaction to bootstrap one.
+- **Key state is readable at any time** via [`newl1_getKey(account, keyId)`](./api/rpc-api-list.md#newl1_getkey). Classical delegates can also be managed from an ordinary transaction by calling `authorizeKey` / `revokeKey` on the `AccountKeychain` precompile at `0x…4000`, so you don't need an AA transaction to bootstrap one.
 
 ## `0x77` Shielded Transaction
 
