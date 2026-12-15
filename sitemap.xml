@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-14</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -1021,6 +1021,10 @@
          <lastmod>2026-11-09</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1046,7 +1050,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-14</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
