@@ -1066,15 +1066,15 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/overview/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/account-abstraction/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/async-execution/</loc>
@@ -1082,27 +1082,31 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/consensus/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/cross-chain-bridge/</loc>
          <lastmod>2026-11-06</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/newl1/core-concepts/mev/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/multi-lane/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/privacy/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/state-db/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/core-concepts/tx-preconfirmation/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/cross-chain-bridge/</loc>
@@ -1110,31 +1114,35 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/examples/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/foundry/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/quick-guide/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/transaction-lifecycle/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/developers/transaction-types/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
-         <loc>https://docs.bnbchain.org/newl1/developers/json_rpc/json-rpc-endpoint/</loc>
-         <lastmod>2026-10-29</lastmod>
+         <loc>https://docs.bnbchain.org/newl1/developers/api/endpoint/</loc>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
-         <loc>https://docs.bnbchain.org/newl1/developers/json_rpc/newl1-api-list/</loc>
-         <lastmod>2026-10-22</lastmod>
+         <loc>https://docs.bnbchain.org/newl1/developers/api/gateway-api-list/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/newl1/developers/api/rpc-api-list/</loc>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/faq/</loc>
@@ -1142,27 +1150,27 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/faq/general/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/faq/integration/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/get-started/migrate-from-bsc/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/get-started/network-info/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/governance/overview/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/newl1/governance/system-contracts/</loc>
-         <lastmod>2026-11-06</lastmod>
+         <lastmod>2026-12-15</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/propamms/</loc>

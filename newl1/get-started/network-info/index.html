@@ -1318,6 +1318,8 @@
       
         
       
+        
+      
     
     
     
@@ -1338,14 +1340,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1381,6 +1383,8 @@
   
     
     
+      
+        
       
         
       
@@ -1519,6 +1523,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2420,12 +2452,20 @@
 <td>High-performance EVM Layer 1 in the BNB Chain ecosystem.</td>
 </tr>
 <tr>
-<td>Gateway / RPC Endpoint</td>
-<td><a href="https://newl1-devnet-rpc.bnbchain.org/">https://newl1-devnet-rpc.bnbchain.org/</a></td>
+<td>Node RPC (HTTPS)</td>
+<td><code>https://newl1-devnet-rpc.bnbchain.org/</code></td>
 </tr>
 <tr>
-<td>WebSocket Endpoint</td>
+<td>Node WebSocket</td>
 <td><code>wss://newl1-devnet-rpc.bnbchain.org/ws</code></td>
+</tr>
+<tr>
+<td>Gateway (HTTPS)</td>
+<td><code>https://newl1-devnet-gateway.bnbchain.org/</code></td>
+</tr>
+<tr>
+<td>Gateway WebSocket</td>
+<td><code>wss://newl1-devnet-gateway.bnbchain.org/ws</code></td>
 </tr>
 <tr>
 <td>Chain ID</td>
@@ -2472,7 +2512,7 @@
 </tr>
 <tr>
 <td>EVM</td>
-<td>Full Prague from genesis, no fork ramp</td>
+<td>Osaka from genesis on fresh devnets. Check older deployments with <code>eth_config</code>.</td>
 </tr>
 <tr>
 <td>Base fee</td>
@@ -2493,7 +2533,7 @@
 </tbody>
 </table>
 <h2 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Link to this section">¶</a></h2>
-<p>Use the gateway / RPC endpoint above for HTTP JSON-RPC requests and the WebSocket endpoint for subscriptions. Use <a href="https://3c88a668d99f13eb2b89.com/">newL1Trace</a> to inspect devnet blocks and transactions. For transports and the method set a node serves, see the <a href="../../developers/json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a>.</p></div>
+<p>Use the node endpoints above for HTTP JSON-RPC and node subscriptions. The <a href="../../core-concepts/tx-preconfirmation/#how-to-subscribe">signed SubBlock stream</a> requires the separate TEE Gateway WebSocket adapter. Use <a href="https://3c88a668d99f13eb2b89.com/">newL1Trace</a> to inspect devnet blocks and transactions. For transports and the method set a node serves, see the <a href="../../developers/api/endpoint/">Endpoint</a>.</p></div>
 
 
 
@@ -2514,7 +2554,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

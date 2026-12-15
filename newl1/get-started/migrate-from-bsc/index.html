@@ -1362,6 +1362,8 @@
       
         
       
+        
+      
     
     
     
@@ -1382,14 +1384,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1425,6 +1427,8 @@
   
     
     
+      
+        
       
         
       
@@ -1563,6 +1567,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2521,7 +2553,7 @@
 <tbody>
 <tr>
 <td>EVM semantics</td>
-<td>Full Prague from genesis, no fork ramp.</td>
+<td>Fresh devnets activate Osaka at genesis. Check the target deployment with <code>eth_config</code>.</td>
 </tr>
 <tr>
 <td>Gas asset</td>
@@ -2557,7 +2589,7 @@
 <h2 id="submitting-transactions">Submitting Transactions<a class="headerlink" href="#submitting-transactions" title="Link to this section">¶</a></h2>
 <ul>
 <li><strong>The base fee is pinned to zero (BEP-222), so the tip is the price:</strong> <code>min(maxFeePerGas, maxPriorityFeePerGas)</code>. Tipping <code>0</code> pays nothing and is rejected. Fees route through the system address to <code>ValidatorSet</code>, with BEP-95 burning its share.</li>
-<li><strong>No global mempool.</strong> Transactions go straight to the current and next producer. No <code>txpool_*</code>, and <code>eth_subscribe("newPendingTransactions")</code> shows only this node’s admissions.</li>
+<li><strong>No global mempool.</strong> The node accepts ordinary submissions locally and delivers them asynchronously to configured Gateways. Validator forwarding opens on incomplete coverage or prolonged non-inclusion. <a href="../../core-concepts/mev/">Private submissions and bundles</a> require the Gateway. No <code>txpool_*</code>, and <code>eth_subscribe("newPendingTransactions")</code> shows only this node’s admissions.</li>
 <li><strong>Replace-by-fee needs a 10% bump and is local only.</strong> It displaces the incumbent just in the pools holding it.</li>
 <li><strong>Pooled transactions expire after 3 hours by default</strong>, and that timeout is operator-configurable. A nonce more than 256 ahead is rejected at submission.</li>
 <li><strong><code>eth_getTransactionCount(addr, "latest")</code> returns the ordered-tip nonce and does not look ahead.</strong> Track nonces client-side when pipelining.</li>
@@ -2566,13 +2598,13 @@
 <p>This is where <a href="../../core-concepts/async-execution/">async execution</a> shows up, and it is the biggest behavioral gap versus BSC.</p>
 <ul>
 <li><strong><code>latest</code> means executed, not ordered.</strong> State reads trail the head you see on a <code>newHeads</code> subscription. Expected, not a lagging node.</li>
-<li><strong><code>-38004</code> is retryable, <code>-38001</code> is not.</strong> Ordered-but-unexecuted versus no-such-block. On devnet2, <code>eth_getTransactionReceipt</code> uses <code>-38004</code> for “block not executed yet” and <code>null</code> for “unknown transaction”, so keep polling on the former. A <code>null</code> receipt response does not establish transaction failure.</li>
+<li><strong>Receipt polling.</strong> A pending execution or unknown hash returns <code>null</code> from <code>eth_getTransactionReceipt</code>. Retry state reads that return <code>-38004</code> after execution catches up. For <code>-38001</code>, check the block reference.</li>
 <li><strong><code>eth_getProof</code> rejects with <code>-32004</code>.</strong> State is committed with an LtHash accumulator, not an MPT (<a href="../../core-concepts/state-db/">State DB</a>). Light clients, proof-based bridges, and similar need a different design; an accumulator-native proof scheme is planned.</li>
-<li><strong><code>eth_syncing</code> is always <code>false</code>.</strong> Use <code>eth_health</code> plus block-number progress. Snap sync doesn’t exist.</li>
+<li><strong>Node readiness.</strong> Check <code>eth_health</code> for liveness and <code>eth_syncing</code> for synchronization progress.</li>
 </ul>
 <h2 id="indexers-and-explorers">Indexers and Explorers<a class="headerlink" href="#indexers-and-explorers" title="Link to this section">¶</a></h2>
 <ul>
-<li><strong>System transactions are invisible in the block body.</strong> Slashing, deposits, finality rewards, validator-set updates, and shielded drains are not in the transaction list and not counted in <code>header.gasUsed</code>. Read them via <a href="../../developers/json_rpc/newl1-api-list/#newl1_getsystemreceiptsbyblock"><code>newl1_getSystemReceiptsByBlock</code></a>; they never appear in <code>eth_getBlockReceipts</code>.</li>
+<li><strong>System transactions are invisible in the block body.</strong> Slashing, deposits, finality rewards, validator-set updates, and shielded drains are not in the transaction list and not counted in <code>header.gasUsed</code>. Read them via <a href="../../developers/api/rpc-api-list/#newl1_getsystemreceiptsbyblock"><code>newl1_getSystemReceiptsByBlock</code></a>; they never appear in <code>eth_getBlockReceipts</code>.</li>
 <li><strong>Blocks carry <code>systemTransactionsRoot</code> and <code>commitments</code>.</strong> <code>stateRoot</code>, <code>receiptsRoot</code>, <code>logsBloom</code>, and <code>gasUsed</code> are <code>null</code> while a block is ordered but unexecuted, and strict deserializers fail at the tip.</li>
 <li><strong><code>newl1_subscribeNewHeads</code></strong> delivers head, justified, and finalized numbers and hashes in one frame per canonical advance.</li>
 </ul>
@@ -2597,7 +2629,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 11:04:42 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

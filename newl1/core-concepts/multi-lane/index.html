@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.bnbchain.org/newl1/core-concepts/multi-lane/">
       
       
-        <link rel="prev" href="../state-db/">
+        <link rel="prev" href="../mev/">
       
       
         <link rel="next" href="../tx-preconfirmation/">
@@ -1247,6 +1247,8 @@
       
         
       
+        
+      
     
     
     
@@ -1267,14 +1269,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1312,6 +1314,8 @@
   
     
     
+      
+        
       
         
       
@@ -1467,6 +1471,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1541,10 +1573,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-transaction-from-submission-to-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A transaction from submission to receipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lane-assignment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lane Assignment
+        Lane assignment
       
     </span>
   </a>
@@ -1552,10 +1595,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quota-configuration" class="md-nav__link">
+  <a href="#register-and-activate-a-lane" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quota Configuration
+        Register and activate a lane
       
     </span>
   </a>
@@ -1563,10 +1606,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#timing-caveat" class="md-nav__link">
+  <a href="#scope-and-cross-lane-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Timing Caveat
+        Scope and cross-lane access
       
     </span>
   </a>
@@ -1574,10 +1617,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#for-developers" class="md-nav__link">
+  <a href="#parallel-execution-and-future-ordering-policies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For Developers
+        Parallel execution and future ordering policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devnet-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devnet example
       
     </span>
   </a>
@@ -2334,10 +2388,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-transaction-from-submission-to-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A transaction from submission to receipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lane-assignment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lane Assignment
+        Lane assignment
       
     </span>
   </a>
@@ -2345,10 +2410,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quota-configuration" class="md-nav__link">
+  <a href="#register-and-activate-a-lane" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quota Configuration
+        Register and activate a lane
       
     </span>
   </a>
@@ -2356,10 +2421,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#timing-caveat" class="md-nav__link">
+  <a href="#scope-and-cross-lane-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Timing Caveat
+        Scope and cross-lane access
       
     </span>
   </a>
@@ -2367,10 +2432,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#for-developers" class="md-nav__link">
+  <a href="#parallel-execution-and-future-ordering-policies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For Developers
+        Parallel execution and future ordering policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devnet-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devnet example
       
     </span>
   </a>
@@ -2469,38 +2545,57 @@
 
 
 <div><h1 id="multi-lane">Multi-Lane<a class="headerlink" href="#multi-lane" title="Link to this section">¶</a></h1>
-<p>Multi-Lane reserves guaranteed gas capacity inside every block for specific latency-sensitive transaction classes, called lanes, so a burst of unrelated traffic can’t crowd them out. It’s a New L1–specific mechanism with no equivalent on BNB Smart Chain.</p>
+<p>Multi-Lane lets an application request a lane tailored to its traffic. A payments app, for example, can register its token contract, select the transaction types it accepts, reserve a minimum share of block gas, and optionally limit which accounts its transactions may touch. Governance approves the configuration. The app keeps its reservation when unrelated traffic surges and can compete for additional public gas when it is busy.</p>
+<p>The longer-term goal is to support many application lanes efficiently as their workloads grow. The current registry supports up to 64 configured lanes. Future parallel execution optimizations could use lane scopes to identify independent work. Custom ordering among eligible transactions belongs to the <a href="../mev/#custom-ordering-for-application-lanes">MEV builder</a>.</p>
+<p><img alt="Example allocation of a block's user gas between two hard reservations and shared public capacity" src="../../../assets/newl1-multi-lane.svg"></p>
 <h2 id="guarantees">Guarantees<a class="headerlink" href="#guarantees" title="Link to this section">¶</a></h2>
-<p>Multi-Lane is a capacity guarantee, not an inclusion guarantee:</p>
-<ul>
-<li>A lane’s reserved gas share can never be exceeded by other traffic.</li>
-<li>When eligible transactions for that lane are available, its reserved share is preserved for them.</li>
-<li>Multi-Lane does not guarantee that any specific transaction gets included, and it does not provide first-in-first-out fairness within a lane. Ordering within a lane still follows normal fee-priority rules.</li>
-</ul>
-<h2 id="lane-assignment">Lane Assignment<a class="headerlink" href="#lane-assignment" title="Link to this section">¶</a></h2>
-<p>Lane classification is deterministic and address-based:</p>
-<ul>
-<li>Every transaction whose destination (<code>to</code>) address is a registered contract is routed to that contract’s configured lane.</li>
-<li>Unregistered addresses and contract-creation transactions fall into the default, uncapped lane.</li>
-<li>There is no calldata- or function-selector-level routing. A lane protects an address, not a use case: any transaction sent to a registered address shares that address’s lane quota, whether or not it’s the kind of traffic the lane was reserved for.</li>
-</ul>
-<h2 id="quota-configuration">Quota Configuration<a class="headerlink" href="#quota-configuration" title="Link to this section">¶</a></h2>
-<p>Lane-to-address mappings and reserved shares live in the on-chain <code>LaneRegistry</code> contract (address <code>0x0000000000000000000000000000000000003000</code>), which is governed, so changes go through the same <a href="../../governance/overview/">governance process</a> as any other protocol parameter.</p>
-<ul>
-<li>Each protected lane reserves a basis-point share of the block gas limit (for example, a lane configured at 1,500 bps receives 15% of the block’s gas limit).</li>
-<li>The default lane absorbs whatever capacity is left over, including any reserved-but-unused capacity from other lanes in that block.</li>
-<li>Lane occupancy is currently measured by each transaction’s declared gas limit, not its actual gas used, a consequence of blocks being ordered before they’re executed (see <a href="../consensus/">Consensus</a>). A transaction can therefore occupy more of a lane’s quota than it ultimately consumes.</li>
-</ul>
-<h2 id="timing-caveat">Timing Caveat<a class="headerlink" href="#timing-caveat" title="Link to this section">¶</a></h2>
-<p>Lane configuration is read from a fixed, slightly-lagged checkpoint of executed state rather than the very latest block. A governance-approved change to lane quotas therefore takes effect after a short delay (on the order of the execution lag), not on the very next block. Don’t assume same-block activation when testing a quota change.</p>
-<p>You can read the live, governance-resolved lane configuration via the <a href="../../developers/json_rpc/newl1-api-list/#newl1_laneconfig"><code>newl1_laneConfig</code></a> RPC method.</p>
-<h2 id="for-developers">For Developers<a class="headerlink" href="#for-developers" title="Link to this section">¶</a></h2>
-<p>If your protocol has latency-sensitive transaction flow (e.g. an AMM’s swap path, a lending protocol’s liquidation calls) that you want protected from unrelated congestion, the practical path is:</p>
+<p>First subtract the system settlement allowance (currently 20 million gas) from the header gas limit, down to a minimum of zero. Each lane reserves its configured share of this <strong>user gas budget</strong>, rounded down. Transactions count at their declared gas limit, including reverts. A proof-funded privacy EXIT counts at its resolved gas quote.</p>
+<p>For example, with 100 units of user gas, minima of 30 and 20 leave 50 public units. If both lanes are idle, General can still use only 50. If the first lane uses 70, it takes 40 from the public budget, leaving 10 for General or other lane excess. The second lane keeps its 20 throughout the block.</p>
+<p>Builders may interleave lanes in one ordered body. A transaction that cannot fit stays in its lane for a later packing attempt. Other senders can still fit smaller transactions. Importers independently check the whole body’s gas budget. A reservation establishes neither a fee tier nor a deadline for any individual transaction.</p>
+<h2 id="a-transaction-from-submission-to-receipt">A transaction from submission to receipt<a class="headerlink" href="#a-transaction-from-submission-to-receipt" title="Link to this section">¶</a></h2>
+<p><img alt="New L1 transaction flow through lane classification, packing, import, scope checks and settlement" src="../../../assets/newl1-lane-transaction.svg"></p>
+<p>The pool classifies a submitted transaction against the adopted configuration. The builder checks the sender’s nonce, declared gas and available capacity before packing it. If the transaction cannot fit, it stays in its lane. The next validator can check the complete body from the parent snapshot even if it never saw the builder’s SubBlocks. Execution applies the scope at the transaction’s position in that body.</p>
+<h2 id="lane-assignment">Lane assignment<a class="headerlink" href="#lane-assignment" title="Link to this section">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Transaction</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary EVM call</td>
+<td>Match the top-level destination and the outer transaction type. An empty type filter accepts every supported type. An unmatched call or contract creation goes to General.</td>
+</tr>
+<tr>
+<td>Native AA batch (<code>0x76</code>)</td>
+<td>Every call target and any fee token must match the same lane for type <code>0x76</code>. A mixed or unmatched batch, creation, or empty batch goes to General. The whole gas limit counts once.</td>
+</tr>
+<tr>
+<td>Native privacy batch or EXIT (<code>0x77</code>)</td>
+<td>Always General. An ordinary signed call to PrivacyPool can qualify for a configured lane.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="register-and-activate-a-lane">Register and activate a lane<a class="headerlink" href="#register-and-activate-a-lane" title="Link to this section">¶</a></h2>
+<p><img alt="Lane registration from a governance proposal through registry validation to epoch activation and RPC verification" src="../../../assets/newl1-lane-registration.svg"></p>
 <ol>
-<li>Identify the contract address(es) that should receive lane protection.</li>
-<li>Propose (or request) registration of that address in <code>LaneRegistry</code> with an appropriate basis-point reservation via <a href="../../governance/overview/">governance</a>.</li>
-<li>Protection is per-address, not per-function: anything sent to that address consumes the same reserved quota.</li>
-</ol></div>
+<li><strong>Describe the traffic.</strong> Choose an unused lane ID (0–254), a nonzero admin, a minimum in basis points, a name and description. Encode the entry addresses as an ABI <code>address[]</code> in <code>filterParams</code>. Use <code>filterTxTypes</code> to select envelope types and <code>filterScopes</code> to declare an optional access boundary. General (255) is implicit.</li>
+<li><strong>Propose the configuration.</strong> Through the <a href="../../governance/overview/#lifecycle">governance lifecycle</a>, propose <code>GovHub.updateParam</code> targeting <code>LaneRegistry</code> at <code>0x3000</code>, with key <code>addOrUpdateLaneConfig</code> and value <code>abi.encode(config)</code>. The registry expects the tuple in the order <code>(laneId, minGasQuotaBps, filterParams, filterScopes, filterTxTypes, admin, name, description)</code>.</li>
+<li><strong>Vote, queue and execute.</strong> After a successful vote and timelock, GovHub forwards the update. The registry checks route ownership, scope containment and overlap, and the sum of all minima against <code>reservationLimitBps</code> (initially 8,000). An invalid update reverts. Governance retains control of quotas, routing, transaction types, admin replacement and removal. The lane admin can change its own name, description and access scope.</li>
+<li><strong>Verify activation.</strong> The registry write updates stored configuration. At the delayed epoch rotation, the client reads an executed ancestor of that checkpoint on the same branch and adopts the result in the Parlia snapshot. Call <code>newl1_laneConfig</code> with no parameters. Check <code>parentHash</code>, <code>adopted</code> and <code>version</code> to identify the active snapshot. Match <code>laneRoutes[].to</code> to your entry address, then check <code>minGasQuotaBps</code>, <code>txTypes</code> and <code>filterScopes</code> in the corresponding <code>laneDefs</code> entry.</li>
+</ol>
+<h2 id="scope-and-cross-lane-access">Scope and cross-lane access<a class="headerlink" href="#scope-and-cross-lane-access" title="Link to this section">¶</a></h2>
+<p>A <strong>route</strong> decides which lane pays for the transaction’s gas. A <strong>scope</strong> lists the accounts a transaction routed to that lane may access, including through nested calls. A nonempty scope must include every route of that lane. Two configured scopes cannot claim the same address. An empty scope disables the access guard. General and unscoped transactions can still access a scoped address.</p>
+<p>For example, a swap routed through a registered router may touch both a liquidity pool and a token contract. If the router is scoped, include those dependencies in its scope. Adding the token as a scope dependency does not route direct token transfers into the swap lane. The guard also permits authenticated participants such as the sender and fee payer, required AA keychain bookkeeping, read-only precompile access, and limited protocol fee accounting. AA call targets and fee tokens still need to satisfy the lane rules.</p>
+<p>A nested access outside that boundary rolls back user writes, retains the declared gas charge and produces a failed execution. The transaction stays in its original lane. Node simulation, including <code>eth_call</code> and <code>eth_estimateGas</code>, checks the scope for the selected block.</p>
+<h2 id="parallel-execution-and-future-ordering-policies">Parallel execution and future ordering policies<a class="headerlink" href="#parallel-execution-and-future-ordering-policies" title="Link to this section">¶</a></h2>
+<p>Lane IDs impose no execution order. Two lanes can share a sender, sponsor, or state dependency, even when their configured scopes are disjoint. A <a href="../mev/#bundle-admission-and-ordering">Gateway builder</a> can interleave eligible traffic while respecting nonce dependencies, hard reservations and its published prefix.</p>
+<p>Optimistic parallel execution (OPE) is opt-in (<code>--execution.ope true</code>). The engine can run eligible transactions from different lanes on workers against the same parent state. The committer visits them in block order, checks speculative reads against the preceding transactions’ writes, and re-executes when a result is stale. It applies the lane guard to the result it commits. Receipts, gas, logs and state must match sequential execution. Native privacy transactions (<code>0x77</code>) use ordered execution. For example, two transfers that update different token contracts can be speculated at the same time. If both transactions also debit the same sponsor, the later result can require re-execution. The speedup depends on actual reads and writes.</p>
+<p>A future parallel EVM (PEVM) scheduler could use scopes to run more independent application workloads concurrently as additional lanes come online. It would still need to account for shared sponsors and other dependencies, and produce the same receipts and state as the sealed transaction order. The current OPE scheduler discovers conflicts from actual transaction accesses.</p>
+<h2 id="devnet-example">Devnet example<a class="headerlink" href="#devnet-example" title="Link to this section">¶</a></h2>
+<p>Devnets generated with the lane preset install Payment and Privacy with 2,000 bps each, empty access scopes, and legacy/EIP-1559 filters. Payment routes to the seeded token and Privacy to the pool. Other deployments can adopt different configurations.</p></div>
 
 
 
@@ -2521,7 +2616,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 22, 2026 03:32:36 UTC">October 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
   </span>
 
     

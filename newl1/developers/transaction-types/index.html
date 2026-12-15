@@ -1249,56 +1249,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="0x77 Shielded Transaction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#body_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Body
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-public-path-no-0x77-needed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Public Path (No 0x77 Needed)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gotchas_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gotchas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tooling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -1407,6 +1357,8 @@
       
         
       
+        
+      
     
     
     
@@ -1427,14 +1379,14 @@
   
   
   
-    <a href="../json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1470,6 +1422,8 @@
   
     
     
+      
+        
       
         
       
@@ -1608,6 +1562,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2437,56 +2419,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="0x77 Shielded Transaction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#body_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Body
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-public-path-no-0x77-needed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Public Path (No 0x77 Needed)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gotchas_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gotchas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tooling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -2599,7 +2531,7 @@
 <tr>
 <td><code>0x77</code></td>
 <td><a href="#0x77-shielded-transaction">Shielded transaction</a></td>
-<td>Private transfers and withdrawals, submitted without a public sender</td>
+<td>Signed service batches and proof-funded exits</td>
 </tr>
 </tbody>
 </table>
@@ -2676,68 +2608,42 @@
 <li><strong><code>nonce_key</code> must be zero.</strong> Parallel nonce lanes are reserved but not enabled.</li>
 <li><strong>One nonce per transaction.</strong> An inline <code>key_authorization</code> is prepended as a call, so combining it with a <code>CREATE</code> in the same transaction is rejected. Do the authorization first, or deploy from a standalone transaction.</li>
 <li><strong>Session-key spend limits count gas.</strong> It is counted at the declared gas limit, like everything else.</li>
-<li><strong>Key state is readable at any time</strong> via <a href="../json_rpc/newl1-api-list/#newl1_getkey"><code>newl1_getKey(account, keyId)</code></a>. Keys can also be managed from an ordinary transaction by calling <code>authorizeKey</code> / <code>revokeKey</code> on the <code>AccountKeychain</code> precompile at <code>0x…4000</code>, so you don’t need an AA transaction to bootstrap one.</li>
+<li><strong>Key state is readable at any time</strong> via <a href="../api/rpc-api-list/#newl1_getkey"><code>newl1_getKey(account, keyId)</code></a>. Keys can also be managed from an ordinary transaction by calling <code>authorizeKey</code> / <code>revokeKey</code> on the <code>AccountKeychain</code> precompile at <code>0x…4000</code>, so you don’t need an AA transaction to bootstrap one.</li>
 </ul>
 <h2 id="0x77-shielded-transaction"><code>0x77</code> Shielded Transaction<a class="headerlink" href="#0x77-shielded-transaction" title="Link to this section">¶</a></h2>
-<p>A self-authenticating transaction against the <a href="../../core-concepts/privacy/">shielded pool</a>: the two embedded zk-proofs are the authorization, so there is no outer signature and no public sender. Use it when the sender itself must stay private; use a plain <code>cast send</code> to the pool contract when it doesn’t.</p>
-<h3 id="body_1">Body<a class="headerlink" href="#body_1" title="Link to this section">¶</a></h3>
+<p>Two versioned envelopes reach <a href="../../core-concepts/privacy/">PrivacyPool</a>. Submit canonical bytes through <code>eth_sendRawTransaction</code>. The complete transaction, including ciphertexts and call context, must fit in 128 KiB.</p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Notes</th>
+<th></th>
+<th>V1 signed batch</th>
+<th>V2 proof-funded EXIT</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>chain_id</code></td>
-<td>Checked at import.</td>
+<td>Wire format</td>
+<td><code>0x77</code> followed by RLP of <code>[1, chainId, nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, pool, envelope, accessList, yParity, r, s]</code></td>
+<td><code>0x77</code> followed by RLP of <code>[2, chainId, pool, envelope]</code></td>
 </tr>
 <tr>
-<td><code>pool_proof</code>, <code>auth_proof</code></td>
-<td>Two PLONK proof blobs, exactly 864 bytes each (gnark BN254 <code>MarshalSolidity</code>).</td>
+<td>Authorization</td>
+<td>A public account signs the fee-paying transaction. The batch proof authorizes note spends.</td>
+<td>The EXIT proof authorizes spending and funds the network fee.</td>
 </tr>
 <tr>
-<td><code>pub_signals</code></td>
-<td>30 public signals, ABI-identical to the contract’s <code>uint256[30]</code>. Carries the gas limit, which is why the body has no <code>gas_limit</code> field.</td>
+<td>Gas</td>
+<td>The payer is charged the declared limit, including for a failed execution.</td>
+<td>Pool policy fixes the gas and price. An invalid EXIT is rejected before inclusion.</td>
 </tr>
 <tr>
-<td><code>output_note_data</code></td>
-<td>Three output-note delivery ciphertexts.</td>
-</tr>
-<tr>
-<td><code>call_data</code></td>
-<td>Atomic-call payload; empty for transfer and withdraw.</td>
+<td>RPC identity</td>
+<td><code>from</code> and <code>nonce</code> belong to the payer.</td>
+<td><code>from</code> is the last 20 bytes of the transaction hash and <code>nonce</code> displays zero. Neither identifies a paying account.</td>
 </tr>
 </tbody>
 </table>
-<p>There is no per-gas fee field and no gas-limit field. Both are public signals, <code>feePerGas</code> at <code>[28]</code> and <code>gasLimit</code> at <code>[29]</code>, and the contract unshields their product to the system address. The fee is therefore committed inside the proof, not bid at submission time, and the same proof cannot be re-broadcast under a different limit. <code>gasFee</code> itself is deliberately not a signal: the circuit bounds the two factors and the contract re-derives the product, so there is exactly one source of truth for it.</p>
-<p>Key public signals: <code>[0]</code> Merkle root, <code>[1..2]</code> spend nullifiers, <code>[3..5]</code> output note bodies, <code>[12]</code> operation (<code>0</code> transfer, <code>1</code> withdraw, <code>2</code> atomic call), <code>[13]</code>/<code>[14]</code> public amount and recipient, <code>[20]</code> <code>intentReplayId</code>, <code>[23]</code> <code>validUntil</code> deadline, <code>[24]</code> chain id, <code>[28]</code>/<code>[29]</code> <code>feePerGas</code> and <code>gasLimit</code>.</p>
-<h3 id="the-public-path-no-0x77-needed">The Public Path (No <code>0x77</code> Needed)<a class="headerlink" href="#the-public-path-no-0x77-needed" title="Link to this section">¶</a></h3>
-<p>Entering and leaving the pool is ordinary contract interaction with <code>ShieldedPool</code> at <code>0x…5000</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># 1. shield funds - queues a note, doesn't insert it yet</span>
-cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$POOL</span><span class="w"> </span>--value<span class="w"> </span><span class="nv">$AMOUNT</span><span class="w"> </span><span class="s2">"privDeposit(uint256,uint8,uint256,bytes)"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">$OWNER_COMMITMENT</span><span class="w"> </span><span class="nv">$SCHEME</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>0x
-
-<span class="c1"># 2. drain the queue into the Merkle tree (permissionless)</span>
-cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$POOL</span><span class="w"> </span><span class="s2">"deferBatchInsert(uint256)"</span><span class="w"> </span><span class="m">100</span>
-
-<span class="c1"># 3. spend - transfer, withdraw, or atomic call</span>
-cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$POOL</span><span class="w"> </span><span class="s2">"transact(bytes,bytes,uint256[30],bytes[3],bytes)"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">$POOL_PROOF</span><span class="w"> </span><span class="nv">$AUTH_PROOF</span><span class="w"> </span><span class="nv">$PUB_SIGNALS</span><span class="w"> </span><span class="s2">"[0x,0x,0x]"</span><span class="w"> </span>0x
-</code></pre></div>
-<p>Useful reads: <code>merkleRoot()</code>, <code>nullifierSpent(uint256)</code>, <code>pendingCount()</code> / <code>pendingHead()</code>, <code>getPrivacyInfo(address)</code>. Recipients publish their viewing keys with <code>registerPrivacyInfo(...)</code> so senders can encrypt note ciphertexts to them.</p>
-<h3 id="gotchas_1">Gotchas<a class="headerlink" href="#gotchas_1" title="Link to this section">¶</a></h3>
-<ul>
-<li><strong>Deposits are deferred.</strong> <code>privDeposit</code> only queues the note; until someone calls <code>deferBatchInsert</code>, the note is not in the tree and <code>merkleRoot()</code> hasn’t moved, so a proof built against the new root will fail.</li>
-<li><strong>Proofs are pinned to a root, a chain, and a deadline.</strong> A stale <code>pub_signals[0]</code> root, a wrong chain id, or an expired <code>validUntil</code> is rejected. Rebuild the proof rather than retrying it.</li>
-<li><strong>Nullifiers are the replay guard.</strong> Resubmitting a spent proof fails on <code>nullifierSpent</code>.</li>
-<li><strong>The proof blob length is validated at decode.</strong> Anything other than 864 bytes is rejected before execution, so a truncated proof costs a decode, not a transaction.</li>
-<li><strong><code>eth_estimateGas</code> does not apply.</strong> The gas limit is bound inside the proof, so it has to be chosen before proving: read <code>newl1_shieldedGasConstants</code> and size it from there. An accepted <code>0x77</code> is charged its full declared limit.</li>
-<li><strong>An atomic call’s payload does not go to <code>transact</code>.</strong> The spend settles and escrows the payout first; the call itself runs in a second frame, issued as <code>deliver</code>. A reverted call leaves the settlement committed and the escrow retryable; it does not undo the spend or refund the fee.</li>
-</ul>
-<h3 id="tooling">Tooling<a class="headerlink" href="#tooling" title="Link to this section">¶</a></h3>
-<p>A <code>0x77</code> transaction needs more than an RPC client: note encryption and scanning, PLONK proof generation, and encoding the envelope itself all require the shielded-pool circuit tooling, which ships with the client rather than with any general-purpose SDK.</p></div>
+<p>For V1, pass an unsigned <code>privacyBatch</code> request to <code>newl1_estimateGas</code>, then sign with the chosen gas limit. For V2, call the pool’s <code>quoteExit(bytes)</code> on the envelope. Submit either envelope individually using <code>eth_sendRawTransaction</code> at the Gateway or ordinary node RPC. For private delivery through a configured node, use <code>newl1_sendPrivateTransaction</code>. Both versions expose <code>privacyVersion</code> and canonical <code>raw</code> in transaction queries and count toward General gas. To submit a service batch from an ordinary account, call <code>applyBatch(bytes)</code> on the pool. See <a href="../api/rpc-api-list/#privacy-api">Privacy RPC</a>.</p></div>
 
 
 
@@ -2758,7 +2664,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$POOL</
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 22, 2026 03:32:36 UTC">October 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

@@ -1219,10 +1219,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#submit-through-a-gateway" class="md-nav__link">
+  <a href="#submit-through-node-rpc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit Through a Gateway
+        Submit Through Node RPC
       
     </span>
   </a>
@@ -1287,34 +1287,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Receive a Pre-confirmation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#subscribe-over-websocket" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Subscribe over WebSocket
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#one-shot-lookup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One-Shot Lookup
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1429,6 +1401,8 @@
       
         
       
+        
+      
     
     
     
@@ -1449,14 +1423,14 @@
   
   
   
-    <a href="../json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1492,6 +1466,8 @@
   
     
     
+      
+        
       
         
       
@@ -1630,6 +1606,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2401,10 +2405,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#submit-through-a-gateway" class="md-nav__link">
+  <a href="#submit-through-node-rpc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit Through a Gateway
+        Submit Through Node RPC
       
     </span>
   </a>
@@ -2469,34 +2473,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Receive a Pre-confirmation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#subscribe-over-websocket" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Subscribe over WebSocket
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#one-shot-lookup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One-Shot Lookup
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2625,24 +2601,16 @@
 
 
 <div><h1 id="transaction-lifecycle">Transaction Lifecycle<a class="headerlink" href="#transaction-lifecycle" title="Link to this section">¶</a></h1>
-<p>A transaction progresses from submission to pool admission, optional pre-confirmation, ordering, execution, and finality. Each milestone has its own RPC signal.</p>
+<p>After submission, a client can track canonical ordering, execution, and finality through node RPC. During delegated production, the Gateway can also stream an early ordering signal.</p>
 <p><img alt="New L1 transaction lifecycle" src="../../../assets/newl1-transaction-lifecycle.svg"></p>
-<h2 id="submit-through-a-gateway">Submit Through a Gateway<a class="headerlink" href="#submit-through-a-gateway" title="Link to this section">¶</a></h2>
-<p>A Gateway is a full node used as a transaction-submission edge. A dApp sends an ordinary signed transaction to its standard JSON-RPC endpoint; there is no Gateway-specific transaction format or client RPC.</p>
+<h2 id="submit-through-node-rpc">Submit Through Node RPC<a class="headerlink" href="#submit-through-node-rpc" title="Link to this section">¶</a></h2>
+<p>For ordinary transactions, submit signed bytes to a node RPC:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xSIGNED_TX"],"id":1}'</span>
 </code></pre></div>
-<p>After accepting the transaction, the Gateway keeps custody of it and sends replicas directly to the upcoming block producers selected from the validator schedule. A producer may pack its replica, but does not forward it again. This single-hop routing replaces global mempool broadcast.</p>
-<p>From a dApp’s perspective, the Gateway is simply the RPC endpoint responsible for delivery:</p>
-<ul>
-<li>Submit once with <code>eth_sendRawTransaction</code> and save the returned hash.</li>
-<li>Use the same transaction-status and chain RPCs described below.</li>
-<li>Avoid submitting the same transaction to several Gateways by default. Each accepting Gateway becomes an independent custodian, creating duplicate delivery streams rather than making the transaction inherently faster.</li>
-</ul>
-<p>The current client exposes no Gateway-specific auction or ordering API. Gateway describes the node’s routing role, not an additional on-chain transaction stage.</p>
-<p>A transaction that fails validation is rejected immediately. It never enters the pool, and the submission RPC returns the rejection reason.</p>
+<p>The returned hash confirms local admission. With Gateway ingress configured, the node wakes its delivery worker and returns while delivery proceeds asynchronously. An ordinary transaction can be forwarded to validators once the coverage window expires with an unacknowledged target, or once its inclusion-age limit is reached. Private submission through <code>newl1_sendPrivateTransaction</code> waits for the authenticated Gateway acknowledgement. For direct submission and the trust boundary of each path, see <a href="../../core-concepts/mev/">MEV and the TEE Gateway</a>.</p>
 <h2 id="pool-states">Pool States<a class="headerlink" href="#pool-states" title="Link to this section">¶</a></h2>
-<p>Once accepted, the transaction enters the receiving node’s local pool. Its sender nonce determines when it becomes eligible for packing.</p>
+<p>These states describe transactions admitted to the queried node’s local pool. Query the submitting node while its Gateway worker delivers the ordinary transaction. Use canonical block and receipt queries to track inclusion and execution.</p>
 <table>
 <thead>
 <tr>
@@ -2665,7 +2633,7 @@
 </tr>
 <tr>
 <td><code>emitted</code></td>
-<td>The transaction is in a streamed sub-block slice. This is still a local-pool state; use the pre-confirmation API for the signed event.</td>
+<td>A local packing state. Check canonical inclusion by hash.</td>
 </tr>
 <tr>
 <td><code>ordered</code></td>
@@ -2721,37 +2689,7 @@
 <li>Pool TTL defaults to 3 hours and the maintenance scan runs every 20 seconds.</li>
 </ul>
 <h2 id="receive-a-pre-confirmation">Receive a Pre-confirmation<a class="headerlink" href="#receive-a-pre-confirmation" title="Link to this section">¶</a></h2>
-<p>During its turn, the current block producer repeatedly packs ready transactions into signed sub-block slices. When a slice containing your transaction is broadcast, observers report it as <code>preconfirmed</code>.</p>
-<p>A pre-confirmation provides a fast ordering and inclusion signal, not an execution result or finality guarantee. It may later become:</p>
-<ul>
-<li><code>aborted</code> if the producer withdraws its stream; or</li>
-<li><code>superseded</code> if another block takes the height.</li>
-</ul>
-<p>Treat either event as revocation and continue tracking the transaction. Do not release funds or settle irreversible work from a pre-confirmation alone.</p>
-<h3 id="subscribe-over-websocket">Subscribe over WebSocket<a class="headerlink" href="#subscribe-over-websocket" title="Link to this section">¶</a></h3>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="s2">"2.0"</span><span class="p">,</span><span class="nt">"method"</span><span class="p">:</span><span class="s2">"newl1_subscribePreconfirmations"</span><span class="p">,</span><span class="nt">"params"</span><span class="p">:[{</span><span class="nt">"txHash"</span><span class="p">:</span><span class="s2">"0x…"</span><span class="p">}],</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
-</code></pre></div>
-<p>The filter is optional; <code>params: []</code> subscribes to every transaction. Notifications use method <code>newl1_preconfirmation</code> and contain:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"txHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"blockNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x961"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"parentHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"subBlockIndex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"subBlockHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x7"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"leader"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timestampMs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"preconfirmed"</span>
-<span class="p">}</span>
-</code></pre></div>
-<p><code>status</code> is <code>preconfirmed</code>, <code>aborted</code>, or <code>superseded</code>. If the subscriber falls behind, it receives <code>{"status":"lagged","dropped":N}</code>; perform a one-shot lookup to resynchronize.</p>
-<h3 id="one-shot-lookup">One-Shot Lookup<a class="headerlink" href="#one-shot-lookup" title="Link to this section">¶</a></h3>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","method":"newl1_getTransactionPreconfirmation","params":["0x…"],"id":1}'</span>
-</code></pre></div>
-<p>The cache retains at most 8,192 events spanning at most 80 blocks. A <code>null</code> result therefore means “not in this node’s current cache”, not “never pre-confirmed”.</p>
-<p><code>newl1_subscribeSubBlocks</code> exposes the raw signed slices for clients that verify the producer signature and transaction root themselves. The producer explicitly feeds its own published slices to local subscribers, so these subscriptions also work against the producer’s RPC and on a single-node devnet.</p>
-<p>See <a href="../../core-concepts/tx-preconfirmation/">Transaction Pre-confirmation</a> for the verification flow.</p>
+<p>A <a href="../../core-concepts/tx-preconfirmation/#how-to-subscribe">Gateway SubBlock subscription</a> shows a signed prefix during delegated production. Treat this as an early ordering signal. A local fallback block can select a different set of transactions. Check canonical inclusion by hash even if the Gateway stream ends normally.</p>
 <h2 id="order-execute-and-finalize">Order, Execute, and Finalize<a class="headerlink" href="#order-execute-and-finalize" title="Link to this section">¶</a></h2>
 <p>After the producer seals and proposes the block, ordering, execution, and their finality signals advance on separate paths:</p>
 <table>
@@ -2786,11 +2724,7 @@
 </tbody>
 </table>
 <p><code>eth_getTransactionByHash</code> also returns transactions still held in the queried node’s local pool. A non-null result proves ordering only when <code>blockHash</code> and <code>blockNumber</code> are populated.</p>
-<p>Execution is asynchronous, so an ordered transaction may not have a receipt yet. On devnet2:</p>
-<ul>
-<li><code>eth_getTransactionReceipt</code> returns <code>-38004</code> when the transaction is ordered but not yet executed. Retry.</li>
-<li>It returns <code>null</code> when the hash is unknown to that endpoint. This does not establish transaction failure.</li>
-</ul>
+<p>Execution is asynchronous, so an ordered transaction may not have a receipt yet. <code>eth_getTransactionReceipt</code> returns <code>null</code> while execution is pending or when the hash is unknown to that endpoint. This does not establish transaction failure.</p>
 <p>New L1 extends <code>eth_blockNumber</code> with an optional tag parameter:</p>
 <table>
 <thead>
@@ -2847,7 +2781,7 @@
 <li>Save the hash returned by <code>eth_sendRawTransaction</code>.</li>
 <li>Optionally watch pre-confirmations for a low-latency, revocable signal.</li>
 <li>Poll <code>eth_getTransactionByHash</code> until the transaction is ordered.</li>
-<li>Poll <code>eth_getTransactionReceipt</code>; on devnet2, retry <code>-38004</code> while execution catches up.</li>
+<li>Poll <code>eth_getTransactionReceipt</code> while it returns <code>null</code>, then check <code>status</code>.</li>
 <li>Wait for the transaction’s block to fall at or below <code>eth_blockNumber("finalized")</code> before relying irreversibly on its execution result.</li>
 <li>Use <code>newl1_getTransactionStatus</code> only to explain the local pool path, not as the source of chain finality.</li>
 </ol>
@@ -2872,7 +2806,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 11:04:42 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

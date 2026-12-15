@@ -1247,6 +1247,8 @@
       
         
       
+        
+      
     
     
     
@@ -1267,14 +1269,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1310,6 +1312,8 @@
   
     
     
+      
+        
       
         
       
@@ -1448,6 +1452,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -3337,7 +3369,7 @@
 <div><h1 id="integration-faq">Integration FAQ<a class="headerlink" href="#integration-faq" title="Link to this section">¶</a></h1>
 <p>Technical integration and partner-onboarding questions for application teams, infrastructure providers, traders, builders, and validators. For chain positioning, network status, assets, sponsorship basics, and privacy, start with the <a href="../general/">General FAQ</a>.</p>
 <div class="admonition note">
-<p class="admonition-title">Devnet guidance · Reviewed 5 November 2026</p>
+<p class="admonition-title">Devnet guidance · MEV, Multi-Lane and privacy updated 25 November 2026</p>
 <p>Devnet behavior can change between releases. Planned and proposed capabilities are identified below. Confirm the client and service version before relying on release-specific behavior.</p>
 </div>
 <h2 id="network-access-and-partner-onboarding">Network access and partner onboarding<a class="headerlink" href="#network-access-and-partner-onboarding" title="Link to this section">¶</a></h2>
@@ -3362,10 +3394,10 @@
 <h3 id="do-i-need-to-use-erc-4337-tooling-bundlers-paymasters-for-account-abstraction">Do I need to use ERC-4337 tooling (bundlers, paymasters) for account abstraction?<a class="headerlink" href="#do-i-need-to-use-erc-4337-tooling-bundlers-paymasters-for-account-abstraction" title="Link to this section">¶</a></h3>
 <p>No. New L1’s account abstraction is native, enforced by consensus rather than by a deployed EntryPoint contract, so no bundler or paymaster contract is involved. Use the native <code>0x76</code> transaction format and its signing rules. For sponsorship and optional token repayment, see <a href="../../core-concepts/account-abstraction/#fee-sponsorship">Account Abstraction</a>.</p>
 <h3 id="why-doesnt-eth_getproof-work">Why doesn’t <code>eth_getProof</code> work?<a class="headerlink" href="#why-doesnt-eth_getproof-work" title="Link to this section">¶</a></h3>
-<p>New L1 commits state with a cumulative hash accumulator instead of a Merkle-Patricia trie, so there is no trie-based proof to serve. Proof-dependent integrations need a different design; do not assume an Ethereum proof-verification path will work. See <a href="../../core-concepts/state-db/">State DB</a> and <a href="../../developers/json_rpc/newl1-api-list/#divergences-from-geth">RPC differences</a>.</p>
+<p>New L1 commits state with a cumulative hash accumulator instead of a Merkle-Patricia trie, so there is no trie-based proof to serve. Proof-dependent integrations need a different design; do not assume an Ethereum proof-verification path will work. See <a href="../../core-concepts/state-db/">State DB</a> and <a href="../../developers/api/rpc-api-list/#divergences-from-geth">RPC differences</a>.</p>
 <h3 id="what-changes-should-indexers-and-explorers-expect">What changes should indexers and explorers expect?<a class="headerlink" href="#what-changes-should-indexers-and-explorers-expect" title="Link to this section">¶</a></h3>
 <p>Handle a transaction being ordered before its receipt is available, distinguish ordering finality from execution finality, and support the native transaction types you index. Paginate log queries to the endpoint’s configured range.</p>
-<p>On devnet2, <code>eth_getTransactionReceipt</code> returns <code>-38004</code> when a transaction is ordered but not yet executed; retry while execution catches up. A <code>null</code> response means the hash is unknown to that endpoint and does not establish transaction failure. See <a href="../../developers/transaction-lifecycle/">Transaction Lifecycle</a> and <a href="../../developers/transaction-types/">Transaction Types</a>.</p>
+<p><code>eth_getTransactionReceipt</code> returns <code>null</code> when execution is pending or the hash is unknown to that endpoint. Retry while execution catches up. See <a href="../../developers/transaction-lifecycle/">Transaction Lifecycle</a> and <a href="../../developers/transaction-types/">Transaction Types</a>.</p>
 <h2 id="fees-ordering-and-account-nonces">Fees, ordering, and account nonces<a class="headerlink" href="#fees-ordering-and-account-nonces" title="Link to this section">¶</a></h2>
 <h3 id="are-fees-charged-on-gas-used-or-the-declared-gas-limit">Are fees charged on gas used or the declared gas limit?<a class="headerlink" href="#are-fees-charged-on-gas-used-or-the-declared-gas-limit" title="Link to this section">¶</a></h3>
 <p>For ordinary account transactions with a valid nonce and sufficient balance at execution, the charge is based on the declared gas limit, including when application execution reverts or runs out of gas. Unused gas does not reduce that charge. A larger limit also occupies more lane capacity. At the same effective gas price, declaring 200,000 gas costs twice as much as declaring 100,000, even if execution uses the same amount.</p>
@@ -3375,50 +3407,49 @@
 <p>Use <code>eth_estimateGas</code> for execution estimates and repeat testing after relevant state, contract, or client changes. For ordinary user transactions, receipt <code>gasUsed</code> normally reflects the declared limit rather than actual EVM consumption; execution-time invalidity has the <a href="#are-fees-charged-on-gas-used-or-the-declared-gas-limit">exceptions described above</a>. See <a href="../../get-started/migrate-from-bsc/#you-pay-for-your-declared-gas-limit">Migrating from BSC</a>.</p>
 <h3 id="what-priority-fee-should-we-set-and-do-lanes-offer-different-prices">What priority fee should we set, and do lanes offer different prices?<a class="headerlink" href="#what-priority-fee-should-we-set-and-do-lanes-offer-different-prices" title="Link to this section">¶</a></h3>
 <p>There is no universal tip that guarantees low latency or inclusion. The current devnet’s base fee is pinned to zero, so the effective price is <code>min(maxFeePerGas, maxPriorityFeePerGas)</code>; a zero tip is rejected. Operator admission floors, competition, and available capacity matter.</p>
-<p>Lane-specific minimum prices have been discussed, but a capacity reservation alone does not establish a separate fee entitlement. Confirm supported fee fields, active prices, and lane pricing for the target release. See <a href="../../developers/json_rpc/newl1-api-list/#divergences-from-geth">RPC fee behavior</a>.</p>
+<p>The lane registry configures minimum gas capacity. There is no lane-specific gas price. See <a href="../../core-concepts/multi-lane/">Multi-Lane</a>.</p>
 <h3 id="are-transactions-ordered-by-gas-price-total-fee-or-arrival-time">Are transactions ordered by gas price, total fee, or arrival time?<a class="headerlink" href="#are-transactions-ordered-by-gas-price-total-fee-or-arrival-time" title="Link to this section">¶</a></h3>
 <p>Ordinary transactions are primarily ordered by effective gas price, subject to nonce and capacity constraints; increasing <code>gasLimit</code> alone does not improve rank. FIFO is not guaranteed. Higher fees cannot reorder already-emitted SubBlocks.</p>
-<p>Bundle scoring and tie-breaking belong to the enabled service’s ruleset. Confirm them in its released specification rather than applying an unversioned draft formula to ordinary transactions or all MEV services.</p>
+<p>The Gateway compares bundles by their declared-gas-weighted effective tip, with arrival sequence and hash as tie-breakers between bundles. At equal score, eligible ordinary transactions go first. See <a href="../../core-concepts/mev/#bundle-admission-and-ordering">bundle admission and ordering</a>.</p>
 <h3 id="can-one-account-send-independent-transactions-concurrently-using-nonce_key">Can one account send independent transactions concurrently using nonce_key?<a class="headerlink" href="#can-one-account-send-independent-transactions-concurrently-using-nonce_key" title="Link to this section">¶</a></h3>
 <p>An account’s transactions still follow sequential nonce ordering. The <code>nonce_key</code> field is reserved for a second nonce dimension and must currently be zero; independent parallel nonce lanes are not enabled. Multiple transactions may be submitted, but later nonces remain dependent on earlier ones. No activation date for 2D nonces is committed.</p>
 <h2 id="reserved-lanes-and-composability">Reserved lanes and composability<a class="headerlink" href="#reserved-lanes-and-composability" title="Link to this section">¶</a></h2>
 <h3 id="what-does-a-dedicated-lane-guarantee">What does a dedicated lane guarantee?<a class="headerlink" href="#what-does-a-dedicated-lane-guarantee" title="Link to this section">¶</a></h3>
-<p>A lane reserves gas capacity for eligible traffic so unrelated demand cannot consume that reservation. It does not guarantee that a particular transaction is included, succeeds, or meets a latency deadline. Transactions within the lane still compete for its quota. Reserved-but-unused capacity can serve General traffic.</p>
+<p>A lane retains its minimum share even while idle. General traffic and each lane’s usage above its minimum compete for the public budget. Eligible transactions still need to fit and satisfy nonce and validity checks. See the <a href="../../core-concepts/multi-lane/#guarantees">worked gas example</a>.</p>
 <h3 id="who-approves-a-lane-and-how-do-we-request-reserved-capacity">Who approves a lane, and how do we request reserved capacity?<a class="headerlink" href="#who-approves-a-lane-and-how-do-we-request-reserved-capacity" title="Link to this section">¶</a></h3>
-<p>Identify the top-level destination addresses that need protection and request their registration in <code>LaneRegistry</code>, with an appropriate basis-point reservation, through <a href="../../governance/overview/">governance</a>. Registration and governed parameters require approval; a builder cannot override the adopted configuration.</p>
-<p>Check the active configuration with <a href="../../developers/json_rpc/newl1-api-list/#newl1_laneconfig"><code>newl1_laneConfig</code></a>. An inert configuration has no activated lanes. Approved changes use a lagged executed-state checkpoint, so do not assume same-block activation. Customization is limited to supported policies and parameters, not arbitrary ordering code. See <a href="../../core-concepts/multi-lane/">Multi-Lane</a>.</p>
+<p>Request entry routes, accepted transaction types, an administrator, and a minimum share through <a href="../../governance/overview/">governance</a>. At epoch rotation the client adopts the configuration from an executed ancestor. Read <a href="../../developers/api/rpc-api-list/#newl1_laneconfig"><code>newl1_laneConfig</code></a> to see what governs the next block.</p>
 <h3 id="how-is-a-transaction-assigned-to-a-lane-does-an-indirect-call-qualify">How is a transaction assigned to a lane? Does an indirect call qualify?<a class="headerlink" href="#how-is-a-transaction-assigned-to-a-lane-does-an-indirect-call-qualify" title="Link to this section">¶</a></h3>
-<p>The documented baseline uses the top-level destination address, not the function selector or the full inner call path. Calling a protected contract through an unregistered router does not inherit its reservation. Map the actual entry addresses and dependencies with engineering. Address-based routing also means different functions on the same entry address share its quota.</p>
+<p>Ordinary calls match the outer transaction type and destination. Calling through an unmatched router leaves the transaction in General. Native AA checks every call and any fee token. Native privacy envelopes always use General. See <a href="../../core-concepts/multi-lane/#lane-assignment">Lane assignment</a>.</p>
 <h3 id="will-lane-transactions-always-be-first-in-the-block">Will lane transactions always be first in the block?<a class="headerlink" href="#will-lane-transactions-always-be-first-in-the-block" title="Link to this section">¶</a></h3>
-<p>Do not infer first position or execution priority from a capacity reservation. The public <a href="../../core-concepts/multi-lane/#guarantees">Multi-Lane reference</a> establishes reserved capacity, but does not specify a universal rule requiring dedicated-lane transactions to execute before General traffic. Confirm release-specific ordering and execution rules before relying on that behavior.</p>
+<p>Builders may interleave lanes and General in a single ordered body. Validators check capacity across the complete block. Lane membership gives no position guarantee.</p>
 <h3 id="what-happens-when-a-transaction-exceeds-the-lanes-remaining-capacity">What happens when a transaction exceeds the lane’s remaining capacity?<a class="headerlink" href="#what-happens-when-a-transaction-exceeds-the-lanes-remaining-capacity" title="Link to this section">¶</a></h3>
-<p>A reservation does not guarantee that a particular transaction fits or is included in the same block. Do not assume automatic spillover into General or another dedicated lane. Confirm the target release’s overflow and admission behavior with engineering, and size transactions against the active lane quota and per-transaction gas cap. Reserved-but-unused capacity serving General traffic is a separate rule; it does not establish the reverse fallback behavior.</p>
+<p>It may use available public gas above its own minimum. If it still cannot fit, the packer leaves it in its original lane for a later attempt and can select smaller transactions from other senders.</p>
 <h3 id="can-a-transaction-interact-with-applications-in-different-lanes">Can a transaction interact with applications in different lanes?<a class="headerlink" href="#can-a-transaction-interact-with-applications-in-different-lanes" title="Link to this section">¶</a></h3>
-<p>A transaction is assigned to one lane using its top-level destination; inner calls do not acquire additional lane reservations. That classification alone does not establish whether calls between particular applications are allowed or restricted. Confirm the supported call paths and any enforced restrictions with engineering rather than treating lane assignment as a blanket ban on contract-to-contract interaction. See <a href="../../core-concepts/multi-lane/#lane-assignment">Lane Assignment</a>.</p>
+<p>An empty access scope allows ordinary EVM interactions. With a configured scope, the client checks nested accesses against the permitted addresses and protocol exceptions. Escaping the scope reverts user writes and retains the gas charge. Inner calls never acquire another reservation.</p>
 <h2 id="routing-preconfirmation-and-settlement">Routing, preconfirmation, and settlement<a class="headerlink" href="#routing-preconfirmation-and-settlement" title="Link to this section">¶</a></h2>
 <h3 id="does-no-global-mempool-mean-there-are-no-pending-transactions">Does no global mempool mean there are no pending transactions?<a class="headerlink" href="#does-no-global-mempool-mean-there-are-no-pending-transactions" title="Link to this section">¶</a></h3>
-<p>No. Gateways and producers retain local transaction pools. The submission node takes custody and forwards to upcoming producers instead of broadcasting every pending transaction across the network. A node’s pending feed or transaction-status response is a local view, not a complete network-wide order-flow feed.</p>
+<p>Nodes retain local transaction pools. Ordinary RPC traffic can use the Gateway or validator forwarding. A pending feed or transaction-status response describes only the queried node.</p>
 <h3 id="when-should-an-integration-treat-a-transaction-as-settled">When should an integration treat a transaction as settled?<a class="headerlink" href="#when-should-an-integration-treat-a-transaction-as-settled" title="Link to this section">¶</a></h3>
 <p>For settlement that depends on execution success, require a successful receipt, wait until the transaction’s block number is at or below <code>eth_blockNumber("finalized")</code>, and re-check that the canonical block hash matches its <code>blockHash</code>.</p>
 <p>Track pre-confirmation, ordering, execution, and execution finality separately. Queueing and network delay affect latency, and an ordered transaction can still revert. Raw order finality is sufficient only for decisions that depend on order alone. See <a href="../../developers/transaction-lifecycle/#order-execute-and-finalize">Transaction Lifecycle</a> and <a href="../../core-concepts/tx-preconfirmation/">Transaction Pre-confirmation</a>.</p>
 <h3 id="what-if-a-preconfirmation-is-withdrawn-is-there-a-break-rate-target-or-compensation">What if a preconfirmation is withdrawn? Is there a break-rate target or compensation?<a class="headerlink" href="#what-if-a-preconfirmation-is-withdrawn-is-there-a-break-rate-target-or-compensation" title="Link to this section">¶</a></h3>
-<p>Handle aborted and superseded notifications and continue tracking the transaction. No numerical break-rate SLA or automatic compensation is committed here. The partner discussion describes governance and operator accountability rather than a current per-revocation economic penalty. Proposed incentives for TEE fallback are a separate mechanism.</p>
+<p>A signed Gateway prefix can differ from the block eventually sealed. Reconcile against canonical blocks after a stream interruption or validator fallback. The protocol provides no break-rate or compensation guarantee.</p>
 <h2 id="mev-searchers-and-bundles">MEV, searchers, and bundles<a class="headerlink" href="#mev-searchers-and-bundles" title="Link to this section">¶</a></h2>
-<p>The answers below distinguish the documented client from the public <a href="https://forum.bnbchain.org/t/introducing-newl1-mev-solution-tee-gateway/5589">TEE Gateway proposal</a>. The proposal describes a design, not the current devnet service specification.</p>
+<p>See <a href="../../core-concepts/mev/">MEV and the TEE Gateway</a> for the client implementation. Endpoint availability and operator terms depend on the deployment.</p>
 <h3 id="what-is-the-tee-gateway-and-is-it-already-part-of-the-devnet">What is the TEE Gateway, and is it already part of the devnet?<a class="headerlink" href="#what-is-the-tee-gateway-and-is-it-already-part-of-the-devnet" title="Link to this section">¶</a></h3>
-<p>The existing gateway routes transactions. The proposed TEE Gateway adds ordering inside a trusted execution environment, with software-identity checks and MEV controls. Validators retain consensus and final-block responsibility. The TEE framework is still under development; ordinary RPC access does not establish that TEE protection is active.</p>
+<p>The client implements an optional TEE Gateway for transaction ordering, bundles, and signed SubBlocks. The validator seals the final block. Check with the deployment operator for its enabled endpoint and eligible registered key.</p>
 <h3 id="how-can-searchers-or-backrunners-access-order-flow">How can searchers or backrunners access order flow?<a class="headerlink" href="#how-can-searchers-or-backrunners-access-order-flow" title="Link to this section">¶</a></h3>
-<p>Coordinate the endpoint and enabled service version with the integration team. The documented client provides ordered SubBlock subscriptions, not a global pending-transaction feed. The public TEE Gateway proposal also describes sender-authorized hints; those proposed services are not established by ordinary RPC access. Confirm supported feeds and disclosure rules for the service you connect to.</p>
+<p>Subscribe to signed, published SubBlocks through the <a href="../../core-concepts/tx-preconfirmation/#how-to-subscribe">Gateway stream</a>. Unpublished private transactions stay inside the selected submission path.</p>
 <h3 id="will-there-be-a-100-ms-window-to-search-for-backruns">Will there be a 100 ms window to search for backruns?<a class="headerlink" href="#will-there-be-a-100-ms-window-to-search-for-backruns" title="Link to this section">¶</a></h3>
-<p>The public TEE Gateway proposal describes a 100 ms opt-in delay window. This is a proposal, not a guaranteed window on the current devnet or a commitment for the first released service. Test searcher latency budgets against the deployed version; do not derive a search window from the roughly 20 ms SubBlock cadence.</p>
+<p>The current Gateway gives searchers no fixed backrun window. Its configurable 20 or 50 ms tick controls when it packs SubBlocks. Searchers can react to a published chunk while the candidate is still open. See <a href="../../core-concepts/mev/">MEV and the TEE Gateway</a>.</p>
 <h3 id="are-bundles-supported-and-can-they-change-an-earlier-subblocks-order">Are bundles supported, and can they change an earlier SubBlock’s order?<a class="headerlink" href="#are-bundles-supported-and-can-they-change-an-earlier-subblocks-order" title="Link to this section">¶</a></h3>
-<p>Bundle service is planned in the MEV rollout. Proposed bundles preserve an ordered, contiguous group and cannot rewrite an already-emitted SubBlock prefix. Inclusion, revert handling, expiry, simulation, and retry rules require the released service specification; simulation success alone does not guarantee execution success. See the <a href="https://forum.bnbchain.org/t/introducing-newl1-mev-solution-tee-gateway/5589">TEE Gateway proposal</a>, which is not a deployment statement.</p>
+<p>Submit signed legacy transactions in execution order to the public Gateway HTTPS adapter. A typed member rejects the whole bundle before simulation. The Gateway appends an admitted bundle as a contiguous ordered group. A successful simulation cannot guarantee the same outcome against the eventual execution state.</p>
 <h3 id="can-a-gateway-operator-run-its-own-backrun-strategy-will-independent-searchers-have-equal-access">Can a gateway operator run its own backrun strategy? Will independent searchers have equal access?<a class="headerlink" href="#can-a-gateway-operator-run-its-own-backrun-strategy-will-independent-searchers-have-equal-access" title="Link to this section">¶</a></h3>
-<p>The public TEE Gateway proposal prohibits ordering-operator self-dealing and hidden identity-based ordering advantages. A TEE by itself does not establish compliance with those rules or identical information, latency, or outcomes for every searcher. Verify the deployed service’s admission, disclosure, strategy, and revenue-sharing rules rather than treating an operator’s own backrun strategy as an approved entitlement.</p>
+<p>External searchers can submit bundles under the Gateway’s published scoring and detection rules. The registered builder can claim its accrued share of protocol fees from proved blocks. A built-in backrun strategy and sharing additional arbitrage profits remain future work. See <a href="../../core-concepts/mev/#fee-distribution-and-unproved-blocks">fee distribution and unproved blocks</a>.</p>
 <h3 id="does-no-global-mempool-or-tee-ordering-eliminate-harmful-mev">Does no global mempool or TEE ordering eliminate harmful MEV?<a class="headerlink" href="#does-no-global-mempool-or-tee-ordering-eliminate-harmful-mev" title="Link to this section">¶</a></h3>
-<p>No blanket protection should be assumed. The TEE proposal aims to protect pre-order information and constrain harmful ordering; it does not prove that a deployed service blocks every sandwich strategy. Fallback behavior and any proxy in the submission path introduce additional trust assumptions. Confirm the protection mode and disclosure policy of the actual service.</p>
+<p>The Gateway screens individual bundles for sandwich patterns on configured V2/V3 pools. Its admission response reports coverage. Transactions across bundles or pools outside the configured set can escape detection. An RPC intermediary can also see any plaintext submitted through it.</p>
 <h3 id="who-selects-the-gateway-and-what-happens-if-it-fails">Who selects the gateway, and what happens if it fails?<a class="headerlink" href="#who-selects-the-gateway-and-what-happens-if-it-fails" title="Link to this section">¶</a></h3>
-<p>The working design gives validators control over their gateway relationship and final-block production. Operator selection and commercial terms are arranged outside a per-SubBlock builder auction. Fallback is intended to preserve ordinary transaction processing, but protection and bundle availability may differ. The release must state which transactions can downgrade and which services pause.</p>
+<p>The validator selects one eligible registered Gateway key for a specific slot. The on-chain registry records eligibility and the permit binds that proposer and key for the slot. If the candidate is invalid or unavailable, the validator can build locally after the original permit expires. Only ordinary node-RPC traffic can fall back to validator forwarding. Private submissions and bundles return an error.</p>
 <h2 id="grants-and-integration-incentives">Grants and integration incentives<a class="headerlink" href="#grants-and-integration-incentives" title="Link to this section">¶</a></h2>
 <h3 id="are-grants-or-integration-incentives-guaranteed">Are grants or integration incentives guaranteed?<a class="headerlink" href="#are-grants-or-integration-incentives-guaranteed" title="Link to this section">¶</a></h3>
 <p>No. Discuss eligibility and terms with BD. Technical access, a lane request, or participation in a pilot does not imply a grant or commercial commitment.</p></div>
@@ -3442,7 +3473,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 11:04:42 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

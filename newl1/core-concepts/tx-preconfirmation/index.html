@@ -1247,6 +1247,8 @@
       
         
       
+        
+      
     
     
     
@@ -1267,14 +1269,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1312,6 +1314,8 @@
   
     
     
+      
+        
       
         
       
@@ -1470,6 +1474,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../multi-lane/" class="md-nav__link">
         
   
@@ -1558,10 +1590,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#guarantees" class="md-nav__link">
+  <a href="#how-to-subscribe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Guarantees
+        How to subscribe
       
     </span>
   </a>
@@ -1572,68 +1604,7 @@
   <a href="#confirmation-ladder" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Confirmation Ladder
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-use-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How to Use It
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How to Use It">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#rpc-websocket" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RPC (WebSocket)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rpc-http" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RPC (HTTP)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#self-verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-Verification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Confirmation ladder
       
     </span>
   </a>
@@ -2351,10 +2322,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#guarantees" class="md-nav__link">
+  <a href="#how-to-subscribe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Guarantees
+        How to subscribe
       
     </span>
   </a>
@@ -2365,68 +2336,7 @@
   <a href="#confirmation-ladder" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Confirmation Ladder
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-use-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How to Use It
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How to Use It">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#rpc-websocket" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RPC (WebSocket)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rpc-http" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RPC (HTTP)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#self-verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-Verification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Confirmation ladder
       
     </span>
   </a>
@@ -2525,84 +2435,44 @@
 
 
 <div><h1 id="transaction-pre-confirmation">Transaction Pre-confirmation<a class="headerlink" href="#transaction-pre-confirmation" title="Link to this section">¶</a></h1>
-<p>Transaction pre-confirmation lets a client learn in roughly 20 milliseconds, rather than after a full block interval or more, that the validator currently building a block has committed to including their transaction at a specific position within it. It is always-on network infrastructure (every node relays and serves it), not a per-operator opt-in, though only the current block producer originates a stream at any given moment.</p>
-<h2 id="guarantees">Guarantees<a class="headerlink" href="#guarantees" title="Link to this section">¶</a></h2>
-<p>Pre-confirmation is a best-effort, validator-signed promise about ordering and inclusion. It says nothing about execution success and nothing about finality:</p>
-<ul>
-<li>It never touches the vote pool, fork choice, or finality logic; it is purely advisory and read-only with respect to consensus.</li>
-<li>A bad or dishonest stream can mislead a subscriber, but it can never affect the chain itself.</li>
-<li>Pre-confirmations can and do get revoked, reported as <code>aborted</code> or <code>superseded</code> on the same subscription. That is expected behavior, not a fault. Applications must handle revocation rather than treating “pre-confirmed” as final.</li>
-</ul>
-<h2 id="confirmation-ladder">Confirmation Ladder<a class="headerlink" href="#confirmation-ladder" title="Link to this section">¶</a></h2>
-<p>Transaction status progresses through several milestones, and ordering and execution advance independently after inclusion:</p>
+<p>During delegated production, the <a href="../mev/">TEE Gateway</a> publishes signed SubBlocks so subscribers can see the developing order before the validator seals a complete block. Operators configure a 20 or 50 ms packing tick. Submission latency also depends on arrival time, available capacity, and the production permit.</p>
+<h2 id="how-to-subscribe">How to subscribe<a class="headerlink" href="#how-to-subscribe" title="Link to this section">¶</a></h2>
+<p>Connect to the <a href="../../developers/api/endpoint/#gateway">Gateway WebSocket endpoint</a>. Send:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="s2">"2.0"</span><span class="p">,</span><span class="nt">"method"</span><span class="p">:</span><span class="s2">"newl1_subscribe"</span><span class="p">,</span><span class="nt">"params"</span><span class="p">:[</span><span class="s2">"subblocks"</span><span class="p">],</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+</code></pre></div>
+<p>Notifications use <code>newl1_subscription</code>. Each chunk contains the validator’s permit, an index, the previous signed chunk hash, the appended transaction bytes, cumulative lane spans, an <code>is_last</code> marker, and the Gateway signature. Clients can verify the permit against the proposer, check the registered Gateway signer for its epoch, and verify the sequence and hash chain. If the stream breaks, reconnect and reconcile with canonical blocks. Local validator production has no SubBlock stream.</p>
+<h2 id="confirmation-ladder">Confirmation ladder<a class="headerlink" href="#confirmation-ladder" title="Link to this section">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
-<th>Latency</th>
-<th>Meaning</th>
+<th>What the client can observe</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>preconfirmed</code></td>
-<td>~20 ms</td>
-<td>The current leader has streamed a signed sub-block including your tx. Revocable.</td>
+<td>Streamed</td>
+<td>A signed Gateway chunk contains the transaction. An expired permit or local fallback can produce a different canonical body.</td>
 </tr>
 <tr>
-<td><code>ordered</code></td>
-<td>~1 block interval</td>
-<td>Your tx is in an imported block.</td>
+<td>Ordered</td>
+<td>The validator has sealed a block and the node reports its hash and transaction position.</td>
 </tr>
 <tr>
-<td><code>order-finalized</code></td>
-<td>~1–few block intervals</td>
-<td>Two-thirds of validators voted for the containing block (see <a href="../consensus/">Consensus</a>), so its order is irreversible.</td>
+<td>Order-finalized</td>
+<td>The transaction’s canonical block is covered by the consensus finality pointer on <code>newl1_subscribeNewHeads</code>.</td>
 </tr>
 <tr>
-<td><code>executed</code></td>
-<td>Shortly after ordering</td>
-<td>The EVM has actually run the transaction and produced a result.</td>
+<td>Executed</td>
+<td>The transaction has a receipt with its execution outcome.</td>
 </tr>
 <tr>
-<td><code>execution-finalized</code></td>
-<td>After execution is committed and the committing block is finalized</td>
-<td>The transaction’s result is covered by the commitment-backed <code>finalized</code> height.</td>
+<td>Execution-finalized</td>
+<td>A later finalized block commits the result. Check the successful receipt and its canonical block hash against the finalized execution height.</td>
 </tr>
 </tbody>
 </table>
-<p>Read raw order finality from <code>finalizedNumber</code> on <code>newl1_subscribeNewHeads</code>. For anything that depends on execution success or state changes, wait until the transaction’s block is at or below <code>eth_blockNumber("finalized")</code>, then re-check the canonical block hash.</p>
-<h2 id="how-to-use-it">How to Use It<a class="headerlink" href="#how-to-use-it" title="Link to this section">¶</a></h2>
-<h3 id="rpc-websocket">RPC (WebSocket)<a class="headerlink" href="#rpc-websocket" title="Link to this section">¶</a></h3>
-<ul>
-<li><strong><code>newl1_subscribePreconfirmations</code></strong> streams node-interpreted pre-confirmation events: <code>{txHash, blockNumber, parentHash, subBlockIndex, subBlockHash, position, leader, timestampMs, status}</code>. Accepts an optional <code>{txHash}</code> filter (no sender-level filter). Also emits <code>{"status": "lagged", "dropped": n}</code> flow-control frames if the subscriber falls behind, so a missed revocation is never silent.</li>
-<li><strong><code>newl1_subscribeSubBlocks</code></strong> streams the raw, signed sub-blocks as gossiped, for clients that prefer to verify independently rather than trust the node’s interpretation.</li>
-</ul>
-<h3 id="rpc-http">RPC (HTTP)<a class="headerlink" href="#rpc-http" title="Link to this section">¶</a></h3>
-<ul>
-<li><strong><code>newl1_getTransactionPreconfirmation(txHash)</code></strong> is a one-shot cache lookup. Cache retention is short (roughly 80 blocks); a <code>null</code> result does not mean the transaction was never pre-confirmed, only that it’s outside the retention window or wasn’t tracked.</li>
-<li><strong><code>newl1_getValidatorSchedule</code></strong> returns the current validator set, RPC endpoints, current leader index, <code>epoch_length</code>/<code>turn_length</code>, and next rotation block, which is what you need to independently verify who the leader should be.</li>
-</ul>
-<h3 id="self-verification">Self-Verification<a class="headerlink" href="#self-verification" title="Link to this section">¶</a></h3>
-<p>A client that doesn’t want to trust the node’s own interpretation can verify a raw sub-block itself:</p>
-<ol>
-<li>Subscribe to <code>newl1_subscribeSubBlocks</code>.</li>
-<li>Recover the signer from the sub-block’s signature.</li>
-<li>Confirm the signer is in the current validator set via <code>newl1_getValidatorSchedule</code> (this checks set membership only, not exact turn/rank, and only against the live/near-real-time schedule).</li>
-<li>Re-derive the transaction root and confirm your transaction’s position within it.</li>
-</ol>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Link to this section">¶</a></h2>
-<ul>
-<li>Ordering-only: a pre-confirmation never implies execution will succeed.</li>
-<li>Append-only within its ~20 ms window: a later, higher-fee transaction cannot reorder transactions that have already been streamed.</li>
-<li>The promise dies with a leader failover. If the current leader goes offline before finishing its turn, any of its outstanding pre-confirmations may be superseded by the next leader’s block.</li>
-<li>Coverage can be incomplete during mixed-version network rollouts.</li>
-<li>A conservative (fail-closed) break rate is expected and is a health metric to monitor, not necessarily a sign of a problem.</li>
-</ul>
-<div class="admonition note">
-<p class="admonition-title">Producer-local subscriptions are supported</p>
-<p>Sub-blocks are gossiped to peers, and the producer also feeds its own published slices directly to local subscribers. <code>newl1_subscribePreconfirmations</code> and <code>newl1_subscribeSubBlocks</code> therefore work against the producer’s RPC, including on a fully isolated single-node devnet.</p>
-</div></div>
+<p>Use the <a href="../../developers/transaction-lifecycle/#order-execute-and-finalize">transaction lifecycle</a> for the corresponding node RPC calls.</p></div>
 
 
 
@@ -2623,7 +2493,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 22, 2026 03:32:36 UTC">October 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

@@ -1371,6 +1371,8 @@
       
         
       
+        
+      
     
     
     
@@ -1391,14 +1393,14 @@
   
   
   
-    <a href="../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1434,6 +1436,8 @@
   
     
     
+      
+        
       
         
       
@@ -1572,6 +1576,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2493,9 +2525,14 @@
 
 
 <div><h1 id="new-l1-high-performance-evm-l1">New L1 - High-Performance EVM L1<a class="headerlink" href="#new-l1-high-performance-evm-l1" title="Link to this section">¶</a></h1>
-<p>New L1 is an EVM-compatible Layer 1 and the next generation chain in the BNB Chain family. It targets workloads that need sub-second finality and predictable inclusion, include but not limited to: high-frequency trading, real-time payments, confidential finance, and agent-driven activity. Under the proposed Parlia design, cross-block BLS votes target transaction-order finality in under one second at the 200 ms block interval. SubBlocks provide an earlier preconfirmation at approximately 20 ms. Execution finality occurs only after a subsequent block records the <code>ExecutionCommitment</code> and that block itself finalizes.</p>
+<p>New L1 is an EVM-compatible Layer 1 and the next generation chain in the BNB Chain family. It targets workloads that need sub-second finality and predictable inclusion, including high-frequency trading, real-time payments, confidential finance, and agent-driven activity. Under the proposed Parlia design, cross-block BLS votes target transaction-order finality in under one second at the 200 ms block interval. During delegated production the Gateway can stream signed SubBlocks on a 20 or 50 ms tick. Execution finality occurs only after a subsequent block records the <code>ExecutionCommitment</code> and that block itself finalizes.</p>
 <h2 id="key-features-and-advantages">Key Features and Advantages<a class="headerlink" href="#key-features-and-advantages" title="Link to this section">¶</a></h2>
-<p>Execution runs off the consensus critical path, so ordering never waits on it. State lives in a flat key-value store under a cumulative lattice-hash commitment, with no Merkle-Patricia trie underneath. Account UX and privacy are protocol primitives, not contracts layered on top of the EVM.</p>
+<p>Execution runs off the consensus critical path, so ordering never waits on it. State lives in a flat key-value store under a cumulative lattice-hash commitment, with no Merkle-Patricia trie underneath.</p>
+<ul>
+<li><strong>Customize block space.</strong> An application can request its own routes, minimum gas share and access scope. Scope-aware parallel execution is a future direction for scaling across many application lanes. <a href="../core-concepts/multi-lane/">Multi-Lane</a></li>
+<li><strong>Trade under auditable ordering rules.</strong> Direct submission to an authenticated TEE avoids global mempool propagation. Searchers see signed SubBlocks and can submit bundles while the block is being built. Future lane-specific ordering policies belong at this builder layer. <a href="../core-concepts/mev/">MEV and the TEE Gateway</a></li>
+<li><strong>Pay privately and call public contracts.</strong> Shielded notes hide ownership, asset and amount in private transfers. Hybrid post-quantum encryption protects note delivery, zero-knowledge proofs authorize spending, and AtomicCall lets a user access an approved EVM contract from the pool. <a href="../core-concepts/privacy/">Privacy</a></li>
+</ul>
 <h2 id="where-new-l1-fits">Where New L1 Fits<a class="headerlink" href="#where-new-l1-fits" title="Link to this section">¶</a></h2>
 <table>
 <thead>
@@ -2547,7 +2584,7 @@
 <tbody>
 <tr>
 <td>Application</td>
-<td>DeFi, payments, confidential finance, AI agents. An opt-in native shielded pool hides sender, recipient, and amount, and transparent transactions are unaffected</td>
+<td>DeFi, payments, confidential finance, and AI agents. PrivacyPool supports BNB and admitted BEP-20 deposits, proof-verified spends, withdrawals, and calls</td>
 <td><a href="../core-concepts/privacy/">Privacy</a></td>
 </tr>
 <tr>
@@ -2562,13 +2599,13 @@
 </tr>
 <tr>
 <td>Consensus</td>
-<td>Enhanced Parlia uses cross-block BLS votes to target transaction-order finality in under one second, at the target 200 ms block interval. SubBlocks can provide a preconfirmation in approximately 20 ms. Execution finality follows only after a later block records the result and itself finalizes.</td>
+<td>Enhanced Parlia uses cross-block BLS votes to target transaction-order finality in under one second, at the target 200 ms block interval. Execution finality follows only after a later block records the result and itself finalizes.</td>
 <td><a href="../core-concepts/consensus/">Consensus</a> · <a href="../core-concepts/tx-preconfirmation/">Pre-confirmation</a></td>
 </tr>
 <tr>
 <td>Network</td>
-<td>P2P block and sub-block gossip. Transactions are routed straight to the current and next proposer instead of a global mempool</td>
-<td><a href="../developers/json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a></td>
+<td>RPC nodes forward ordinary traffic to a configured Gateway or validators. Private submissions and bundles require a Gateway. Validators gossip complete sealed blocks</td>
+<td><a href="../core-concepts/mev/">MEV and the TEE Gateway</a></td>
 </tr>
 <tr>
 <td>Storage</td>
@@ -2588,8 +2625,8 @@
 <p>Existing Solidity contracts and standard wallet flows run unchanged. Contracts, opcodes, and EVM behave exactly as on any other EVM chain, since execution builds on <a href="https://github.com/paradigmxyz/reth">reth</a> and <a href="https://github.com/bluealloy/revm">revm</a>. Four things around it changed:</p>
 <ul>
 <li><strong>You pay for your declared gas limit, not gas used.</strong> Block space is sold by declared gas before execution runs (<a href="../get-started/migrate-from-bsc/#you-pay-for-your-declared-gas-limit">details</a>).</li>
-<li><strong>There is no global mempool.</strong> Transactions go directly to the current and next block producer, which is part of what makes pre-confirmation and Multi-Lane packing possible.</li>
-<li><strong><code>eth_getProof</code> is unsupported, and so are EIP-4844 and EIP-7702 transactions.</strong> <a href="../developers/json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a> lists every difference in the RPC surface.</li>
+<li><strong>There is no global mempool.</strong> The submission path determines who sees a pending transaction and whether validator fallback is available. See <a href="../core-concepts/mev/">MEV and the TEE Gateway</a>.</li>
+<li><strong><code>eth_getProof</code> is unsupported, and so are EIP-4844 and EIP-7702 transactions.</strong> <a href="../developers/api/rpc-api-list/#divergences-from-geth">Divergences from Geth</a> lists every difference in the RPC surface.</li>
 <li><strong>New features are additive.</strong> Account abstraction, pre-confirmation, Multi-Lane, and the shielded pool run alongside standard transactions, and none of them change how an existing contract behaves.</li>
 </ul>
 <p>Start with <a href="../get-started/migrate-from-bsc/">Migrating from BSC</a> if you already ship on BSC, or the <a href="../developers/quick-guide/">Quick Guide</a> if you don’t.</p>
@@ -2612,7 +2649,7 @@
 </tr>
 <tr>
 <td>Pre-confirmation</td>
-<td>~20 ms (sub-block)</td>
+<td>Optional Gateway SubBlock stream, 20 or 50 ms packing tick</td>
 </tr>
 <tr>
 <td>Turn length (blocks per validator, per rotation)</td>
@@ -2630,7 +2667,7 @@
 </table>
 <h2 id="current-status">Current Status<a class="headerlink" href="#current-status" title="Link to this section">¶</a></h2>
 <p>New L1 runs today as a multi-validator devnet with real block production and end-to-end finality. Public testnet and mainnet are still ahead, and each feature page calls out what’s shipped versus still in progress.</p>
-<p>Every interface in this manual has been exercised against a devnet built from source: the <code>eth_*</code>/<code>newl1_*</code> RPC surface, the full governance lifecycle, account-abstraction key management and the <code>0x76</code> envelope, and the complete shielded-pool flow. The only corrections that came out of it were minor response shapes, already reflected here. The client has moved on since, so the <a href="../developers/json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a> page is kept current against client source, and its newer methods are documented from the implementation rather than from a live call.</p></div>
+<p>The <a href="../developers/api/rpc-api-list/">RPC reference</a> describes client behavior. The deployed endpoint may run a different release. The <a href="../core-concepts/privacy/">privacy page</a> describes which end-to-end flows still require acceptance.</p></div>
 
 
 
@@ -2651,7 +2688,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

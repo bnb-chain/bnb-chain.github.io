@@ -1247,6 +1247,8 @@
       
         
       
+        
+      
     
     
     
@@ -1267,14 +1269,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1310,6 +1312,8 @@
   
     
     
+      
+        
       
         
       
@@ -1448,6 +1452,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -1958,6 +1990,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#which-assets-can-i-shield-and-how-are-private-payments-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which assets can I shield, and how are private payments verified?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#is-the-shielded-pool-safe-to-use-with-real-funds-today" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2444,6 +2487,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#which-assets-can-i-shield-and-how-are-private-payments-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which assets can I shield, and how are private payments verified?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#is-the-shielded-pool-safe-to-use-with-real-funds-today" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2571,11 +2625,13 @@
 <h3 id="can-users-transact-without-holding-bnb">Can users transact without holding BNB?<a class="headerlink" href="#can-users-transact-without-holding-bnb" title="Link to this section">¶</a></h3>
 <p>Native fee sponsorship lets another account pay the network fee. A sponsor may separately offer token repayment where supported, while network gas remains denominated in BNB. This does not make stablecoins a native gas asset. See <a href="../../core-concepts/account-abstraction/#fee-sponsorship">Fee Sponsorship</a> for supported transactions and conditions.</p>
 <h3 id="is-private-order-flow-the-same-as-private-on-chain-transactions">Is private order flow the same as private on-chain transactions?<a class="headerlink" href="#is-private-order-flow-the-same-as-private-on-chain-transactions" title="Link to this section">¶</a></h3>
-<p>No. Proposed TEE ordering protects transaction information before ordering. The optional shielded pool hides supported on-chain transaction information. Integrating one does not automatically provide the other, and ordinary public contract interactions remain public. Deposits, withdrawals, atomic calls, and direct-submission fees have disclosure limits described in <a href="../../core-concepts/privacy/#security-assumptions">Privacy</a>.</p>
+<p>A <a href="../../core-concepts/mev/">TEE Gateway</a> protects unpublished flow when clients submit directly over authenticated TLS. Once streamed, those transactions are public. The <a href="../../core-concepts/privacy/#security-assumptions">shielded pool</a> uses proofs to protect note ownership on chain. Deposits, public payouts, and network fees remain observable.</p>
 <h3 id="can-i-treat-a-pre-confirmed-transaction-as-final">Can I treat a pre-confirmed transaction as final?<a class="headerlink" href="#can-i-treat-a-pre-confirmed-transaction-as-final" title="Link to this section">¶</a></h3>
-<p>No. A roughly 20 ms pre-confirmation is revocable and does not establish execution success. For irreversible actions, wait for a successful, execution-finalized result; see <a href="../integration/#when-should-an-integration-treat-a-transaction-as-settled">integration settlement checks</a>.</p>
+<p>No. A signed Gateway SubBlock is provisional and does not establish execution success. For irreversible actions, wait for a successful, execution-finalized result; see <a href="../integration/#when-should-an-integration-treat-a-transaction-as-settled">integration settlement checks</a>.</p>
+<h3 id="which-assets-can-i-shield-and-how-are-private-payments-verified">Which assets can I shield, and how are private payments verified?<a class="headerlink" href="#which-assets-can-i-shield-and-how-are-private-payments-verified" title="Link to this section">¶</a></h3>
+<p>The pool supports native BNB and admitted BEP-20 tokens. A wallet scans for encrypted notes and proves it can spend them without revealing which deposits funded the payment. During the chain’s post-quantum migration, the aggregator wraps the STARK proof in Groth16 for verification on chain. After migration, the plan is direct on-chain zk-STARK verification. See the <a href="../../core-concepts/privacy/#wallet-prover-and-aggregator-flow">shielded payment flow</a> and <a href="../../core-concepts/privacy/#security-assumptions">security assumptions</a>.</p>
 <h3 id="is-the-shielded-pool-safe-to-use-with-real-funds-today">Is the shielded pool safe to use with real funds today?<a class="headerlink" href="#is-the-shielded-pool-safe-to-use-with-real-funds-today" title="Link to this section">¶</a></h3>
-<p>Not yet. The circuits are unaudited, and the deployment uses an imported trusted setup rather than a New L1 ceremony. Do not treat it as safe for real value. See <a href="../../core-concepts/privacy/">Privacy</a>.</p>
+<p>Use development assets only. The Brevis development package verifies proof samples. Acceptance for spending freshly deposited notes, complete wallet recovery, and final EXIT gas calibration is still pending. See <a href="../../core-concepts/privacy/">Privacy</a>.</p>
 <h2 id="integration-topics">Integration topics<a class="headerlink" href="#integration-topics" title="Link to this section">¶</a></h2>
 <ul>
 <li><a href="../integration/#do-i-need-to-use-erc-4337-tooling-bundlers-paymasters-for-account-abstraction">Account-abstraction tooling</a></li>
@@ -2602,7 +2658,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 11:04:42 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
   </span>
 
     

@@ -1351,6 +1351,8 @@
       
         
       
+        
+      
     
     
     
@@ -1371,14 +1373,14 @@
   
   
   
-    <a href="../json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1414,6 +1416,8 @@
   
     
     
+      
+        
       
         
       
@@ -1552,6 +1556,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2475,7 +2507,7 @@
 <p>Hosted devnet endpoints are available. The network is highly unstable and subject to breaking changes; public testnet and mainnet have not launched. Network parameters on these pages reflect the current devnet client and may change before a public launch.</p>
 </div>
 <h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Link to this section">¶</a></h2>
-<p>Connect using the devnet HTTP or WebSocket endpoint listed in <a href="../../get-started/network-info/">Network Information</a>. The <a href="../json_rpc/json-rpc-endpoint/#transports">JSON-RPC Endpoint</a> page has a request example. Read the differences below and work through <a href="../../get-started/migrate-from-bsc/">Migrating from BSC</a> if you’re bringing an existing app, since most of what it lists is decided in your submission path rather than in your contracts.</p>
+<p>Connect using the devnet HTTP or WebSocket endpoint listed in <a href="../../get-started/network-info/">Network Information</a>. The <a href="../api/endpoint/#transports">Endpoint</a> page has a request example. Read the differences below and work through <a href="../../get-started/migrate-from-bsc/">Migrating from BSC</a> if you’re bringing an existing app, since most of what it lists is decided in your submission path rather than in your contracts.</p>
 <h2 id="whats-different-from-a-typical-evm-chain">What’s Different from a Typical EVM Chain<a class="headerlink" href="#whats-different-from-a-typical-evm-chain" title="Link to this section">¶</a></h2>
 <p>Five things account for nearly every surprise.</p>
 <table>
@@ -2499,8 +2531,8 @@
 </tr>
 <tr>
 <td>No global mempool</td>
-<td>Transactions route straight to the current and next block producer. No <code>txpool_*</code>, no public pending-transaction feed, and replace-by-fee only affects the pools holding the transaction.</td>
-<td><a href="../json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a></td>
+<td>Node RPC admits ordinary transactions locally and delivers them asynchronously to configured Gateways, with validator forwarding as fallback. Pending-transaction subscriptions and replacements are local to the nodes holding the transaction.</td>
+<td><a href="../api/endpoint/">Endpoint</a></td>
 </tr>
 <tr>
 <td>No <code>eth_getProof</code></td>
@@ -2527,7 +2559,11 @@
 <tbody>
 <tr>
 <td><a href="../../core-concepts/tx-preconfirmation/">Transaction pre-confirmation</a></td>
-<td>A validator-signed inclusion signal in ~20 ms, long before the block lands. Advisory and revocable, so never treat it as finality.</td>
+<td>An optional signed Gateway stream shows the candidate order before a validator seals the block.</td>
+</tr>
+<tr>
+<td><a href="../../core-concepts/mev/">MEV and the TEE Gateway</a></td>
+<td>Private submission, bundle simulation, and delegated block ordering.</td>
 </tr>
 <tr>
 <td><a href="../../core-concepts/account-abstraction/">Native account abstraction</a></td>
@@ -2539,7 +2575,7 @@
 </tr>
 <tr>
 <td><a href="../../core-concepts/privacy/">Shielded pool</a></td>
-<td>An opt-in native system contract for private transfers, alongside ordinary transparent ones.</td>
+<td>Shield native BNB or admitted BEP-20 tokens, transfer notes privately, or access an approved EVM contract through AtomicCall. Native privacy envelopes support ordinary node RPC and private Gateway delivery.</td>
 </tr>
 <tr>
 <td><a href="../../core-concepts/consensus/">BLS fast finality</a></td>
@@ -2551,8 +2587,9 @@
 <ul>
 <li><strong><a href="../examples/">Examples</a></strong> collects runnable demos: watch a pre-confirmation land, find the current leader, drive load, run the end-to-end scenario suite.</li>
 <li><strong><a href="../transaction-types/">Transaction Types</a></strong> documents the two native EIP-2718 types (<code>0x76</code> account abstraction, <code>0x77</code> shielded), their fields, how to sign them, and what trips people up.</li>
-<li><strong><a href="../json_rpc/json-rpc-endpoint/">JSON-RPC Endpoint</a></strong> covers endpoints, transports, and how the API surface maps onto Geth’s.</li>
-<li><strong><a href="../json_rpc/newl1-api-list/">New L1 API List</a></strong> lists every method that goes beyond or differs from Geth, with parameters and <code>curl</code> examples.</li>
+<li><strong><a href="../api/endpoint/">Endpoint</a></strong> covers endpoints, transports, and how the API surface maps onto Geth’s.</li>
+<li><strong><a href="../api/rpc-api-list/">RPC API List</a></strong> lists node methods that go beyond or differ from Geth, with parameters and <code>curl</code> examples.</li>
+<li><strong><a href="../api/gateway-api-list/">Gateway API List</a></strong> covers direct submission, bundles and signed SubBlocks.</li>
 <li><strong><a href="../../get-started/network-info/">Network Information</a></strong> holds the network identifiers, protocol parameters, and endpoints.</li>
 <li><strong><a href="../../governance/system-contracts/">System Contracts</a></strong> lists every system contract and precompile address, including the BSC carry-overs and the New L1–original ones.</li>
 <li><strong><a href="../../governance/overview/">Governance</a></strong> walks the propose → vote → queue → execute lifecycle that controls protocol parameters.</li>
@@ -2585,7 +2622,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 11, 2026 11:04:42 UTC">November 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     

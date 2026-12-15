@@ -1247,6 +1247,8 @@
       
         
       
+        
+      
     
     
     
@@ -1267,14 +1269,14 @@
   
   
   
-    <a href="../../developers/json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../../developers/api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1310,6 +1312,8 @@
   
     
     
+      
+        
       
         
       
@@ -1448,6 +1452,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2457,6 +2489,11 @@
 <td><a href="../../core-concepts/multi-lane/">Multi-Lane</a> quotas and address routing.</td>
 </tr>
 <tr>
+<td><code>TEERegistry</code></td>
+<td><code>0x0000000000000000000000000000000000003001</code></td>
+<td><a href="../../core-concepts/mev/">MEV</a> builder, release, and Gateway key eligibility by epoch.</td>
+</tr>
+<tr>
 <td><code>AccountKeychain</code> (precompile)</td>
 <td><code>0x0000000000000000000000000000000000004000</code></td>
 <td><a href="../../core-concepts/account-abstraction/">Account abstraction</a> key registry for authorizing, revoking, and reading delegated keys.</td>
@@ -2467,14 +2504,9 @@
 <td>Verifies AA signatures (secp256k1 / P256 / WebAuthn) on behalf of the AA pipeline.</td>
 </tr>
 <tr>
-<td><code>ShieldedPool</code></td>
+<td><code>PrivacyPool</code></td>
 <td><code>0x0000000000000000000000000000000000005000</code></td>
-<td><a href="../../core-concepts/privacy/">Privacy</a> system contract covering deposit, withdraw, transfer, and atomic-call, with an embedded zk-proof verifier.</td>
-</tr>
-<tr>
-<td><code>ShieldedAuthVerifier</code></td>
-<td><code>0x0000000000000000000000000000000000005003</code></td>
-<td>Auth-proof verifier used by the shielded pool.</td>
+<td><a href="../../core-concepts/privacy/">Privacy</a> custody, note tree, program registry, and settlement. The pool calls the verifier registered for each program.</td>
 </tr>
 </tbody>
 </table>
@@ -2482,7 +2514,7 @@
 <ul>
 <li><code>ValidatorSet</code>, <code>SlashIndicator</code>, <code>SystemReward</code>, <code>StakeHub</code>, <code>StakeCredit</code>, <code>GovToken</code>, <code>Governor</code>, and <code>Timelock</code> are the staking/governance stack carried over from BNB Smart Chain, kept at the same addresses so their embedded bytecode’s internal cross-references remain valid. <code>Governor</code>/<code>Timelock</code> are recompiled with New L1’s own governance-timing constants (voting period, proposal threshold, timelock delay), which are still devnet-only values and not finalized for a public network.</li>
 <li><code>TokenHub</code>, <code>CrossChainHub</code>, and <code>BridgeGovHub</code> are the New L1 side of the native BSC bridge. <code>TokenHub</code> and <code>CrossChainHub</code> sit at the addresses BSC uses for its own <code>TokenHub</code> and <code>CrossChain</code> contracts, but run new bridge code. All three are initialized at genesis. Bridge governance runs through validator and guardian quorums and a recovery council, not through the token-weighted <code>Governor</code> flow.</li>
-<li>The bridge contracts, <code>LaneRegistry</code>, <code>AccountKeychain</code>/<code>SignatureVerifier</code>, and <code>ShieldedPool</code>/<code>ShieldedAuthVerifier</code> are New L1–original, with no BNB Smart Chain equivalent.</li>
+<li>The bridge contracts, <code>LaneRegistry</code>, <code>AccountKeychain</code>/<code>SignatureVerifier</code>, <code>TEERegistry</code>, and <code>PrivacyPool</code> are New L1–original, with no BNB Smart Chain equivalent.</li>
 <li><code>AccountKeychain</code> and <code>SignatureVerifier</code> are enshrined precompiles (Rust logic compiled directly into the EVM’s precompile map) rather than deployed bytecode, which is why they sit in their own reserved address band separate from the deployed system contracts above.</li>
 </ul></div>
 
@@ -2505,7 +2537,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
   </span>
 
     

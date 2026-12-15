@@ -1423,6 +1423,8 @@
       
         
       
+        
+      
     
     
     
@@ -1443,14 +1445,14 @@
   
   
   
-    <a href="../json_rpc/json-rpc-endpoint/" class="md-nav__link">
+    <a href="../api/endpoint/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    JSON-RPC
+    API
   
 
     
@@ -1486,6 +1488,8 @@
   
     
     
+      
+        
       
         
       
@@ -1624,6 +1628,34 @@
     
   
     State DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/mev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEV and the TEE Gateway
   
 
     
@@ -2621,20 +2653,20 @@
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># foundry.toml</span>
 <span class="k">[profile.default]</span>
-<span class="n">evm_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"prague"</span>
+<span class="n">evm_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"osaka"</span>
 </code></pre></div>
-<p>New L1 runs Prague rules. Recent Foundry versions compile and test for Osaka by default, so local tests can use features the chain doesn’t have (see <a href="#evm-differences">EVM Differences</a>).</p>
+<p>Fresh devnets activate Osaka at genesis. For an existing deployment, run <code>cast rpc eth_config --rpc-url "$RPC"</code> and check the active precompiles. A Prague-era genesis omits <code>P256VERIFY</code>. On that deployment, set <code>evm_version = "prague"</code> and start Anvil with <code>--hardfork prague</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">RPC</span><span class="o">=</span>https://newl1-devnet-rpc.bnbchain.org/
 
-anvil<span class="w"> </span>--fork-url<span class="w"> </span><span class="nv">$RPC</span><span class="w"> </span>--hardfork<span class="w"> </span>prague
+anvil<span class="w"> </span>--fork-url<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--hardfork<span class="w"> </span>osaka
 <span class="c1"># In another terminal, mine one block before using the fork</span>
 cast<span class="w"> </span>rpc<span class="w"> </span>anvil_mine<span class="w"> </span>0x1<span class="w"> </span>--rpc-url<span class="w"> </span>http://127.0.0.1:8545
 
 forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<span class="w"> </span>--rpc-url<span class="w"> </span><span class="nv">$RPC</span><span class="w"> </span>--broadcast<span class="w"> </span>--gas-estimate-multiplier<span class="w"> </span><span class="m">110</span>
 </code></pre></div>
 <ul>
-<li><code>--hardfork prague</code> keeps the blocks anvil mines on top of the fork on the chain’s rules.</li>
-<li>Mine one block before using the fork. Block headers don’t include <code>excessBlobGas</code>, so calls on a fresh fork can fail with <code>Excess blob gas not set</code> until anvil mines its own block. On Foundry 1.8 this happens even with <code>--hardfork prague</code>. <code>forge test --fork-url</code> and <code>forge script</code> aren’t affected.</li>
+<li>Match Anvil’s hardfork to the target network so locally mined fork blocks use the same EVM rules.</li>
+<li>Mine one block before using the fork. Block headers don’t include <code>excessBlobGas</code>, so calls on a fresh fork can fail with <code>Excess blob gas not set</code> until anvil mines its own block. This workaround also applies to older Prague deployments on Foundry 1.8. <code>forge test --fork-url</code> and <code>forge script</code> aren’t affected.</li>
 <li><code>--gas-estimate-multiplier 110</code> replaces Foundry’s default of 130. See <a href="#gas">Gas</a>.</li>
 <li>Sign with <code>--private-key</code>, <code>--account</code>, or a hardware wallet. The RPC manages no accounts (<code>eth_accounts</code> is empty and <code>eth_sendTransaction</code> isn’t served), so <code>--unlocked</code> doesn’t work.</li>
 <li>Foundry doesn’t know chain ID 1105 by name, so pass <code>--rpc-url</code> instead of a chain alias. Foundry also labels amounts as ETH. On New L1 they are BNB.</li>
@@ -2652,7 +2684,6 @@ forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<s
 <p>The base fee is always 0, so the priority fee is the entire gas price. Foundry estimates it from <code>eth_feeHistory</code>, which on lightly used blocks gives 1 wei. The default node configuration accepts 1 wei. If a node requires more, sends fail with <code>transaction underpriced</code>. In that case, set the price with <code>--priority-gas-price</code> (or <code>--legacy --gas-price</code>). <code>cast gas-price</code> returns a different suggestion from <code>eth_gasPrice</code>, currently 1 gwei.</p>
 <h2 id="evm-differences">EVM Differences<a class="headerlink" href="#evm-differences" title="Link to this section">¶</a></h2>
 <ul>
-<li><strong>Prague, not Osaka.</strong> <code>CLZ</code> (EIP-7939) isn’t activated. Executing it halts and consumes all gas given to the call, while the same code passes a local test compiled for Osaka. The P256VERIFY precompile at <code>0x100</code> (EIP-7951) doesn’t exist, so libraries such as OpenZeppelin’s <code>P256</code> fall back to a much more expensive Solidity implementation. <code>evm_version = "prague"</code> makes local tests match the chain.</li>
 <li><strong><code>block.prevrandao</code> differs between fork tests and the chain.</strong> On chain it returns the Parlia difficulty: <code>2</code> for an in-turn block, <code>1</code> for an out-of-turn one. Foundry’s fork mode returns the block’s <code>mixHash</code> instead, which on New L1 holds the timestamp’s milliseconds. Never use it as a source of randomness.</li>
 <li><strong><code>block.timestamp</code> repeats.</strong> Timestamps are whole seconds and blocks are 200 ms apart, so about five consecutive blocks share one. The milliseconds are in the low 8 bytes of <code>mixHash</code>. Code that assumes timestamps strictly increase from block to block breaks.</li>
 <li><strong>No beacon roots.</strong> The EIP-4788 beacon-roots contract (<code>0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02</code>) isn’t deployed, so a call to it returns no data.</li>
@@ -2671,12 +2702,20 @@ forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<s
 <td>BLS vote-key signature verification</td>
 </tr>
 <tr>
-<td><code>0x67</code></td>
-<td>Poseidon2 permutation</td>
-</tr>
-<tr>
 <td><code>0x68</code></td>
 <td>Double-sign evidence verification</td>
+</tr>
+<tr>
+<td><code>0x69</code></td>
+<td>KoalaBear Poseidon2 hash used for shielded note and tree commitments</td>
+</tr>
+<tr>
+<td><code>0x6a</code></td>
+<td>Native privacy bridge used by the privacy transaction handler</td>
+</tr>
+<tr>
+<td><code>0x70</code></td>
+<td>Executing block’s Unix timestamp in milliseconds, returned as a 32-byte big-endian integer</td>
 </tr>
 <tr>
 <td><code>0x4000</code></td>
@@ -2688,11 +2727,11 @@ forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<s
 </tr>
 </tbody>
 </table>
-<p>Foundry’s EVM has none of these, in fork mode too. A call to one reaches an empty account, “succeeds”, and returns no data, so ABI decoding fails. Mock them in tests with <code>vm.mockCall</code> or <code>vm.etch</code>.</p>
+<p>Foundry’s EVM has none of these, in fork mode too. A call to one reaches an empty account, “succeeds”, and returns no data, so ABI decoding fails. Mock them in tests with <code>vm.mockCall</code> or <code>vm.etch</code>. For a contract that reads <code>address(0x70).staticcall("")</code>, set the timestamp in a fork test with <code>vm.mockCall(address(0x70), bytes(""), abi.encode(uint256(1_800_000_000_123)))</code>.</p>
 <h3 id="lanes">Lanes<a class="headerlink" href="#lanes" title="Link to this section">¶</a></h3>
-<p>A transaction routed into a <a href="../../core-concepts/multi-lane/">lane</a> may read and write only its lane’s configured scope and its own sender, recipient, and fee payer. It may also read precompiles. If it touches anything else, it reverts with no revert data, it is charged its full gas limit, and all of its writes are dropped. Foundry can’t simulate this, so test lane-routed contracts on the devnet. Transactions to addresses without a lane are unaffected. <a href="../json_rpc/newl1-api-list/#newl1_laneconfig"><code>newl1_laneConfig</code></a> returns the current lanes and their scopes.</p>
+<p>A lane with a nonempty scope checks nested account accesses against its scope, authenticated participants, and protocol exceptions. A violation rolls back user writes and retains the declared gas charge. Unscoped lanes have ordinary EVM access. Run simulations against a matching node and inspect <a href="../api/rpc-api-list/#newl1_laneconfig">the adopted lane configuration</a>.</p>
 <h3 id="system-transactions">System Transactions<a class="headerlink" href="#system-transactions" title="Link to this section">¶</a></h3>
-<p>After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn’t replay them, so fork tests involving <code>ValidatorSet</code>, <code>StakeHub</code>, or <code>ShieldedPool</code> can drift from the chain.</p>
+<p>After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn’t replay them, so fork tests involving <code>ValidatorSet</code>, <code>StakeHub</code>, or <code>PrivacyPool</code> can drift from the chain.</p>
 <p>Fees never accrue to <code>block.coinbase</code>. They are collected at the system address and forwarded to <code>ValidatorSet</code> by a system transaction. Foundry’s local EVM pays tips to the coinbase after each transaction instead.</p>
 <h2 id="transaction-types">Transaction Types<a class="headerlink" href="#transaction-types" title="Link to this section">¶</a></h2>
 <ul>
@@ -2704,7 +2743,7 @@ forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<s
 <h2 id="rpc-behavior">RPC Behavior<a class="headerlink" href="#rpc-behavior" title="Link to this section">¶</a></h2>
 <ul>
 <li><strong>Nonces.</strong> <code>eth_getTransactionCount</code> counts ordered transactions but not those still waiting in the pool, and <code>"pending"</code> returns the same as <code>"latest"</code>. Back-to-back <code>cast send --async</code> calls can therefore sign two transactions with the same nonce. The second is rejected with <code>replacement transaction underpriced</code>, <code>nonce N already occupied by pooled tx …</code>, or, once the first is in a block, <code>nonce too low</code>. If its tip is higher by at least 10% and at least 1 wei, it replaces the first instead, and the first never executes. Wait until each transaction is in a block (<code>cast tx</code> shows a <code>blockNumber</code>), or pass <code>--nonce</code>. <code>forge script</code> assigns nonces itself and isn’t affected.</li>
-<li><strong>Receipts.</strong> <code>eth_getTransactionReceipt</code> returns error <code>-38004</code>, not <code>null</code>, while the transaction’s block is ordered but not yet executed. Foundry stops waiting when a receipt request returns an error, so <code>cast send</code> can exit with <code>-38004</code> even though the transaction was accepted and will execute. Run <code>cast receipt &lt;TX_HASH&gt;</code> again a moment later.</li>
+<li><strong>Receipts.</strong> <code>eth_getTransactionReceipt</code> returns <code>null</code> while execution is pending or the hash is unknown. Check <code>cast tx &lt;TX_HASH&gt;</code> for a block hash and retry <code>cast receipt &lt;TX_HASH&gt;</code> after execution.</li>
 <li><strong>Log queries.</strong> One <code>eth_getLogs</code> request may span at most 1,000 blocks (about 3.3 minutes) and return at most 10,000 logs and 8 MiB. Exceeding any of these fails with <code>-32005</code> instead of truncating. <code>cast logs</code> doesn’t split a range for you, so query in chunks.</li>
 <li><strong>Unexecuted blocks.</strong> A block that is ordered but not yet executed can still be fetched by explicit number, with <code>stateRoot</code>, <code>receiptsRoot</code>, <code>logsBloom</code>, and <code>gasUsed</code> set to <code>null</code>. <code>cast</code>, and anything else that decodes blocks with alloy, rejects such a block with <code>invalid type: null</code>. Block numbers from <code>eth_blockNumber</code> never hit this, but numbers from <code>newl1_subscribeNewHeads</code> or from a transaction’s <code>blockNumber</code> can. The devnet genesis block also returns these fields as <code>null</code>, so <code>cast block 0</code> and <code>cast chain</code> fail the same way.</li>
 <li><strong>No state proofs.</strong> <code>eth_getProof</code> fails with <code>-32004</code>, so <code>cast proof</code> doesn’t work (see <a href="../../core-concepts/state-db/">State DB</a>).</li>
@@ -2738,7 +2777,7 @@ forge<span class="w"> </span>script<span class="w"> </span>script/Deploy.s.sol<s
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
   </span>
 
     
