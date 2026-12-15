@@ -2560,20 +2560,20 @@
 <p>The native bridge moves BNB between BNB Smart Chain (BSC) and New L1 in both directions. It is a lock-and-release bridge: BNB locked in the bridge on one chain is paid out as native BNB from the bridge’s reserve on the other. Neither chain mints BNB, and there is no wrapped token, so the total BNB across both chains stays the same.</p>
 <p>To bridge BNB or integrate with the bridge, see <a href="../../developers/cross-chain-bridge/">Using the Cross-Chain Bridge</a>.</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Link to this section">¶</a></h2>
-<p>The bridge consists of the same three contracts on each chain and four groups of off-chain participants.</p>
+<p>The bridge consists of a <code>TokenHub</code> and a <code>CrossChainHub</code> on each chain, a <code>BridgeGovHub</code> on BSC, and four groups of off-chain participants.</p>
 <h3 id="contracts">Contracts<a class="headerlink" href="#contracts" title="Link to this section">¶</a></h3>
 <ul>
 <li><strong><code>TokenHub</code></strong> holds the chain’s bridge reserve. It locks outgoing BNB, pays out incoming BNB, and enforces the transfer limits, the blacklist, and claims.</li>
-<li><strong><code>CrossChainHub</code></strong> verifies the validator and guardian certificates on each batch of transfers, accepts each batch once, and records the outcome of every transfer.</li>
-<li><strong><code>BridgeGovHub</code></strong> executes bridge governance and the emergency pause and freeze.</li>
+<li><strong><code>CrossChainHub</code></strong> verifies the validator and guardian certificates on each batch of transfers, accepts each batch once, and records the outcome of every transfer. On New L1 it also holds the pause and freeze and carries out bridge governance.</li>
+<li><strong><code>BridgeGovHub</code></strong> exists only on BSC. It verifies and executes BSC bridge governance and holds the BSC pause and freeze.</li>
 </ul>
-<p>On New L1 these are <a href="../../governance/system-contracts/">system contracts</a> deployed at genesis. On BSC they are upgradeable proxies.</p>
+<p>On New L1, <code>TokenHub</code> and <code>CrossChainHub</code> are <a href="../../governance/system-contracts/">system contracts</a> deployed at genesis. On BSC all three are upgradeable proxies.</p>
 <h3 id="participants">Participants<a class="headerlink" href="#participants" title="Link to this section">¶</a></h3>
 <ul>
 <li><strong>Validators.</strong> The New L1 validators also sign for the bridge. Two-thirds of the validator set must sign every batch, using BLS keys. Both chains track the current validator set: New L1 updates its copy every epoch, and on BSC a validator mirror contract advances its copy from New L1 epoch headers. Each mirror update needs both the existing validators’ finality votes and a guardian certificate.</li>
-<li><strong>Guardians.</strong> A second, independent set of five signers. Three must sign every batch, using ECDSA keys. Guardians read each batch from the source chain themselves instead of trusting the validators. A guardian signs batches with an online key and governance actions with a separate, manually controlled key. Any single guardian can pause the bridge.</li>
-<li><strong>Relayers.</strong> Every validator and guardian runs a relayer process. Relayers watch the source chain, exchange signatures over a peer-to-peer network, and assemble the two certificates for each batch. Submitting a batch to the destination chain is permissionless, so several relayers may submit the same one. The destination accepts each batch once and pays out each transfer at most once, so a duplicate submission only wastes gas. The relayer pays the destination gas, so the recipient never needs to act.</li>
-<li><strong>Recovery council.</strong> Three cold keys, two of which must sign, for emergencies only. The council can freeze the bridge. Together with one of the other groups it can also replace a compromised guardian set (with the validators) or repair the BSC validator mirror (with the guardians).</li>
+<li><strong>Guardians.</strong> A second, independent set of five signers. Three must sign every batch, using ECDSA keys. Guardians read each batch from the source chain themselves instead of trusting the validators. Each guardian holds three separate keys: an online key that signs batches, a manually controlled key that approves BSC governance actions, and a pause key. Any single guardian’s pause key can pause the bridge.</li>
+<li><strong>Relayers.</strong> Every validator and guardian runs a relayer process. Relayers watch the source chain, exchange signatures over a peer-to-peer network, and assemble the two certificates for each batch. Submitting a batch to the destination chain is permissionless, so several relayers may submit the same one. The destination accepts each batch once and pays out each transfer at most once, so a duplicate submission only wastes gas. The relayer pays the destination gas, so the recipient doesn’t need to hold BNB on the destination chain.</li>
+<li><strong>Recovery council.</strong> BSC only. Three cold keys, two of which must sign, for emergencies only. The council can freeze the BSC bridge. Together with one of the other groups it can also replace a compromised guardian set (with the validators) or repair the BSC validator mirror (with the guardians). New L1 has no recovery council.</li>
 </ul>
 <h2 id="transfer-lifecycle">Transfer Lifecycle<a class="headerlink" href="#transfer-lifecycle" title="Link to this section">¶</a></h2>
 <ol>
@@ -2581,7 +2581,7 @@
 <li><strong>Finalize.</strong> The bridge acts only on finalized source blocks: fast finality on BSC, and execution finality on New L1 (see <a href="../consensus/">Consensus</a>).</li>
 <li><strong>Attest.</strong> The transfers locked in one source block form a batch. Validators and guardians each derive the batch from the source chain and sign its Merkle root.</li>
 <li><strong>Accept.</strong> A relayer submits the root with both certificates to the destination <code>CrossChainHub</code>. It verifies both certificates and accepts the batch.</li>
-<li><strong>Execute.</strong> A relayer submits the batch’s transfers, which <code>CrossChainHub</code> checks against the accepted root. For each transfer, the destination <code>TokenHub</code> sends the BNB to the recipient with a 10,000 gas limit. If that fails, the amount is recorded as a claim that anyone can withdraw to the recipient.</li>
+<li><strong>Execute.</strong> A relayer submits the batch’s transfers, usually in the same transaction as the acceptance, and <code>CrossChainHub</code> checks them against the accepted root. For each transfer, the destination <code>TokenHub</code> sends the BNB to the recipient with a 10,000 gas limit. If that fails, the amount is recorded as a claim that anyone can withdraw to the recipient. A transfer that the immediate-release limit can’t cover is held by the large-transfer lock first (see <a href="#safeguards">Safeguards</a>).</li>
 </ol>
 <p>A transfer usually completes within a few seconds, most of it spent waiting for the source chain to finalize.</p>
 <h2 id="safeguards">Safeguards<a class="headerlink" href="#safeguards" title="Link to this section">¶</a></h2>
@@ -2589,17 +2589,22 @@
 <li><strong>Two independent quorums.</strong> Every transfer needs both the validator and the guardian certificate, so neither group can release funds on its own.</li>
 <li><strong>Reserve-backed payouts.</strong> Each <code>TokenHub</code> pays out only from BNB locked on its own chain, so a forged release can never take more than that chain’s reserve holds.</li>
 <li><strong>Release rate limit.</strong> A token bucket caps how much BNB a chain releases over time, counting each transfer’s amount plus its fee. Transfers beyond it wait until the bucket refills. They never fail.</li>
-<li><strong>Large-transfer lock.</strong> A transfer at or above a threshold is held on the destination for a lock period before anyone can release it. During the lock, governance can void a forged transfer.</li>
+<li><strong>Large-transfer lock.</strong> A second, smaller token bucket, the immediate-release limit, caps how much BNB the destination pays out at once. If what is left in it can’t cover a transfer’s amount plus its fee, the fee is paid but the amount is held for a lock period before anyone can release it. A transfer larger than the bucket’s full size is therefore always held. During the lock, governance can void a forged transfer.</li>
 <li><strong>Per-transfer cap.</strong> <code>transferOut</code> rejects any single transfer above a cap.</li>
 <li><strong>Pause.</strong> Any single guardian can pause a chain’s bridge. New transfers and deliveries on that chain stop, but claims and expired large-transfer locks can still be withdrawn. Lifting a pause takes a governance action and its delay.</li>
-<li><strong>Recovery freeze.</strong> The validators, the guardians, or the recovery council can each freeze a chain’s bridge on their own. A freeze also blocks withdrawals and large-transfer releases, and it stops the lock clock. Lifting it takes all three groups together.</li>
+<li><strong>Recovery freeze.</strong> The validators or the guardians can each freeze a chain’s bridge on their own, and on BSC the recovery council can too. A freeze also blocks withdrawals and large-transfer releases, and it stops the lock clock. On BSC, lifting it takes all three groups together. On New L1, it takes a governance proposal.</li>
 </ul>
 <p>Paused or frozen transfers are delayed, never lost.</p>
 <h2 id="governance">Governance<a class="headerlink" href="#governance" title="Link to this section">¶</a></h2>
-<p>Bridge governance is separate from New L1’s token-weighted <a href="../../governance/overview/">governance</a>. Routine bridge actions need certificates from both the validators and the guardians. These cover upgrades, rate limits and other parameters, blacklists, guardian and council rotation, lifting a pause, voiding a locked transfer, and refunds. An accepted action waits out a delay before anyone can execute it, and it can be cancelled during that delay.</p>
-<p>The bridge never refunds on its own. If a transfer can never be delivered, for example because its recipient is blacklisted, validators and guardians declare it failed on the destination chain, which permanently blocks its delivery. They then release a refund on the source chain. The sender receives the amount plus half the delivery fee as a claim. A transfer can never be both delivered and refunded.</p>
+<p>Every routine bridge governance action starts as a proposal in New L1’s token-weighted <a href="../../governance/overview/">governance</a> and executes through its <code>Timelock</code>.</p>
+<ul>
+<li><strong>On New L1</strong>, the <code>Timelock</code> calls <code>CrossChainHub</code> directly to change rate limits and other parameters, update the blacklist, lift a pause, clear a freeze, declare transfers failed, void a locked transfer, or rotate the guardians. These actions need no validator or guardian certificate, and the only delay is the <code>Timelock</code> delay.</li>
+<li><strong>On BSC</strong>, the proposal records an approval in New L1’s <code>CrossChainHub</code>. Once that approval is final, the validators and the guardians each sign the action, and <code>BridgeGovHub</code> verifies both certificates and queues it. After a delay anyone can execute it, and the validators and guardians together can cancel it during the delay. This path covers upgrades, rate limits and other parameters, blacklists, guardian and council rotation, lifting a pause, declaring transfers failed, and voiding a locked transfer. Voiding a locked transfer, tightening a limit, and adding an address to the blacklist take effect without a delay.</li>
+</ul>
+<p>The BSC recovery actions, replacing a compromised guardian set, repairing the validator mirror, and clearing a freeze, need the recovery council instead of a New L1 proposal.</p>
+<p>The bridge never refunds on its own. If a transfer can never be delivered, for example because its recipient is blacklisted, governance declares it failed on the destination chain, which permanently blocks its delivery. The next time that transfer’s batch is executed on the destination, the destination records an acknowledgement of the failure. The validators and guardians sign the acknowledgements as a batch of their own, and a relayer delivers it to the source chain, which refunds the sender the amount plus half the delivery fee, rounded up. The refund is paid out like a delivery: it is sent to the sender, recorded as a claim if that fails, and subject to the same limits and lock. A transfer can never be both delivered and refunded.</p>
 <h2 id="fees">Fees<a class="headerlink" href="#fees" title="Link to this section">¶</a></h2>
-<p>The sender pays a delivery fee with each transfer. On delivery it is split 40% to the account that executed the delivery, 40% to the validators that signed, and 20% to the guardians that signed.</p></div>
+<p>The sender pays a delivery fee with each transfer. On delivery it is split 40% to the account that executed the delivery, 40% to the validators that signed, and 20% to the guardians that signed. The shares are withdrawn as claims on the destination <code>TokenHub</code> rather than sent directly. On a refund, the half of the fee that the sender doesn’t get back is split the same way.</p></div>
 
 
 
@@ -2620,7 +2625,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:24:31 UTC">December 15, 2026</span>
   </span>
 
     

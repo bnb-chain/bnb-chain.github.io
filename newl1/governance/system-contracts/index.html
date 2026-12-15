@@ -2451,7 +2451,7 @@
 <tr>
 <td><code>CrossChainHub</code></td>
 <td><code>0x0000000000000000000000000000000000002000</code></td>
-<td><a href="../../core-concepts/cross-chain-bridge/">Bridge</a> hub: verifies validator and guardian certificates and records the outcome of each transfer.</td>
+<td><a href="../../core-concepts/cross-chain-bridge/">Bridge</a> hub: verifies validator and guardian certificates and records the outcome of each transfer. Also holds the bridge pause and freeze and carries out bridge governance from the <code>Timelock</code>.</td>
 </tr>
 <tr>
 <td><code>StakeHub</code></td>
@@ -2477,11 +2477,6 @@
 <td><code>Timelock</code></td>
 <td><code>0x0000000000000000000000000000000000002006</code></td>
 <td>Enforces the mandatory delay between a passed vote and execution.</td>
-</tr>
-<tr>
-<td><code>BridgeGovHub</code></td>
-<td><code>0x0000000000000000000000000000000000002007</code></td>
-<td><a href="../../core-concepts/cross-chain-bridge/">Bridge</a> governance, pause, and freeze.</td>
 </tr>
 <tr>
 <td><code>LaneRegistry</code></td>
@@ -2513,7 +2508,7 @@
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Link to this section">¶</a></h2>
 <ul>
 <li><code>ValidatorSet</code>, <code>SlashIndicator</code>, <code>SystemReward</code>, <code>StakeHub</code>, <code>StakeCredit</code>, <code>GovToken</code>, <code>Governor</code>, and <code>Timelock</code> are the staking/governance stack carried over from BNB Smart Chain, kept at the same addresses so their embedded bytecode’s internal cross-references remain valid. <code>Governor</code>/<code>Timelock</code> are recompiled with New L1’s own governance-timing constants (voting period, proposal threshold, timelock delay), which are still devnet-only values and not finalized for a public network.</li>
-<li><code>TokenHub</code>, <code>CrossChainHub</code>, and <code>BridgeGovHub</code> are the New L1 side of the native BSC bridge. <code>TokenHub</code> and <code>CrossChainHub</code> sit at the addresses BSC uses for its own <code>TokenHub</code> and <code>CrossChain</code> contracts, but run new bridge code. All three are initialized at genesis. Bridge governance runs through validator and guardian quorums and a recovery council, not through the token-weighted <code>Governor</code> flow.</li>
+<li><code>TokenHub</code> and <code>CrossChainHub</code> are the New L1 side of the native BSC bridge. They sit at the addresses BSC uses for its own <code>TokenHub</code> and <code>CrossChain</code> contracts, but run new bridge code. Both are initialized at genesis. Bridge governance runs through the token-weighted <code>Governor</code> flow: the <code>Timelock</code> calls <code>CrossChainHub</code> directly for New L1 bridge actions, and records approvals of BSC bridge actions that the validators and guardians then certify on BSC. New L1 has no separate bridge governance contract and no recovery council.</li>
 <li>The bridge contracts, <code>LaneRegistry</code>, <code>AccountKeychain</code>/<code>SignatureVerifier</code>, <code>TEERegistry</code>, and <code>PrivacyPool</code> are New L1–original, with no BNB Smart Chain equivalent.</li>
 <li><code>AccountKeychain</code> and <code>SignatureVerifier</code> are enshrined precompiles (Rust logic compiled directly into the EVM’s precompile map) rather than deployed bytecode, which is why they sit in their own reserved address band separate from the deployed system contracts above.</li>
 </ul></div>
@@ -2537,7 +2532,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:24:31 UTC">December 15, 2026</span>
   </span>
 
     

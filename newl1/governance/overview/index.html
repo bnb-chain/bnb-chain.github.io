@@ -2503,7 +2503,7 @@
 <div><h1 id="governance">Governance<a class="headerlink" href="#governance" title="Link to this section">¶</a></h1>
 <p>New L1 controls protocol parameters through fully on-chain, token-weighted governance, running the same Compound/OpenZeppelin <code>Governor</code> + <code>Timelock</code> engine as BNB Smart Chain. There is no admin key or externally-owned account that can bypass this process: every governed contract only accepts changes routed through the governance flow.</p>
 <h2 id="whats-governable">What’s Governable<a class="headerlink" href="#whats-governable" title="Link to this section">¶</a></h2>
-<p>Protocol and system parameters: staking and slashing constants, and New L1–specific configuration such as the <a href="../../core-concepts/multi-lane/">Multi-Lane</a> quotas in <code>LaneRegistry</code>. Validator-set membership itself is not a governance vote; it’s decided automatically by a stake-weighted election that runs once per day (see below), while the parameters that shape staking and elections are governable.</p>
+<p>Protocol and system parameters: staking and slashing constants, New L1–specific configuration such as the <a href="../../core-concepts/multi-lane/">Multi-Lane</a> quotas in <code>LaneRegistry</code>, and the <a href="../../core-concepts/cross-chain-bridge/#governance">Cross-Chain Bridge</a>’s limits, blacklist, and guardians on both chains. Validator-set membership itself is not a governance vote; it’s decided automatically by a stake-weighted election that runs once per day (see below), while the parameters that shape staking and elections are governable.</p>
 <h2 id="voting-power">Voting Power<a class="headerlink" href="#voting-power" title="Link to this section">¶</a></h2>
 <ol>
 <li>Stake bridged BNB with <code>StakeHub</code>.</li>
@@ -2519,7 +2519,7 @@
 <li><strong>Timelock delay.</strong> A mandatory minimum delay must elapse before the change can execute, giving the community time to react to a passed but not-yet-active change.</li>
 <li><strong>Execute.</strong> The <code>Timelock</code> calls <code>GovHub.updateParam</code>, which forwards <code>updateParam(key, value)</code> to the target system contract.</li>
 </ol>
-<p>Two access-control gates make this the only path to change anything governed: every governed target only accepts calls from <code>GovHub</code>, and <code>GovHub</code> only accepts calls from the <code>Timelock</code>.</p>
+<p>Two access-control gates make this the only path to change anything governed: every governed target only accepts calls from <code>GovHub</code>, and <code>GovHub</code> only accepts calls from the <code>Timelock</code>. The bridge is the exception: bridge proposals call <code>CrossChainHub</code> directly, and it accepts those calls only from the <code>Timelock</code>, without going through <code>GovHub</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><a href="../../core-concepts/multi-lane/">Multi-Lane</a> changes take effect when the delayed epoch rotation adopts the registry state from its branch-specific executed checkpoint. Read the parent snapshot configuration before relying on a new reservation.</p>
@@ -2555,7 +2555,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:24:31 UTC">December 15, 2026</span>
   </span>
 
     

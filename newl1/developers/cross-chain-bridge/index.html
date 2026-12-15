@@ -2695,7 +2695,7 @@
 <p>Use testnet BNB (tBNB) only. The bridge contracts have not been audited, and the devnet may be reset. The limits and delays on this page are devnet values and are deliberately small. Public networks will use different values.</p>
 </div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Link to this section">¶</a></h2>
-<p>You lock BNB in the source chain’s <code>TokenHub</code>. Once the source block is final, the New L1 validators and the guardians both attest the transfer, and a relayer delivers it to the destination chain, where <code>TokenHub</code> pays the recipient from its reserve. A transfer usually completes within a few seconds. The relayer pays the destination gas, so the recipient doesn’t need to hold BNB or do anything.</p>
+<p>You lock BNB in the source chain’s <code>TokenHub</code>. Once the source block is final, the New L1 validators and the guardians both attest the transfer, and a relayer delivers it to the destination chain, where <code>TokenHub</code> pays the recipient from its reserve. A transfer usually completes within a few seconds. The relayer pays the destination gas, so the recipient doesn’t need to hold BNB or do anything, unless the transfer is held by the <a href="#large-transfers">large-transfer lock</a>.</p>
 <p>For the design, including the roles of validators, guardians, relayers, and the recovery council, see <a href="../../core-concepts/cross-chain-bridge/">Cross-Chain Bridge</a>.</p>
 <h2 id="contracts">Contracts<a class="headerlink" href="#contracts" title="Link to this section">¶</a></h2>
 <table>
@@ -2712,23 +2712,23 @@
 <td><code>TokenHub</code></td>
 <td>Custody: locks outgoing BNB and pays out incoming BNB. <strong>This is the contract users call.</strong></td>
 <td><code>0x0000000000000000000000000000000000001004</code></td>
-<td><code>0xBfe025E8d71CeFeAA3921e89960A26F33B1594AF</code></td>
+<td><code>0x89846F3935edAAF1D9343d8C28F32Ff7A4F28215</code></td>
 </tr>
 <tr>
 <td><code>CrossChainHub</code></td>
-<td>Verifies certificates and records the outcome of each transfer</td>
+<td>Verifies certificates and records the outcome of each transfer. On New L1 it also handles bridge governance, pause, and freeze</td>
 <td><code>0x0000000000000000000000000000000000002000</code></td>
-<td><code>0x2E7004b6dF81650e48d74233923627b4308ad6C5</code></td>
+<td><code>0x389E5fA02B2900326F9a1FF9c66E3DAe49e3B8CD</code></td>
 </tr>
 <tr>
 <td><code>BridgeGovHub</code></td>
-<td>Bridge governance, pause, and freeze</td>
-<td><code>0x0000000000000000000000000000000000002007</code></td>
-<td><code>0xEB13090dB3CdB2440bA490DA44AF3aE113Cad1a3</code></td>
+<td>BSC only: bridge governance, pause, and freeze</td>
+<td>None</td>
+<td><code>0xca66DA292a900C60c70fb53b60B1Ea6c98719208</code></td>
 </tr>
 </tbody>
 </table>
-<p>On New L1 these contracts are genesis predeploys (see <a href="../../governance/system-contracts/">System Contracts</a>). On BSC they are upgradeable proxies named <code>NewL1TokenHub</code>, <code>NewL1CrossChainHub</code>, and <code>NewL1BridgeGovHub</code>. Both chains expose the same user-facing functions.</p>
+<p>On New L1, <code>TokenHub</code> and <code>CrossChainHub</code> are genesis predeploys (see <a href="../../governance/system-contracts/">System Contracts</a>). On BSC they are upgradeable proxies named <code>NewL1TokenHub</code>, <code>NewL1CrossChainHub</code>, and <code>NewL1BridgeGovHub</code>. Both chains expose the same user-facing functions.</p>
 <h2 id="bridge-bnb">Bridge BNB<a class="headerlink" href="#bridge-bnb" title="Link to this section">¶</a></h2>
 <h3 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Link to this section">¶</a></h3>
 <ul>
@@ -2748,7 +2748,7 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nv">RPC</span><span class="o">=</span>https://bsc-testnet-dataseed.bnbchain.org
-<span class="nv">TOKEN_HUB</span><span class="o">=</span>0xBfe025E8d71CeFeAA3921e89960A26F33B1594AF
+<span class="nv">TOKEN_HUB</span><span class="o">=</span>0x89846F3935edAAF1D9343d8C28F32Ff7A4F28215
 <span class="nv">RECIPIENT</span><span class="o">=</span>0xYourAddressOnNewL1
 
 <span class="c1"># Current minimum delivery fee in wei (300000000000000 = 0.0003 BNB)</span>
@@ -2775,7 +2775,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 </div>
 </div>
 </div>
-<p><code>transferOut</code> reverts and locks nothing if any of its checks fail: a fee outside the bounds, an amount above the per-transfer cap, a paused or frozen bridge, a blacklisted sender or recipient, or the zero address as recipient.</p>
+<p><code>transferOut</code> reverts and locks nothing if any of its checks fail: a fee outside the bounds, a zero amount or one above the per-transfer cap, a paused or frozen bridge, a blacklisted sender or recipient, or the zero address as recipient.</p>
 <h3 id="track-a-transfer">Track a Transfer<a class="headerlink" href="#track-a-transfer" title="Link to this section">¶</a></h3>
 <ol>
 <li>
@@ -2811,7 +2811,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 </tr>
 <tr>
 <td><code>CreditLocked</code></td>
-<td>The amount is at or above the large-transfer threshold and is held until the lock ends.</td>
+<td>The immediate-release limit couldn’t cover the transfer, so the amount is held until the lock ends.</td>
 <td>Call <code>matureLockedCredit</code> after the lock ends. See <a href="#large-transfers">Large Transfers</a>.</td>
 </tr>
 <tr>
@@ -2823,7 +2823,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 </table>
 <p>Don’t use <code>ClaimCredited</code> to detect a failed payout. It has no <code>messageId</code>, and each delivery also emits one for the executor’s share of the fee. To see the recipient’s claim, call <code>claim(recipient)</code>.</p>
 <h3 id="large-transfers">Large Transfers<a class="headerlink" href="#large-transfers" title="Link to this section">¶</a></h3>
-<p>If the amount is at or above <code>LARGE_TRANSFER_THRESHOLD()</code> (10 BNB on devnet), the destination holds it for <code>LARGE_TRANSFER_LOCK()</code> seconds (10 seconds on devnet) instead of paying it out right away. During the lock, governance can cancel a forged transfer before anyone is paid. Expect a much longer lock on public networks: the design requires at least 48 hours there.</p>
+<p>The destination pays out at most <code>immediateReleaseCapacity()</code> (10 BNB on devnet) right away, and this limit refills continuously over 30 seconds. <code>immediateReleaseAvailable()</code> returns how much is available now. If that can’t cover a transfer’s amount plus its fee, the destination pays the fee but holds the amount for <code>LARGE_TRANSFER_LOCK()</code> seconds (10 seconds on devnet). A transfer whose amount plus fee is more than 10 BNB is therefore always held, and a smaller one can be held when other transfers have just used up the limit. During the lock, governance can cancel a forged transfer before the recipient is paid. Expect a much longer lock on public networks: the design requires at least 48 hours there.</p>
 <p><strong>Relayers don’t release locked transfers.</strong> After the lock ends, someone has to call <code>matureLockedCredit(messageId)</code> on the destination <code>TokenHub</code>. Anyone can call it, and the BNB always goes to the transfer’s recipient, never to the caller. If sending to the recipient fails, the amount becomes a <a href="#claims">claim</a> instead.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Seconds left on the lock; 0 means it can be released</span>
 cast<span class="w"> </span>call<span class="w"> </span><span class="nv">$TOKEN_HUB</span><span class="w"> </span><span class="s2">"lockRemaining(bytes32)(uint256)"</span><span class="w"> </span>&lt;MESSAGE_ID&gt;<span class="w"> </span>--rpc-url<span class="w"> </span><span class="nv">$RPC</span>
@@ -2833,7 +2833,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 </code></pre></div>
 <p>Here <code>$TOKEN_HUB</code> and <code>$RPC</code> refer to the destination chain. The lock clock stops while the bridge is frozen.</p>
 <h3 id="claims">Claims<a class="headerlink" href="#claims" title="Link to this section">¶</a></h3>
-<p>The destination sends BNB to the recipient with a 10,000 gas limit. If the recipient is a contract that needs more gas than that to receive BNB, or that rejects it, the amount is recorded as a claim for the recipient instead. Refunds are also paid as claims.</p>
+<p>The destination sends BNB to the recipient with a 10,000 gas limit. If the recipient is a contract that needs more gas than that to receive BNB, or that rejects it, the amount is recorded as a claim for the recipient instead. Refunds work the same way: the source chain sends the refund to the sender with the same gas limit and records a claim only if that fails.</p>
 <p>To pay out a claim, call <code>withdraw(account)</code> on the <code>TokenHub</code> that holds it. Anyone can call it, and it always pays the account’s full claim to that account. <code>claim(account)</code> returns the current balance.</p>
 <div class="highlight"><pre><span></span><code>cast<span class="w"> </span>call<span class="w"> </span><span class="nv">$TOKEN_HUB</span><span class="w"> </span><span class="s2">"claim(address)(bool,(bool,uint128))"</span><span class="w"> </span>&lt;ACCOUNT&gt;<span class="w"> </span>--rpc-url<span class="w"> </span><span class="nv">$RPC</span>
 cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_HUB</span><span class="w"> </span><span class="s2">"withdraw(address)"</span><span class="w"> </span>&lt;ACCOUNT&gt;<span class="w"> </span>--rpc-url<span class="w"> </span><span class="nv">$RPC</span>
@@ -2894,21 +2894,21 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 </tr>
 <tr>
 <td>Per-transfer cap</td>
-<td><code>PER_TRANSFER_CAP()</code></td>
+<td><code>perTransferCap()</code></td>
 <td>100 BNB</td>
 <td><code>transferOut</code> reverts if the amount, excluding the fee, is larger</td>
 </tr>
 <tr>
-<td>Large-transfer threshold</td>
-<td><code>LARGE_TRANSFER_THRESHOLD()</code></td>
-<td>10 BNB</td>
-<td>Amounts at or above it are locked on the destination</td>
+<td>Immediate-release limit</td>
+<td><code>immediateReleaseCapacity()</code>, <code>immediateReleaseAvailable()</code> (currently available)</td>
+<td>10 BNB, refilling continuously over 30 seconds</td>
+<td>Caps how much the destination pays out right away, counting amount plus fee. Beyond it the amount is locked on the destination</td>
 </tr>
 <tr>
 <td>Large-transfer lock</td>
 <td><code>LARGE_TRANSFER_LOCK()</code></td>
 <td>10 seconds</td>
-<td>How long a large transfer stays locked</td>
+<td>How long a locked transfer stays locked</td>
 </tr>
 <tr>
 <td>Release rate limit</td>
@@ -2933,13 +2933,13 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 <li><strong>Contracts must accept BNB.</strong> A contract recipient needs a <code>receive</code> or payable fallback function. If receiving uses more than 10,000 gas, the BNB becomes a <a href="#claims">claim</a>. If the contract can’t accept BNB at all, the funds can’t be paid out. The same applies to a contract that calls <code>transferOut</code>: a refund goes back to it as the sender.</li>
 <li><strong>Transfers can’t be cancelled.</strong> A locked transfer is either delivered or, through governance, refunded. Transfers don’t expire.</li>
 <li><strong>Pauses and freezes.</strong> When a chain’s bridge is paused, <code>transferOut</code> reverts on that chain and deliveries to that chain wait. Claims and expired large-transfer locks can still be withdrawn. A freeze, the emergency stop, also blocks withdrawals and large-transfer releases until it is cleared. In both cases, transfers that are already locked wait. They are never lost.</li>
-<li><strong>Blacklists.</strong> Each chain’s bridge governance can blacklist addresses. A blacklisted sender or recipient can’t use <code>transferOut</code>. If the sender or recipient is blacklisted after the transfer was locked, the destination skips the transfer and relayers may stop retrying it. Removing the address from the blacklist doesn’t restart delivery: the transfer must be delivered again with <code>executeSingle</code> on the destination <code>CrossChainHub</code>. Otherwise governance can refund the transfer.</li>
+<li><strong>Blacklists.</strong> Governance can blacklist addresses on each chain separately. A blacklisted sender or recipient can’t use <code>transferOut</code>. If the sender or recipient is blacklisted after the transfer was locked, the destination skips the transfer and relayers may stop retrying it. Removing the address from the blacklist usually doesn’t restart delivery: the transfer must be delivered again with <code>executeSingle</code> on the destination <code>CrossChainHub</code>. Otherwise governance can declare the transfer failed so that it is refunded.</li>
 <li><strong>Transfers are public.</strong> The sender, recipient, and amount are visible on both chains. Bridging doesn’t go through the <a href="../../core-concepts/privacy/">shielded pool</a>.</li>
 <li><strong>BSC finality.</strong> Transfers from BSC wait until BSC fast finality finalizes the source block. If fast finality stalls, they wait until it recovers, even while BSC keeps producing blocks.</li>
 </ul>
 <h2 id="failures-and-refunds">Failures and Refunds<a class="headerlink" href="#failures-and-refunds" title="Link to this section">¶</a></h2>
 <p>The bridge never refunds on its own. No timeout, error, or amount of elapsed time turns a locked transfer into a refund. A slow transfer (paused, rate-limited, or waiting for finality) is delivered once the cause clears.</p>
-<p>If a transfer can never be delivered, for example because its recipient is blacklisted, validators and guardians can declare it failed on the destination chain and release a refund on the source chain (see <a href="../../core-concepts/cross-chain-bridge/#governance">Governance</a>). The original sender is credited with the amount plus half the delivery fee, as a <a href="#claims">claim</a> on the source chain. To collect it, call <code>withdraw(sender)</code>. A transfer can never be both delivered and refunded.</p>
+<p>If a transfer can never be delivered, for example because its recipient is blacklisted, governance can declare it failed on the destination chain, and the validators and guardians then release a refund on the source chain (see <a href="../../core-concepts/cross-chain-bridge/#governance">Governance</a>). The source <code>TokenHub</code> emits <code>RefundReleased</code> with the transfer’s <code>messageId</code> and pays the original sender the amount plus half the delivery fee, rounded up. The refund is paid out like a delivery: it is sent to the sender, and if that fails it becomes a <a href="#claims">claim</a> on the source chain that anyone can pay out with <code>withdraw(sender)</code>. A refund the immediate-release limit can’t cover is held by the <a href="#large-transfers">large-transfer lock</a> first. A transfer can never be both delivered and refunded.</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Link to this section">¶</a></h2>
 <p>The functions and events for sending, tracking, and completing a transfer:</p>
 <div class="highlight"><pre><span></span><code>interface<span class="w"> </span>ITokenHub<span class="w"> </span><span class="p">{</span>
@@ -2963,6 +2963,7 @@ cast<span class="w"> </span>send<span class="w"> </span><span class="nv">$TOKEN_
 <span class="w">    </span><span class="kt">event</span><span class="w"> </span><span class="nv">CreditDelivered</span><span class="p">(</span><span class="kt">bytes32</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>messageId<span class="p">,</span><span class="w"> </span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>recipient<span class="p">,</span><span class="w"> </span><span class="kt">uint128</span><span class="w"> </span><span class="nv">amount</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">event</span><span class="w"> </span><span class="nv">CreditLocked</span><span class="p">(</span><span class="kt">bytes32</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>messageId<span class="p">,</span><span class="w"> </span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>recipient<span class="p">,</span><span class="w"> </span><span class="kt">uint128</span><span class="w"> </span><span class="nv">amount</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="nv">lockedAt</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">event</span><span class="w"> </span><span class="nv">ClaimCredited</span><span class="p">(</span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>account<span class="p">,</span><span class="w"> </span><span class="kt">uint128</span><span class="w"> </span><span class="nv">amount</span><span class="p">,</span><span class="w"> </span><span class="kt">uint128</span><span class="w"> </span><span class="nv">newTotal</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">event</span><span class="w"> </span><span class="nv">RefundReleased</span><span class="p">(</span><span class="kt">bytes32</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>messageId<span class="p">,</span><span class="w"> </span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>sender<span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">credited</span><span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">refundFee</span><span class="p">);</span>
 <span class="p">}</span>
 
 interface<span class="w"> </span>ICrossChainHub<span class="w"> </span><span class="p">{</span>
@@ -3003,7 +3004,7 @@ interface<span class="w"> </span>ICrossChainHub<span class="w"> </span><span cla
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 08:11:05 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:24:31 UTC">December 15, 2026</span>
   </span>
 
     
