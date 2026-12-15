@@ -11,6 +11,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -34,8 +36,30 @@ jobs:
       - name: Build MkDocs site
         run: mkdocs build
 
-      - name: Deploy to GitHub Pages
+      - name: Upload MkDocs site
         if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: mkdocs-site
+          path: ./site
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download MkDocs site
+        uses: actions/download-artifact@v8
+        with:
+          name: mkdocs-site
+          path: ./site
+
+      - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
