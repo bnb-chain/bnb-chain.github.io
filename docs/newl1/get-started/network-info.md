@@ -8,7 +8,7 @@ title: Network Information - New L1
 |---|---|
 | Network Name | &lt;TBD&gt; |
 | Description | High-performance EVM Layer 1 in the BNB Chain ecosystem. |
-| Gateway / RPC Endpoint | [https://newl1-devnet-rpc.bnbchain.org/](https://newl1-devnet-rpc.bnbchain.org/) |
+| Node HTTP RPC Endpoint | [https://newl1-devnet-rpc.bnbchain.org/](https://newl1-devnet-rpc.bnbchain.org/) |
 | WebSocket Endpoint | `wss://newl1-devnet-rpc.bnbchain.org/ws` |
 | Chain ID | 1105 (devnet) |
 | Currency Symbol | BNB |
@@ -25,7 +25,7 @@ title: Network Information - New L1
 | Consensus | enhanced Parlia (turn rotation + BLS fast finality) |
 | Block interval | 200 ms |
 | Turn length (blocks per validator, per rotation) | 16 |
-| EVM | Full Prague from genesis, no fork ramp |
+| EVM | Osaka from genesis on fresh devnets. Check older deployments with `eth_config`. |
 | Base fee | Pinned to `0` (BEP-222), so the priority fee is the entire price |
 | Fee model | Charged on the declared gas limit, not gas used ([details](./migrate-from-bsc.md#you-pay-for-your-declared-gas-limit)) |
 | Per-transaction gas cap | 16,777,216 (BEP-652 / EIP-7825) |
@@ -33,4 +33,4 @@ title: Network Information - New L1
 
 ## Endpoints
 
-Use the gateway / RPC endpoint above for HTTP JSON-RPC requests and the WebSocket endpoint for subscriptions. Use [newL1Trace](https://3c88a668d99f13eb2b89.com/) to inspect devnet blocks and transactions. For transports and the method set a node serves, see the [JSON-RPC Endpoint](../developers/json_rpc/json-rpc-endpoint.md).
+Use the node endpoints above for HTTP JSON-RPC and node subscriptions. The [signed SubBlock stream](../core-concepts/tx-preconfirmation.md#how-to-subscribe) requires the separate TEE Gateway WebSocket adapter. Use [newL1Trace](https://3c88a668d99f13eb2b89.com/) to inspect devnet blocks and transactions. For transports and the method set a node serves, see the [JSON-RPC Endpoint](../developers/json_rpc/json-rpc-endpoint.md).

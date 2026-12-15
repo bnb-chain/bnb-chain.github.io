@@ -14,23 +14,23 @@ Foundry (`forge`, `cast`, `anvil`) works against New L1's standard JSON-RPC. Rea
 ```toml
 # foundry.toml
 [profile.default]
-evm_version = "prague"
+evm_version = "osaka"
 ```
 
-New L1 runs Prague rules. Recent Foundry versions compile and test for Osaka by default, so local tests can use features the chain doesn't have (see [EVM Differences](#evm-differences)).
+Fresh devnets activate Osaka at genesis. For an existing deployment, run `cast rpc eth_config --rpc-url "$RPC"` and check the active precompiles. A Prague-era genesis omits `P256VERIFY`. On that deployment, set `evm_version = "prague"` and start Anvil with `--hardfork prague`.
 
 ```sh
 RPC=https://newl1-devnet-rpc.bnbchain.org/
 
-anvil --fork-url $RPC --hardfork prague
+anvil --fork-url "$RPC" --hardfork osaka
 # In another terminal, mine one block before using the fork
 cast rpc anvil_mine 0x1 --rpc-url http://127.0.0.1:8545
 
 forge script script/Deploy.s.sol --rpc-url $RPC --broadcast --gas-estimate-multiplier 110
 ```
 
-- `--hardfork prague` keeps the blocks anvil mines on top of the fork on the chain's rules.
-- Mine one block before using the fork. Block headers don't include `excessBlobGas`, so calls on a fresh fork can fail with `Excess blob gas not set` until anvil mines its own block. On Foundry 1.8 this happens even with `--hardfork prague`. `forge test --fork-url` and `forge script` aren't affected.
+- Match Anvil’s hardfork to the target network so locally mined fork blocks use the same EVM rules.
+- Mine one block before using the fork. Block headers don't include `excessBlobGas`, so calls on a fresh fork can fail with `Excess blob gas not set` until anvil mines its own block. This workaround also applies to older Prague deployments on Foundry 1.8. `forge test --fork-url` and `forge script` aren't affected.
 - `--gas-estimate-multiplier 110` replaces Foundry's default of 130. See [Gas](#gas).
 - Sign with `--private-key`, `--account`, or a hardware wallet. The RPC manages no accounts (`eth_accounts` is empty and `eth_sendTransaction` isn't served), so `--unlocked` doesn't work.
 - Foundry doesn't know chain ID 1105 by name, so pass `--rpc-url` instead of a chain alias. Foundry also labels amounts as ETH. On New L1 they are BNB.
@@ -51,7 +51,6 @@ The base fee is always 0, so the priority fee is the entire gas price. Foundry e
 
 ## EVM Differences
 
-- **Prague, not Osaka.** `CLZ` (EIP-7939) isn't activated. Executing it halts and consumes all gas given to the call, while the same code passes a local test compiled for Osaka. The P256VERIFY precompile at `0x100` (EIP-7951) doesn't exist, so libraries such as OpenZeppelin's `P256` fall back to a much more expensive Solidity implementation. `evm_version = "prague"` makes local tests match the chain.
 - **`block.prevrandao` differs between fork tests and the chain.** On chain it returns the Parlia difficulty: `2` for an in-turn block, `1` for an out-of-turn one. Foundry's fork mode returns the block's `mixHash` instead, which on New L1 holds the timestamp's milliseconds. Never use it as a source of randomness.
 - **`block.timestamp` repeats.** Timestamps are whole seconds and blocks are 200 ms apart, so about five consecutive blocks share one. The milliseconds are in the low 8 bytes of `mixHash`. Code that assumes timestamps strictly increase from block to block breaks.
 - **No beacon roots.** The EIP-4788 beacon-roots contract (`0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02`) isn't deployed, so a call to it returns no data.
@@ -61,20 +60,22 @@ The base fee is always 0, so the priority fee is the entire gas price. Foundry e
 | Address | Purpose |
 |---|---|
 | `0x66` | BLS vote-key signature verification |
-| `0x67` | Poseidon2 permutation |
 | `0x68` | Double-sign evidence verification |
+| `0x69` | KoalaBear Poseidon2 hash used for shielded note and tree commitments |
+| `0x6a` | Native privacy bridge used by the privacy transaction handler |
+| `0x70` | Executing block’s Unix timestamp in milliseconds, returned as a 32-byte big-endian integer |
 | `0x4000` | `AccountKeychain`, the [account abstraction](../core-concepts/account-abstraction.md) key registry |
 | `0x4001` | `SignatureVerifier` |
 
-Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`.
+Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`. For a contract that reads `address(0x70).staticcall("")`, set the timestamp in a fork test with `vm.mockCall(address(0x70), bytes(""), abi.encode(uint256(1_800_000_000_123)))`.
 
 ### Lanes
 
-A transaction routed into a [lane](../core-concepts/multi-lane.md) may read and write only its lane's configured scope and its own sender, recipient, and fee payer. It may also read precompiles. If it touches anything else, it reverts with no revert data, it is charged its full gas limit, and all of its writes are dropped. Foundry can't simulate this, so test lane-routed contracts on the devnet. Transactions to addresses without a lane are unaffected. [`newl1_laneConfig`](./json_rpc/newl1-api-list.md#newl1_laneconfig) returns the current lanes and their scopes.
+A lane with a nonempty scope checks nested account accesses against its scope, authenticated participants, and protocol exceptions. A violation rolls back user writes and retains the declared gas charge. Unscoped lanes have ordinary EVM access. Run simulations against a matching node and inspect [the adopted lane configuration](./json_rpc/newl1-api-list.md#newl1_laneconfig).
 
 ### System Transactions
 
-After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn't replay them, so fork tests involving `ValidatorSet`, `StakeHub`, or `ShieldedPool` can drift from the chain.
+After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn't replay them, so fork tests involving `ValidatorSet`, `StakeHub`, or `PrivacyPool` can drift from the chain.
 
 Fees never accrue to `block.coinbase`. They are collected at the system address and forwarded to `ValidatorSet` by a system transaction. Foundry's local EVM pays tips to the coinbase after each transaction instead.
 
