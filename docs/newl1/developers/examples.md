@@ -84,7 +84,7 @@ Use `newl1-cli` v0.1.3 with a matching devnet node. Use the `rpc` helper above a
 
 ### Register the PQ Root
 
-Start with an existing `root.hex` file containing the 32-byte private key in hex, optionally prefixed with `0x`. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key.
+Start with an existing `root.hex` file containing the 32-byte private key in hex, optionally prefixed with `0x`. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave `--gas-limit` unset for this step because of the [nonce restriction on upgrade estimates in v0.1.3](../core-concepts/post-quantum-accounts.md#gas).
 
 ```bash
 chmod 600 ./root.hex
@@ -104,15 +104,24 @@ Expect `mode` to be `dual-stack` and `algorithm` to be `ML-DSA-44`. The output a
 
 ### Send One Wei
 
-`pq sign` submits the transaction and prints its hash. Use the original account address for `--account`, even when signing with the new key.
+The account pays for the entire declared gas limit. Estimate the transfer using the CLI's default fee caps (2 gwei maximum, 1 gwei priority). [`newl1_estimateGas`](./api/rpc-api-list.md#newl1_estimategas) returns `gasLimit` as a hex quantity such as `0xc8760`. The CLI expects the decimal value (`821088`) for `--gas-limit`.
 
 ```bash
-TX=$(newl1-cli pq sign --rpc "$RPC" --chain-id 1105 \
-  --account "$FROM" --pq-key ./pq-root.json --to "$TO" --value 1)
-rpc eth_getTransactionReceipt "[\"$TX\"]"
+PARAMS=$(jq -nc --arg account "$FROM" --arg to "$TO" '[{
+  account: $account, sigType: "ml-dsa-44",
+  maxFeePerGas: "0x77359400", maxPriorityFeePerGas: "0x3b9aca00",
+  calls: [{to: $to, value: "0x1"}]
+}]')
+if GAS_HEX=$(rpc newl1_estimateGas "$PARAMS" | jq -er '.gasLimit // error(.message)'); then
+  GAS_LIMIT=$(printf '%d' "$GAS_HEX")
+  TX=$(newl1-cli pq sign --rpc "$RPC" --chain-id 1105 \
+    --account "$FROM" --pq-key ./pq-root.json --to "$TO" --value 1 \
+    --gas-limit "$GAS_LIMIT") &&
+    rpc eth_getTransactionReceipt "[\"$TX\"]"
+fi
 ```
 
-Check for receipt type `0x76` and status `0x1`. The CLI defaults include a gas margin. To set a tighter limit, pass `--gas-limit` with the result of [`newl1_estimateGas`](./api/rpc-api-list.md#newl1_estimategas). The account pays for the entire declared limit.
+Use the original account address for `--account`. `pq sign` submits the transaction and prints its hash. Check for receipt type `0x76` and status `0x1`.
 
 ### Try a Delegate
 

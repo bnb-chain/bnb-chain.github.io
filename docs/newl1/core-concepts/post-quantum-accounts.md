@@ -98,4 +98,7 @@ The signing surcharge includes the key check, signature verification, and the ca
 
 The upgrade uses a classical outer signature and pays for proof verification in the call. Do not add the PQ signing surcharge to it. Both columns exclude transaction intrinsic gas and calldata. A PQ-signed `authorizePqKey` call costs another 45,000 gas before optional scope and spending-limit storage.
 
-Use [`newl1_estimateGas`](../developers/api/rpc-api-list.md#newl1_estimategas) for the complete transaction. New L1 [charges the declared gas limit](../get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit), including any unused margin.
+!!! warning "Upgrade gas estimation in v0.1.3"
+    Use the default gas limit for `newl1-cli pq upgrade` (1,237,000 for ML-DSA-44 or 2,811,000 for SLH-DSA-SHA2-128s). The upgrade proof binds to the transaction nonce, but `newl1_estimateGas` simulates the upgrade with nonce `0`. If the actual nonce is nonzero, simulation can reject a valid proof. Keep the actual nonce when signing the upgrade.
+
+For transactions signed by a registered PQ root or delegate, use [`newl1_estimateGas`](../developers/api/rpc-api-list.md#newl1_estimategas). New L1 [charges the declared gas limit](../get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit), including any unused margin.
