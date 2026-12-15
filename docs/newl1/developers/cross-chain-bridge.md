@@ -19,9 +19,9 @@ For the design, including the roles of validators, guardians, relayers, and the 
 
 | Contract | Role | New L1 devnet (chain ID 1105) | BSC Testnet (chain ID 97) |
 |---|---|---|---|
-| `TokenHub` | Custody: locks outgoing BNB and pays out incoming BNB. **This is the contract users call.** | `0x0000000000000000000000000000000000001004` | `0xBfe025E8d71CeFeAA3921e89960A26F33B1594AF` |
-| `CrossChainHub` | Verifies certificates and records the outcome of each transfer | `0x0000000000000000000000000000000000002000` | `0x2E7004b6dF81650e48d74233923627b4308ad6C5` |
-| `BridgeGovHub` | Bridge governance, pause, and freeze | `0x0000000000000000000000000000000000002007` | `0xEB13090dB3CdB2440bA490DA44AF3aE113Cad1a3` |
+| `TokenHub` | Custody: locks outgoing BNB and pays out incoming BNB. **This is the contract users call.** | `0x0000000000000000000000000000000000001004` | `0x89846F3935edAAF1D9343d8C28F32Ff7A4F28215` |
+| `CrossChainHub` | Verifies certificates and records the outcome of each transfer | `0x0000000000000000000000000000000000002000` | `0x389E5fA02B2900326F9a1FF9c66E3DAe49e3B8CD` |
+| `BridgeGovHub` | Bridge governance, pause, and freeze | `0x0000000000000000000000000000000000002007` | `0xca66DA292a900C60c70fb53b60B1Ea6c98719208` |
 
 On New L1 these contracts are genesis predeploys (see [System Contracts](../governance/system-contracts.md)). On BSC they are upgradeable proxies named `NewL1TokenHub`, `NewL1CrossChainHub`, and `NewL1BridgeGovHub`. Both chains expose the same user-facing functions.
 
@@ -47,7 +47,7 @@ The examples use Foundry's `cast` to deliver 1 BNB with a 0.0003 BNB fee. Add yo
 
     ```sh
     RPC=https://bsc-testnet-dataseed.bnbchain.org
-    TOKEN_HUB=0xBfe025E8d71CeFeAA3921e89960A26F33B1594AF
+    TOKEN_HUB=0x89846F3935edAAF1D9343d8C28F32Ff7A4F28215
     RECIPIENT=0xYourAddressOnNewL1
 
     # Current minimum delivery fee in wei (300000000000000 = 0.0003 BNB)
