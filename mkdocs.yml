@@ -167,9 +167,10 @@ nav:
       - Transaction Lifecycle: ./newl1/developers/transaction-lifecycle.md
       - Examples: ./newl1/developers/examples.md
       - Cross-Chain Bridge: ./newl1/developers/cross-chain-bridge.md
-      - JSON-RPC:
-        - Endpoint: ./newl1/developers/json_rpc/json-rpc-endpoint.md
-        - API List: ./newl1/developers/json_rpc/newl1-api-list.md
+      - API:
+        - Endpoint: ./newl1/developers/api/endpoint.md
+        - RPC API List: ./newl1/developers/api/rpc-api-list.md
+        - Gateway API List: ./newl1/developers/api/gateway-api-list.md
     - Core Concepts:
       - Consensus: ./newl1/core-concepts/consensus.md
       - Async Execution: ./newl1/core-concepts/async-execution.md
@@ -412,6 +413,8 @@ plugins:
       fallback_to_build_date: true
   - redirects:
       redirect_maps:
+        'newl1/developers/json_rpc/json-rpc-endpoint.md': 'newl1/developers/api/endpoint.md'
+        'newl1/developers/json_rpc/newl1-api-list.md': 'newl1/developers/api/rpc-api-list.md'
         'docs.md': 'bnb-smart-chain/index.md'
         'docs/bcfusion/overview.md': 'bc-fusion/overview.md'
         'docs/bcfusion/users/stake-migration.md': 'bc-fusion/users/stake-migration.md'

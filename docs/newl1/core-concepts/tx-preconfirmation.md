@@ -8,7 +8,7 @@ During delegated production, the [TEE Gateway](mev.md) publishes signed SubBlock
 
 ## How to subscribe
 
-Connect to a Gateway with its public WebSocket adapter enabled. Send:
+Connect to the [Gateway WebSocket endpoint](../developers/api/endpoint.md#gateway). Send:
 
 ```json
 {"jsonrpc":"2.0","method":"newl1_subscribe","params":["subblocks"],"id":1}

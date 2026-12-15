@@ -149,7 +149,7 @@ Either path allows at most 64 selectors per scope. Prefer inline authorize-and-u
 
 ### Reading Key State
 
-Call [`newl1_getKey`](../developers/json_rpc/newl1-api-list.md#newl1_getkey) for a key's signature scheme, expiry, revoked and admin flags, scope flag, spend limit, period, and the amount consumed in the current period. A never-authorized key reports blank metadata; a revoked key reports its tombstone.
+Call [`newl1_getKey`](../developers/api/rpc-api-list.md#newl1_getkey) for a key's signature scheme, expiry, revoked and admin flags, scope flag, spend limit, period, and the amount consumed in the current period. A never-authorized key reports blank metadata; a revoked key reports its tombstone.
 
 ## Gas
 

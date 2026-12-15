@@ -62,13 +62,13 @@ Bytecode runs as-is. What changes meaning is anything that reasons about time or
 This is where [async execution](../core-concepts/async-execution.md) shows up, and it is the biggest behavioral gap versus BSC.
 
 - **`latest` means executed, not ordered.** State reads trail the head you see on a `newHeads` subscription. Expected, not a lagging node.
-- **`-38004` is retryable, `-38001` is not.** Ordered-but-unexecuted versus no-such-block. On devnet2, `eth_getTransactionReceipt` uses `-38004` for "block not executed yet" and `null` for "unknown transaction", so keep polling on the former. A `null` receipt response does not establish transaction failure.
+- **Receipt polling.** A pending execution or unknown hash returns `null` from `eth_getTransactionReceipt`. Retry state reads that return `-38004` after execution catches up. For `-38001`, check the block reference.
 - **`eth_getProof` rejects with `-32004`.** State is committed with an LtHash accumulator, not an MPT ([State DB](../core-concepts/state-db.md)). Light clients, proof-based bridges, and similar need a different design; an accumulator-native proof scheme is planned.
-- **`eth_syncing` is always `false`.** Use `eth_health` plus block-number progress. Snap sync doesn't exist.
+- **Node readiness.** Check `eth_health` for liveness and `eth_syncing` for synchronization progress.
 
 ## Indexers and Explorers
 
-- **System transactions are invisible in the block body.** Slashing, deposits, finality rewards, validator-set updates, and shielded drains are not in the transaction list and not counted in `header.gasUsed`. Read them via [`newl1_getSystemReceiptsByBlock`](../developers/json_rpc/newl1-api-list.md#newl1_getsystemreceiptsbyblock); they never appear in `eth_getBlockReceipts`.
+- **System transactions are invisible in the block body.** Slashing, deposits, finality rewards, validator-set updates, and shielded drains are not in the transaction list and not counted in `header.gasUsed`. Read them via [`newl1_getSystemReceiptsByBlock`](../developers/api/rpc-api-list.md#newl1_getsystemreceiptsbyblock); they never appear in `eth_getBlockReceipts`.
 - **Blocks carry `systemTransactionsRoot` and `commitments`.** `stateRoot`, `receiptsRoot`, `logsBloom`, and `gasUsed` are `null` while a block is ordered but unexecuted, and strict deserializers fail at the tip.
 - **`newl1_subscribeNewHeads`** delivers head, justified, and finalized numbers and hashes in one frame per canonical advance.
 

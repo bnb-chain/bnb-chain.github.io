@@ -50,7 +50,7 @@ Existing Solidity contracts and standard wallet flows run unchanged. Contracts, 
 
 - **You pay for your declared gas limit, not gas used.** Block space is sold by declared gas before execution runs ([details](./get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit)).
 - **There is no global mempool.** The submission path determines who sees a pending transaction and whether validator fallback is available. See [MEV and the TEE Gateway](./core-concepts/mev.md).
-- **`eth_getProof` is unsupported, and so are EIP-4844 and EIP-7702 transactions.** [JSON-RPC Endpoint](./developers/json_rpc/json-rpc-endpoint.md) lists every difference in the RPC surface.
+- **`eth_getProof` is unsupported, and so are EIP-4844 and EIP-7702 transactions.** [Divergences from Geth](./developers/api/rpc-api-list.md#divergences-from-geth) lists every difference in the RPC surface.
 - **New features are additive.** Account abstraction, pre-confirmation, Multi-Lane, and the shielded pool run alongside standard transactions, and none of them change how an existing contract behaves.
 
 Start with [Migrating from BSC](./get-started/migrate-from-bsc.md) if you already ship on BSC, or the [Quick Guide](./developers/quick-guide.md) if you don't.
@@ -70,4 +70,4 @@ Start with [Migrating from BSC](./get-started/migrate-from-bsc.md) if you alread
 
 New L1 runs today as a multi-validator devnet with real block production and end-to-end finality. Public testnet and mainnet are still ahead, and each feature page calls out what's shipped versus still in progress.
 
-The [RPC reference](./developers/json_rpc/newl1-api-list.md) describes client behavior. The deployed endpoint may run a different release. The [privacy page](./core-concepts/privacy.md) describes which end-to-end flows still require acceptance.
+The [RPC reference](./developers/api/rpc-api-list.md) describes client behavior. The deployed endpoint may run a different release. The [privacy page](./core-concepts/privacy.md) describes which end-to-end flows still require acceptance.

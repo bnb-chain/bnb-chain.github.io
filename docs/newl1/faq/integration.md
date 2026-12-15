@@ -53,13 +53,13 @@ No. New L1's account abstraction is native, enforced by consensus rather than by
 
 ### Why doesn't `eth_getProof` work?
 
-New L1 commits state with a cumulative hash accumulator instead of a Merkle-Patricia trie, so there is no trie-based proof to serve. Proof-dependent integrations need a different design; do not assume an Ethereum proof-verification path will work. See [State DB](../core-concepts/state-db.md) and [RPC differences](../developers/json_rpc/newl1-api-list.md#divergences-from-geth).
+New L1 commits state with a cumulative hash accumulator instead of a Merkle-Patricia trie, so there is no trie-based proof to serve. Proof-dependent integrations need a different design; do not assume an Ethereum proof-verification path will work. See [State DB](../core-concepts/state-db.md) and [RPC differences](../developers/api/rpc-api-list.md#divergences-from-geth).
 
 ### What changes should indexers and explorers expect?
 
 Handle a transaction being ordered before its receipt is available, distinguish ordering finality from execution finality, and support the native transaction types you index. Paginate log queries to the endpoint's configured range.
 
-On devnet2, `eth_getTransactionReceipt` returns `-38004` when a transaction is ordered but not yet executed; retry while execution catches up. A `null` response means the hash is unknown to that endpoint and does not establish transaction failure. See [Transaction Lifecycle](../developers/transaction-lifecycle.md) and [Transaction Types](../developers/transaction-types.md).
+`eth_getTransactionReceipt` returns `null` when execution is pending or the hash is unknown to that endpoint. Retry while execution catches up. See [Transaction Lifecycle](../developers/transaction-lifecycle.md) and [Transaction Types](../developers/transaction-types.md).
 
 ## Fees, ordering, and account nonces
 
@@ -99,7 +99,7 @@ A lane retains its minimum share even while idle. General traffic and each laneâ
 
 ### Who approves a lane, and how do we request reserved capacity?
 
-Request entry routes, accepted transaction types, an administrator, and a minimum share through [governance](../governance/overview.md). At epoch rotation the client adopts the configuration from an executed ancestor. Read [`newl1_laneConfig`](../developers/json_rpc/newl1-api-list.md#newl1_laneconfig) to see what governs the next block.
+Request entry routes, accepted transaction types, an administrator, and a minimum share through [governance](../governance/overview.md). At epoch rotation the client adopts the configuration from an executed ancestor. Read [`newl1_laneConfig`](../developers/api/rpc-api-list.md#newl1_laneconfig) to see what governs the next block.
 
 ### How is a transaction assigned to a lane? Does an indirect call qualify?
 
