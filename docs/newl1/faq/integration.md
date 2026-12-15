@@ -37,7 +37,7 @@ Call `transferOut` on the source chain's `TokenHub` with the recipient and a del
 
 ### My bridged BNB hasn't arrived. What should I check?
 
-Check `terminalRecord(messageId)` on the destination `CrossChainHub`. If it records a successful delivery but the balance did not change, inspect the destination `TokenHub` events for that `messageId`: a large transfer may need `matureLockedCredit` after its lock, or a failed payout may need `withdraw` to collect the recipient's claim. If there is no record yet, the bridge may be paused, rate-limited, or waiting for source finality. A terminal record with `success = false` means governance declared the transfer failed and a refund follows on the source chain. See [Track a Transfer](../developers/cross-chain-bridge.md#track-a-transfer) and [Failures and Refunds](../developers/cross-chain-bridge.md#failures-and-refunds).
+Check `terminalRecord(messageId)` on the destination `CrossChainHub`. If it records a successful delivery but the balance did not change, inspect the destination `TokenHub` events for that `messageId`: a transfer held by the large-transfer lock may need `matureLockedCredit` after the lock ends, or a failed payout may need `withdraw` to collect the recipient's claim. If there is no record yet, the bridge may be paused, rate-limited, or waiting for source finality. A terminal record with `success = false` means governance declared the transfer failed and a refund follows on the source chain. See [Track a Transfer](../developers/cross-chain-bridge.md#track-a-transfer) and [Failures and Refunds](../developers/cross-chain-bridge.md#failures-and-refunds).
 
 ## Contract, account, and tooling integration
 
