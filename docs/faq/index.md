@@ -35,3 +35,4 @@ title: "Frequently Asked Questions"
 - [What daily test-token limits apply to dedicated BNB Chain support groups?](./what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups.md)
 - [Why does the legacy Beacon Chain–BSC bridge return deprecated?](./why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated.md)
 - [v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header"](./v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin.md)
+- [callTracer log index restarts at 0 for each transaction in reth-bsc](./calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc.md)
