@@ -1,6 +1,6 @@
 /* SuperIntern roadmap countdown (generated - edits are overwritten)
    Renders live countdowns on the Release & Hardfork Roadmap: every
-   [data-si-countdown] element carries an ISO-8601 activation time and is
+   [data-si-countdown] element carries an ISO-8601 event time and is
    rewritten to the time remaining, so the static page never goes stale
    between syncs. Also runs the client filter on All announcements. */
 (function () {
@@ -15,7 +15,7 @@
       var ms = when - now;
       var text;
       if (ms <= 0) {
-        text = "activated";
+        text = node.getAttribute("data-si-elapsed") || "activated";
       } else if (ms >= 48 * 3600 * 1000) {
         text = Math.round(ms / (24 * 3600 * 1000)) + " days to go";
       } else if (ms >= 2 * 3600 * 1000) {

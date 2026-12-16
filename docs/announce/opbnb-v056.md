@@ -8,7 +8,7 @@ title: "opBNB v0.5.6"
 
 **Client:** opBNB · **Version:** op-node v0.5.6 / op-geth v0.5.11 · **Type:** Release
 
-- Mainnet activation: **2026-08-26 08:08 UTC**
+- Released: **2026-08-26 08:08 UTC**
 - [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.5.6)
 
 op-node v0.5.6 and op-geth v0.5.11 are optional updates for opBNB mainnet and testnet. RPC and verifier node operators benefit the most. No hard fork is involved, so nodes can upgrade at their convenience by replacing the binaries.

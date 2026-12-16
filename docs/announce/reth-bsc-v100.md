@@ -8,7 +8,7 @@ title: "Reth-BSC v1.0.0"
 
 **Client:** BSC-Reth · **Version:** v1.0.0 · **Type:** Release
 
-- Mainnet activation: **2026-12-09 09:21 UTC**
+- Released: **2026-12-09 09:21 UTC**
 - [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0)
 
 Reth-BSC v1.0.0 adds full support for BSC validator nodes and moves the execution client from Reth 2.2.0 to Reth 2.8.0. It improves how validators build and propagate blocks, strengthens Parlia voting and finality handling, and updates MEV builder admission. No hard fork is involved.
