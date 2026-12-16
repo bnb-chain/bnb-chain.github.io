@@ -308,3 +308,5 @@
 - [Why does the legacy Beacon Chain–BSC bridge return deprecated? - FAQs](https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated/): Why does the legacy Beacon Chain–BSC bridge return deprecated? - FAQs
 
 - [v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header" - BSC FAQs](https://docs.bnbchain.org/faq/v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin/): Restart failure and temporary recovery precautions for a non-mining reth-bsc v1.0.0 minimal node.
+
+- [callTracer log index restarts at 0 for each transaction in reth-bsc - BSC FAQs](https://docs.bnbchain.org/faq/calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc/): Reported per-transaction log indexing and dated cherry-pick status; confirm a containing release before upgrading.

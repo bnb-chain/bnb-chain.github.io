@@ -950,7 +950,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -959,6 +959,10 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc-validator-node-fails-to-start-with-missing-ancient-data-file-when-using-prun/</loc>
          <lastmod>2026-10-19</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/can-i-recover-validator-staking-funds-or-testnet-tbnb-after-the-beacon-chain-sun/</loc>
@@ -1050,7 +1054,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
