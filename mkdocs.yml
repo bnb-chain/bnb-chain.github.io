@@ -70,6 +70,7 @@ nav:
     - "opBNB v0.5.6": "./announce/opbnb-v056.md"
     # <<< SuperIntern announcements nav <<<
     - Upcoming:
+      - Hooke Hardfork(BSC): ./announce/hooke-bsc.md
       - Token Recovery Tool Sunset — Phase 3 (Self-Service): ./announce/token-recovery-sunset-phase3.md
     - Passed:
       - Jenner Hardfork(BSC): ./announce/jenner-bsc.md
