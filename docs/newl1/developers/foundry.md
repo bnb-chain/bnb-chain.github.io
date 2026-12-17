@@ -20,15 +20,18 @@ code_size_limit = 65536
 
 New L1 runs Osaka rules, the version recent Foundry versions compile and test for by default. Pinning `evm_version` keeps local tests on the chain's rules when Foundry's default moves on. `code_size_limit = 65536` sets the limit `forge build --sizes` checks to New L1's 65,536 bytes, in place of Osaka's 24,576 (see [EVM Differences](#evm-differences)).
 
+A deployment whose genesis predates Osaka runs Prague. To check one, run `cast rpc eth_config --rpc-url "$RPC"` and check the active precompiles. A Prague-era genesis omits `P256VERIFY`. On that deployment, set `evm_version = "prague"` and start Anvil with `--hardfork prague`.
+
 ```sh
 RPC=https://newl1-devnet-rpc.bnbchain.org/
 
-anvil --fork-url $RPC --hardfork osaka
+anvil --fork-url "$RPC" --hardfork osaka
 
 forge script script/Deploy.s.sol --rpc-url $RPC --broadcast --gas-estimate-multiplier 110
 ```
 
-- `--hardfork osaka` keeps the blocks anvil mines on top of the fork on the chain's rules.
+- Match Anvil’s hardfork to the target network so locally mined fork blocks use the same EVM rules.
+- On a Prague-era deployment with Foundry 1.8, mine one block before using the fork (`cast rpc anvil_mine 0x1 --rpc-url http://127.0.0.1:8545`). Calls on a fresh fork can fail with `Excess blob gas not set` until anvil mines its own block. `forge test --fork-url` and `forge script` aren't affected.
 - `--gas-estimate-multiplier 110` replaces Foundry's default of 130. See [Gas](#gas).
 - Sign with `--private-key`, `--account`, or a hardware wallet. The RPC manages no accounts (`eth_accounts` is empty and `eth_sendTransaction` isn't served), so `--unlocked` doesn't work.
 - Foundry doesn't know chain ID 1105 by name, so pass `--rpc-url` instead of a chain alias. Foundry also labels amounts as ETH. On New L1 they are BNB.
@@ -60,15 +63,15 @@ The base fee is always 0, so the priority fee is the entire gas price. Foundry e
 
 New L1 adds precompiles at `0x66`, `0x68`, `0x69`, `0x6a`, `0x70`, `0x4000`, and `0x4001`. [System Contracts](../governance/system-contracts.md#precompiles) lists what each one does and what it costs.
 
-Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`. A mocked call costs almost nothing, so size a transaction that reaches them with `eth_estimateGas` against a New L1 node.
+Foundry's EVM has none of these, in fork mode too. A call to one reaches an empty account, "succeeds", and returns no data, so ABI decoding fails. Mock them in tests with `vm.mockCall` or `vm.etch`. For a contract that reads `address(0x70).staticcall("")`, set the timestamp in a fork test with `vm.mockCall(address(0x70), bytes(""), abi.encode(uint256(1_800_000_000_123)))`. A mocked call costs almost nothing, so size a transaction that reaches them with `eth_estimateGas` against a New L1 node.
 
 ### Lanes
 
-A transaction routed into a [lane](../core-concepts/multi-lane.md) may read and write only its lane's configured scope and its own sender, recipient, and fee payer. It may also read precompiles. If it touches anything else, it reverts with no revert data, it is charged its full gas limit, and all of its writes are dropped. Foundry can't simulate this, so test lane-routed contracts on the devnet. Transactions to addresses without a lane are unaffected. [`newl1_laneConfig`](./json_rpc/newl1-api-list.md#newl1_laneconfig) returns the current lanes and their scopes.
+A lane with a nonempty scope checks nested account accesses against its scope, authenticated participants, and protocol exceptions. A violation rolls back user writes and retains the declared gas charge. Unscoped lanes have ordinary EVM access. Run simulations against a matching node and inspect [the adopted lane configuration](./api/rpc-api-list.md#newl1_laneconfig).
 
 ### System Transactions
 
-After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn't replay them, so fork tests involving `ValidatorSet`, `StakeHub`, or `ShieldedPool` can drift from the chain.
+After the user transactions, a block can run system transactions for slashing, fee deposits, finality rewards, validator-set updates, and shielded-pool inserts. A fork doesn't replay them, so fork tests involving `ValidatorSet`, `StakeHub`, or `PrivacyPool` can drift from the chain.
 
 Fees never accrue to `block.coinbase`. They are collected at the system address and forwarded to `ValidatorSet` by a system transaction. Foundry's local EVM pays tips to the coinbase after each transaction instead.
 
@@ -82,7 +85,7 @@ Fees never accrue to `block.coinbase`. They are collected at the system address 
 ## RPC Behavior
 
 - **Nonces.** `eth_getTransactionCount` counts ordered transactions but not those still waiting in the pool, and `"pending"` returns the same as `"latest"`. Back-to-back `cast send --async` calls can therefore sign two transactions with the same nonce. The second is rejected with `replacement transaction underpriced`, `nonce N already occupied by pooled tx …`, or, once the first is in a block, `nonce too low`. If its tip is higher by at least 10% and at least 1 wei, it replaces the first instead, and the first never executes. Wait until each transaction is in a block (`cast tx` shows a `blockNumber`), or pass `--nonce`. `forge script` assigns nonces itself and isn't affected.
-- **Receipts.** `eth_getTransactionReceipt` returns error `-38004`, not `null`, while the transaction's block is ordered but not yet executed. Foundry stops waiting when a receipt request returns an error, so `cast send` can exit with `-38004` even though the transaction was accepted and will execute. Run `cast receipt <TX_HASH>` again a moment later.
+- **Receipts.** `eth_getTransactionReceipt` returns `null` while execution is pending or the hash is unknown. Check `cast tx <TX_HASH>` for a block hash and retry `cast receipt <TX_HASH>` after execution.
 - **Log queries.** One `eth_getLogs` request may span at most 1,000 blocks (about 3.3 minutes) and return at most 10,000 logs and 8 MiB. Exceeding any of these fails with `-32005` instead of truncating. `cast logs` doesn't split a range for you, so query in chunks.
 - **Unexecuted blocks.** A block that is ordered but not yet executed can still be fetched by explicit number, with `stateRoot`, `receiptsRoot`, `logsBloom`, and `gasUsed` set to `null`. `cast`, and anything else that decodes blocks with alloy, rejects such a block with `invalid type: null`. Block numbers from `eth_blockNumber` never hit this, but numbers from `newl1_subscribeNewHeads` or from a transaction's `blockNumber` can. The devnet genesis block also returns these fields as `null`, so `cast block 0` and `cast chain` fail the same way.
 - **No state proofs.** `eth_getProof` fails with `-32004`, so `cast proof` doesn't work (see [State DB](../core-concepts/state-db.md)).

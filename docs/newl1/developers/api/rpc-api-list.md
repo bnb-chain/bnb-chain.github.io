@@ -1,12 +1,22 @@
 ---
-title: New L1 API List - New L1
+title: RPC API List - New L1
 ---
 
-# New L1 API List
+# RPC API List
 
-Every method New L1 serves beyond, or differently from, a standard Geth client. For the standard methods themselves, see the [Geth JSON-RPC API documentation](https://geth.ethereum.org/docs/interacting-with-geth/rpc).
+Use the [node endpoints](endpoint.md#node-rpc) for these requests. Examples use `RPC` for the node HTTPS URL. The [Gateway API List](gateway-api-list.md) covers direct submissions, bundles and signed SubBlocks.
 
-Examples below assume `RPC` is set to a node's HTTP endpoint and `WS` to its WebSocket endpoint.
+This reference covers New L1 extensions and differences from [Geth JSON-RPC](https://geth.ethereum.org/docs/interacting-with-geth/rpc).
+
+## Transactions and receipts
+
+| Method | Node behavior |
+|---|---|
+| `eth_sendRawTransaction(raw)` | Returns the transaction hash after local admission. The node delivers the transaction asynchronously and can forward it to validators. |
+| `eth_sendRawTransactionSync(raw, timeoutMs?)` | Submits through the same path and waits up to 30 seconds for a receipt. A shorter timeout is allowed. On timeout or a `parked` or `not_pending` error, check the receipt before resubmitting. |
+| `eth_getTransactionByHash(hash)` | A populated `blockHash` and `blockNumber` indicate ordering. A local pool entry can also appear with null block fields. |
+| `eth_getTransactionReceipt(hash)` | Returns `null` for an unknown hash or while execution is pending, including after ordering. Poll again, then check `status` and the canonical block hash. |
+| `eth_getLogs(filter)` | Up to 1,000 blocks, 10,000 logs and 8 MiB of results per request. On `-32005`, narrow the range or filter. |
 
 ## Block Tags and the Two Tips
 
@@ -24,7 +34,7 @@ There are no custom tag strings on the wire, only the five standard Ethereum tag
 | `earliest` | Block 0. |
 | explicit number | That block, subject to the gating below. |
 
-State-dependent reads (`eth_call`, `eth_getBalance`, `eth_getCode`, `eth_getStorageAt`, `eth_estimateGas`, `eth_getBlockReceipts`, `eth_getTransactionCount`, `eth_getLogs`, `newl1_getKey`) also accept an EIP-1898 `{"blockHash": "0x…"}` object in place of the tag, the same shape BSC and geth accept.
+State-dependent reads (`eth_call`, `eth_getBalance`, `eth_getCode`, `eth_getStorageAt`, `eth_estimateGas`, `eth_getBlockReceipts`, `eth_getTransactionCount`, `newl1_getKey`) also accept an EIP-1898 `{"blockHash": "0x…"}` object in place of the tag, the same shape BSC and geth accept. For `eth_getLogs`, set `blockHash` in the filter instead of specifying a range.
 
 Two error codes distinguish the failure modes an explicit number can hit:
 
@@ -33,8 +43,8 @@ Two error codes distinguish the failure modes an explicit number can hit:
 
 Block header lookups (`eth_getBlockByNumber` / `eth_getBlockByHash`) are not execution-gated: an ordered-but-unexecuted block is readable by its explicit number, and its four execution-derived fields (`stateRoot`, `receiptsRoot`, `logsBloom`, `gasUsed`) are `null` until a later block publishes the matching commitment.
 
-!!! warning "`eth_getTransactionCount("latest")` is the deliberate exception"
-    It returns the ordered-tip nonce, not the executed-tip one, so a sender accounts for its own already-ordered-but-unexecuted transactions instead of reusing a nonce. It does not look ahead into the not-yet-ordered pool, so a sender pipelining transactions back-to-back must poll `latest` and wait for each to be ordered before using the next nonce.
+!!! note "Nonce reads at the ordered tip"
+    `eth_getTransactionCount` with `latest` or `pending` includes ordered transactions awaiting execution. Track locally submitted nonces until ordering to avoid reusing a nonce.
 
 ```bash
 ## executed tip
@@ -53,24 +63,23 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 | `eth_getProof` | Always rejects with `-32004`. State is committed with a cumulative hash accumulator (LtHash), not a Merkle-Patricia trie, so there is no trie inclusion proof to serve ([State DB](../../core-concepts/state-db.md)). An accumulator-native scheme is planned. |
 | Gas accounting | A transaction pays its declared gas limit, not gas used. `gasUsed` in a receipt therefore equals the transaction's `gas` field, and `header.gasUsed` is the sum of declared limits. `eth_estimateGas` and `eth_call` simulate with this model disabled, so an estimate still measures true usage. Per-transaction gas limit is capped at 16,777,216 (BEP-652 / EIP-7825). See [Migrating from BSC](../../get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit). |
 | Fees | The base fee is consensus-pinned to zero (BEP-222), so the effective gas price is `min(maxFeePerGas, maxPriorityFeePerGas)`. A transaction that tips zero pays nothing and is rejected by the pool's minimum-price gate (1 wei default, matching geth's `PriceLimit`). |
-| Mempool | No global mempool: transactions route directly to the current and next block producer. There is no `txpool_*` namespace. `eth_subscribe("newPendingTransactions")` reports only the node's own local-pool admissions. |
+| Mempool | Node RPC admits ordinary transactions to its local pool and delivers them asynchronously to configured Gateways. Validator forwarding can open while delivery continues. There is no `txpool_*` namespace. `eth_subscribe("newPendingTransactions")` reports only the node's own local-pool admissions. |
 | Replace-by-fee | Works, but only locally: a same-nonce resubmission must beat the incumbent's effective tip by 10%, and displaces it only in the pools that hold it. A transaction forwarded from another node never displaces one received directly from a client. |
 | Transaction expiry | A pooled transaction not included within the pool TTL (3 h default, scanned every 20 s) is evicted, and a nonce more than 256 ahead of the account's current nonce is rejected at submission. Both time values are operator-configurable. |
 | Transaction types | EIP-4844 (blob) and EIP-7702 (set-code) transactions are rejected by the pool's type gate. Two native types are added; see [Transaction Types](../transaction-types.md). |
-| `eth_syncing` | Always `false`: there is no staged-sync driver to report progress from. |
+| `eth_syncing` | Returns `false` when caught up or a [sync progress object](#eth_syncing) while catching up. |
 | Uncle methods | Compatibility stubs: counts are always `0x0`, bodies always `null`. |
-| Block bodies | `eth_getBlockBy*` carries two extra fields, `systemTransactionsRoot` and `commitments`. Standard deserializers ignore them. |
+| Block bodies | `eth_getBlockBy*` includes `systemTransactionsRoot` and `commitments`. Standard deserializers ignore them. |
 
-## Pre-confirmation API
+<a id="pre-confirmation-api"></a>
 
-Pre-confirmations are soft, revocable advisories, never proofs and never a substitute for finality.
+## Validator schedule and canonical heads
 
-!!! warning "This surface is unauthenticated"
-    `newl1_subscribePreconfirmations`, `newl1_subscribeSubBlocks`, and `newl1_getTransactionPreconfirmation` are unauthenticated by design, and each subscription holds server-side memory. Firewall the RPC bind address, or place this surface behind a separate admin port, on any non-loopback deployment.
+On the [Gateway WebSocket adapter](gateway-api-list.md#newl1_subscribe), `newl1_subscribe` with `["subblocks"]` returns signed ordering updates. The node RPC serves validator schedules and canonical head notifications. See [Transaction Pre-confirmation](../../core-concepts/tx-preconfirmation.md).
 
 ### newl1_getValidatorSchedule
 
-Returns the current validator set and leader schedule, which is what you need to discover where to send transactions and to independently verify pre-confirmation signers.
+Returns the current validator set and leader schedule, including advertised validator endpoints.
 
 **Parameters**
 
@@ -83,80 +92,18 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 
 ```jsonc
 {
-  "head_block": "0x961",
-  "epoch_length": "0x…",        // configured blocks per epoch (hex quantity)
-  "turn_length": 16,
+  "head_block": "0x6675b",
+  "epoch_length": "0x8ca",        // configured blocks per epoch (hex quantity)
+  "turn_length": "0x10",
   "validators": [
-    { "address": "0x…", "tx_rpc_endpoint": "http://10.0.0.1:8545" }
+    { "address": "0x…", "tx_rpc_endpoint": "" }
   ],
-  "current_leader_index": 2,
-  "next_rotation_block": "0x962"
+  "current_leader_index": "0x0",
+  "next_rotation_block": "0x66760"
 }
 ```
 
 `tx_rpc_endpoint` is the peer's VDN-advertised endpoint, and is an empty string for a validator that hasn't completed a VDN handshake with this node. Clients only need to re-fetch the full schedule at epoch boundaries; within an epoch the current leader follows from the head block number and `turn_length`.
-
-### newl1_getTransactionPreconfirmation
-
-One-shot lookup of a transaction's last known pre-confirmation status, from a short-lived cache.
-
-**Parameters**
-
-**Hash** String (REQUIRED)
-
-* HEX String - the hash of the transaction
-
-```bash
-curl -X POST "$RPC" -H "Content-Type: application/json" \
-  --data '{"jsonrpc":"2.0","method":"newl1_getTransactionPreconfirmation","params":["0x…"],"id":1}'
-```
-
-A `null` result does not mean the transaction was never pre-confirmed, only that it fell outside the retention window or wasn't tracked.
-
-### newl1_subscribePreconfirmations
-
-WebSocket only. Streams node-interpreted pre-confirmation events; notification method is `newl1_preconfirmation`, unsubscribe with `newl1_unsubscribePreconfirmations`.
-
-**Parameters**
-
-**Filter** Object (OPTIONAL)
-
-* `{"txHash": "0x…"}` - stream only this transaction's events. Omitted or `null` streams all. There is no sender-level filter.
-
-```bash
-echo '{"jsonrpc":"2.0","method":"newl1_subscribePreconfirmations","params":[],"id":1}' \
-  | websocat -n "$WS"
-```
-
-Each notification carries:
-
-```jsonc
-{
-  "txHash": "0x…",
-  "blockNumber": "0x961",
-  "parentHash": "0x…",
-  "subBlockIndex": "0x2",
-  "subBlockHash": "0x…",
-  "position": "0x7",
-  "leader": "0x…",
-  "timestampMs": "0x…",
-  "status": "preconfirmed"   // preconfirmed | aborted | superseded
-}
-```
-
-If a subscriber falls behind, the node sends `{"status": "lagged", "dropped": n}` rather than silently dropping a revocation; re-query `newl1_getTransactionPreconfirmation` when you see it.
-
-The producer explicitly feeds its own published slices to local subscribers, so this subscription works against the producer's RPC and on a single-node devnet.
-
-### newl1_subscribeSubBlocks
-
-WebSocket only. Streams the raw signed sub-blocks straight from the gossip mesh, for clients that verify signatures themselves rather than trusting the node's interpretation. Notification method is `newl1_subBlock`; unsubscribe with `newl1_unsubscribeSubBlocks`.
-
-**Parameters**
-
-None.
-
-Each frame carries the sub-block header (`blockNumber`, `parentHash`, `index`, `prevSubBlockHash`, `timestampMs`, `flags`, `txRoot`), its hash, the EIP-2718 encoded transactions, and the 65-byte producer signature.
 
 ### newl1_subscribeNewHeads
 
@@ -177,9 +124,13 @@ None.
 }
 ```
 
-Standard `eth_subscribe` with `"newHeads"` or `"newPendingTransactions"` is also available and behaves as in Geth, except that pending transactions are this node's own admissions only.
+Use `eth_subscribe` with `"newHeads"` for executed blocks or `"newPendingTransactions"` for this node’s local admissions.
 
 ## Account Abstraction API
+
+### newl1_estimateGas
+
+Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. Use the returned `gasLimit` when signing. For native V1 use the [privacy request](#privacy-api). Standard transactions use `eth_estimateGas`. A signed raw envelope returns `-32602`.
 
 ### newl1_getKey
 
@@ -223,7 +174,7 @@ This simulates `AccountKeychain.getKey` against executed state, so it accepts th
 
 ### newl1_laneConfig
 
-Returns the live, governance-resolved [Multi-Lane](../../core-concepts/multi-lane.md) configuration for the current canonical head: the resolver's view (parent context, anchor depth, branch-aware), not a raw registry dump.
+Returns the [Multi-Lane](../../core-concepts/multi-lane.md) configuration for children of the current canonical head, as adopted in its Parlia snapshot.
 
 **Parameters**
 
@@ -238,17 +189,40 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 {
   "parentNumber": "0x13",
   "parentHash": "0x…",
-  "anchorNumber": "0xb",        // lagged executed-state checkpoint this config resolved from
-  "anchorHash": "0x…",
-  "configAnchorDepth": "0x8",   // activation-delay depth, in blocks
-  "version": "0x0",             // null until governance has ever set a version
-  "inert": true,                // true until governance has ever set a lane config
-  "laneDefs": [],               // [{ laneId, quotaBps }, …] once configured
-  "laneRoutes": []              // [{ to, laneId }, …] address → lane assignments
+  "adopted": false,
+  "version": null,
+  "inert": true,
+  "reservationLimitBps": "0x1f40",
+  "systemGasReserve": "0x1312d00",
+  "laneDefs": [],
+  "laneRoutes": []
 }
 ```
 
-`inert: true` with empty `laneDefs` / `laneRoutes` is the genesis default, until a governance proposal activates a lane.
+This example precedes the first adoption. `inert` means all traffic routes to General. Once active, each lane definition reports `laneId`, `minGasQuotaBps`, `txTypes`, `filterScopes`, `admin`, `name`, and `description`. Routes pair `to` with `laneId`.
+
+## MEV API
+
+| Method | Endpoint and behavior |
+|---|---|
+| `newl1_getMevConfig` | Node RPC. Returns the head, epoch, snapshot hash, and resolved MEV configuration. |
+| `newl1_sendPrivateTransaction(raw)` | Node RPC. Forwards one signed or proof-authorized transaction exclusively to the authenticated Gateway and returns its hash on acknowledgement. |
+
+For direct submission to an [authenticated Gateway](gateway-api-list.md#eth_sendrawtransaction), send one signed transaction with `eth_sendRawTransaction`. On a node RPC endpoint, the same method permits ordinary validator fallback. Use `newl1_sendPrivateTransaction` on the node when fallback is unacceptable. See [MEV and the TEE Gateway](../../core-concepts/mev.md).
+
+For [bundles](gateway-api-list.md#newl1_sendbundle) and [signed SubBlocks](gateway-api-list.md#newl1_subscribe), connect to the Gateway. Node RPC returns `-32601` for those methods.
+
+## Privacy API
+
+`newl1_getPrivacyChainConfig(blockTag)` accepts a block number, `"latest"`, or `"finalized"`. It returns the chain ID, pool, schema version, block hash and number, maximum system publication delay, and the enabled entry formats. Check the pool's initialization and program policy separately.
+
+For native V1 gas estimation, send `newl1_estimateGas` an unsigned declaration as the first parameter and optionally a block tag as the second. Replace placeholders with the target chain, registered envelope, pool, and payer.
+
+```json
+{"privacyBatch":{"privacyVersion":"0x1","chainId":"0x…","pool":"0x…","envelope":"0x…","from":"0x…","nonce":"0x0","maxFeePerGas":"0x…","maxPriorityFeePerGas":"0x…","accessList":[]}}
+```
+
+The response includes the snapshot block hash and number, `configId`, `gasLimit`, `executionGas`, `gasLimitCeiling`, `privacyVersion`, and `chargeByLimit`. Use `gasLimit` when signing. For V2 EXIT use the pool's `quoteExit(bytes)`. See [Transaction Types](../transaction-types.md#0x77-shielded-transaction).
 
 ## Transaction Pool API
 
@@ -331,26 +305,23 @@ Returns `null`, distinct from an empty array, when the block's system transactio
 
 ## Finality API
 
-New L1 uses Parlia with BLS fast finality: a block becomes irreversible once two-thirds of validators have voted for it, in roughly one block interval rather than by accumulating confirmation depth.
-
-The standard route is the `finalized` block tag (see [Block Tags](#block-tags-and-the-two-tips)). The methods below are the BSC-compatible explicit form.
+For irreversible settlement, use the [`finalized` tag](#block-tags-and-the-two-tips). The BSC-compatible methods below can return a more recent block based on probabilistic confirmation.
 
 ### eth_getFinalizedHeader
 
-Returns the header of the block at `max(fastFinalizedHeight, head - verifiedValidatorNum)`.
+The node walks back from the ordered head, counting distinct validators that have sealed blocks. Consecutive blocks from the same validator count once. It caps the probabilistic height at the executed tip and returns the higher of that height and the commitment-backed finalized height.
 
-**Parameters**
+Pass `verifiedValidatorNum` as a JSON integer. Use a count from 1 through the active validator count at the ordered head, or one of these shortcuts.
 
-**verifiedValidatorNum** QUANTITY (REQUIRED)
-
-* Integer in the range `[2, 21]`.
-
-!!! warning "BSC's `-1` / `-2` / `-3` shorthands are not supported"
-    On BSC these select a fraction of the validator set. On New L1 they are rejected with `-32602`; pass an explicit count in `[2, 21]`.
+| Value | Required distinct validators |
+|---|---|
+| `-1` | At least half |
+| `-2` | At least two thirds |
+| `-3` | All |
 
 ```bash
 curl -X POST "$RPC" -H "Content-Type: application/json" \
-  --data '{"jsonrpc":"2.0","method":"eth_getFinalizedHeader","params":[15],"id":1}'
+  --data '{"jsonrpc":"2.0","method":"eth_getFinalizedHeader","params":[-2],"id":1}'
 ```
 
 ### eth_getFinalizedBlock
@@ -359,9 +330,7 @@ Block form of `eth_getFinalizedHeader`.
 
 **Parameters**
 
-**verifiedValidatorNum** QUANTITY (REQUIRED)
-
-* Integer in the range `[2, 21]`.
+The first argument uses the same integer values as [eth_getFinalizedHeader](#eth_getfinalizedheader).
 
 **Full_transaction_flag** Boolean (REQUIRED)
 
@@ -369,7 +338,7 @@ Block form of `eth_getFinalizedHeader`.
 
 ```bash
 curl -X POST "$RPC" -H "Content-Type: application/json" \
-  --data '{"jsonrpc":"2.0","method":"eth_getFinalizedBlock","params":[15,false],"id":1}'
+  --data '{"jsonrpc":"2.0","method":"eth_getFinalizedBlock","params":[-2,false],"id":1}'
 ```
 
 ### Parlia Snapshot Methods
@@ -384,9 +353,21 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 
 ## Others
 
+### eth_syncing
+
+Call with `[]`. A node catching up returns `startingBlock`, `currentBlock` and `highestBlock`. The current height follows execution. Missing or stale network observations also produce a progress object. A caught-up node returns `false`, as does a node running without a peer network.
+
+### newl1_sentryStatus
+
+Call with `[]` for the local authorization anchor, node ID, durable height and validator routes. A node without peer networking returns `{"available":false}`.
+
+### newl1_getDoubleSignEvidence
+
+Pass an optional block tag or number. Returns an array of evidence detected at that height, or `null` if the node has none.
+
 ### eth_health
 
-A health-check endpoint to detect whether the RPC service of a node is up. Returns `true` while it is serving.
+Returns `true` when the RPC service can access its block provider, execution progress and finality state. A healthy node can still lag behind the network.
 
 **Parameters**
 
@@ -397,7 +378,7 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
   --data '{"jsonrpc":"2.0","method":"eth_health","params":[],"id":1}'
 ```
 
-Use this together with block-number progress for health checks; `eth_syncing` is always `false` on New L1 and reports nothing useful.
+Check [eth_syncing](#eth_syncing) alongside liveness before routing traffic to a node.
 
 ### eth_getTransactionsByBlockNumber
 
@@ -435,10 +416,14 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 
 | Code | Meaning |
 |---:|---|
-| `-32602` | Malformed params, or a log-filter range exceeding the configured maximum. |
-| `-32601` | Method not found. Also used for "registered but not yet meaningfully implemented". |
-| `-38004` | The requested block or transaction is ordered but not yet executed. Retry. |
-| `-38001` | The requested block doesn't exist: beyond the ordered head, or a non-canonical hash. Don't retry. |
-| `-32004` | Protocol-shape mismatch, today only `eth_getProof`. |
-| `-32000` | A simulated call reverted (`data` carries the ABI-encoded revert reason) or halted. |
+| `-32602` | Invalid parameters. |
+| `-32601` | Method unavailable on this endpoint. |
+| `-38004` | The requested operation needs execution to catch up. Retry the state read or trace. A pending transaction receipt returns `null`. |
+| `-38001` | Block outside the ordered chain or unknown canonical hash. Check the block reference. |
+| `-32005` | Request exceeds a server limit. Inspect `data.kind` for the limit and narrow the query. |
+| `-32004` | Unsupported state proof or whole-state debug request. |
+| `-32003` | Gas estimation rejected the transaction before execution. Check the rejection reason and `data.class` (`A1` for static checks, `A2` for state-dependent checks). Raising the gas limit alone won't fix it. |
+| `-32002` | For `data.kind` = `publicationPending`, query privacy history through `data.completeThroughBlock` and retry later for newer blocks. If a pending transaction or vote filter fell behind, recreate the filter. |
+| `-32001` | Historical snapshot or receipt data unavailable. Query a node retaining that history. |
+| `-32000` | Execution, admission or synchronous receipt wait failed. Inspect the message and error data. |
 | `-32603` | Internal error. |

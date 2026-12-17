@@ -8,7 +8,8 @@ The examples illustrate the proposed New L1 RPC workflow. To run them, use the m
 
 ```bash
 RPC=https://newl1-devnet-rpc.bnbchain.org/
-WS=wss://newl1-devnet-rpc.bnbchain.org/ws
+NODE_WS=wss://newl1-devnet-rpc.bnbchain.org/ws
+GATEWAY_WS=wss://newl1-devnet-gateway.bnbchain.org/ws
 SK=       # funded private key
 FROM=     # its address
 TO=       # any recipient
@@ -31,22 +32,17 @@ rpc eth_blockNumber '["finalized"]'      # newest commitment under the finalized
 rpc eth_blockNumber '["safe"]'           # same, under the justified block
 ```
 
-Poll them in a loop and they advance independently. For the ordered tip plus both consensus pointers in one frame, subscribe to `newl1_subscribeNewHeads` (below).
+Poll them in a loop and they advance independently. For the ordered tip plus both consensus pointers in one frame, send `{"jsonrpc":"2.0","id":1,"method":"newl1_subscribeNewHeads","params":[]}` over `NODE_WS`.
 
 ## Watch Pre-confirmations Live
 
-Any WebSocket client works; `websocat` here:
+Connect a WebSocket client to `GATEWAY_WS` and send this subscription request.
 
-```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"newl1_subscribePreconfirmations","params":[]}' \
-  | websocat -n $WS
+```json
+{"jsonrpc":"2.0","id":1,"method":"newl1_subscribe","params":["subblocks"]}
 ```
 
-Each notification is a `newl1_preconfirmation` frame: `{txHash, blockNumber, parentHash, subBlockIndex, subBlockHash, position, leader, timestampMs, status}`. Send transactions in another terminal and they appear ~20 ms after submission, well before their block seals. `status` transitions to `aborted` / `superseded` if the promise is withdrawn.
-
-Filter to a single transaction with `"params":[{"txHash":"0x…"}]`. Chain tips instead: `newl1_subscribeNewHeads`, or standard `eth_subscribe` with `["newHeads"]`.
-
-The producer feeds its own published slices to local subscribers as well as gossiping them to peers, so `WS` may point at either a producing or non-producing node.
+Keep the connection open for `newl1_subscription` updates. Match your transaction in the signed chunks, then check its canonical inclusion through the node RPC. See [Transaction Pre-confirmation](../core-concepts/tx-preconfirmation.md).
 
 ## Follow One Transaction Through Every Stage
 
@@ -54,13 +50,12 @@ The producer feeds its own published slices to local subscribers as well as goss
 TX=$(cast send --private-key $SK --legacy --gas-price 1000000000 --gas-limit 21000 \
   --rpc-url $RPC $TO --value 1 --async)
 
-rpc newl1_getTransactionPreconfirmation "[\"$TX\"]"   # leader committed to including it
 rpc newl1_getTransactionStatus          "[\"$TX\"]"   # pool-plane state: ready/parked/ordered/…
-rpc eth_getTransactionByHash            "[\"$TX\"]"   # in an ordered block (not execution-gated)
-rpc eth_getTransactionReceipt           "[\"$TX\"]"   # executed - on devnet2, errors -38004 until then
+rpc eth_getTransactionByHash            "[\"$TX\"]"   # check blockHash and blockNumber for ordering
+rpc eth_getTransactionReceipt           "[\"$TX\"]"   # null until the receipt is available
 ```
 
-The ladder runs pre-confirmed → ordered → executed → finalized, each stage observable on its own. On devnet2, a `-38004` from the receipt call means "not executed yet, retry", distinct from `null`, which means the transaction is unknown to that endpoint. A `null` receipt response does not establish transaction failure.
+Gateway streaming is optional. The node reports ordering, then execution and finality. The receipt can be `null` while execution is pending or when the hash is unknown. A `null` receipt response does not establish transaction failure.
 
 ## Prove You're Charged for the Gas Limit, Not Gas Used
 
@@ -91,4 +86,4 @@ rpc eth_getProof '[]'                                   # -32004: LtHash, not an
 
 `newl1_getSystemReceiptsByBlock` is the only way to see system transactions; they never appear in `eth_getBlockReceipts` or the block's transaction list.
 
-Full method list, parameters, and response shapes: [New L1 API List](./json_rpc/newl1-api-list.md).
+See the [RPC API List](./api/rpc-api-list.md) and [Gateway API List](./api/gateway-api-list.md) for parameters and response shapes.

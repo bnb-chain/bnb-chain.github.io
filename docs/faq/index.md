@@ -9,6 +9,7 @@ title: "Frequently Asked Questions"
 ## General FAQs
 
 - [Does BNB Chain Studio support paid B402 selling for Altana?](./does-bnb-chain-studio-support-paid-b402-selling-for-altana.md)
+- [New L1 local devnet: claim error selector differs from the delivered schema](./new-l1-local-devnet-claim-error-selector-differs-from-the-delivered-schema.md)
 
 ## BSC
 
@@ -31,3 +32,7 @@ title: "Frequently Asked Questions"
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [What daily test-token limits apply to dedicated BNB Chain support groups?](./what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](./why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated.md)
+- [v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header"](./v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin.md)
+- [callTracer log index restarts at 0 for each transaction in reth-bsc](./calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc.md)

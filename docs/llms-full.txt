@@ -1614,6 +1614,8 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](../how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](../is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](../does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [What daily test-token limits apply to dedicated BNB Chain support groups?](../what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](../why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated.md)
 
 ## Frequently Asked Questions
 > Source: https://docs.bnbchain.org/faq/
@@ -1623,6 +1625,7 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 ## General FAQs
 
 - [Does BNB Chain Studio support paid B402 selling for Altana?](./does-bnb-chain-studio-support-paid-b402-selling-for-altana.md)
+- [New L1 local devnet: claim error selector differs from the delivered schema](./new-l1-local-devnet-claim-error-selector-differs-from-the-delivered-schema.md)
 
 ## BSC
 
@@ -1645,6 +1648,8 @@ Combined with these features and a sponsor (paymaster), users can send transacti
 - [How should I interpret the release status of BSC Geth v1.8.2-hotfix?](./how-should-i-interpret-the-release-status-of-bsc-geth-v182-hotfix.md)
 - [Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?](./is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency.md)
 - [Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet?](./does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet.md)
+- [What daily test-token limits apply to dedicated BNB Chain support groups?](./what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups.md)
+- [Why does the legacy Beacon Chain–BSC bridge return deprecated?](./why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated.md)
 
 ## How do I update my validator node's profile name, logo, and contact information? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/
@@ -2187,3 +2192,93 @@ https://github.com/bnb-chain/bsc/releases/tag/v1.8.2
 ---
 
 Applies to: BSC Geth v1.8.2 / v1.8.2-hotfix
+
+## New L1 local devnet: claim error selector differs from the delivered schema - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/new-l1-local-devnet-claim-error-selector-differs-from-the-delivered-schema/
+
+### New L1 local devnet: claim error selector differs from the delivered schema
+
+### Scope
+This report concerns an isolated New L1 devnet build, not BSC Mainnet.
+
+### Reported behavior
+When a recipient contract rejected native BNB, both `claimFee(address)` and `claim(address,address)` returned `AssetOperationFailed()` while the schema delivered for that test expected `PayoutFailed()`.
+
+### Latest confirmed status
+The maintainer agreed that `PayoutFailed()` was more appropriate and reported an update on December 3, 2026. The source conversation does not include a successful retest against the updated build, so this does not establish that all current devnet versions are affected or that the fix has been verified.
+
+### Verification
+Retest the same rejecting-recipient scenario using the updated node, contract, and matching schema. Compare the decoded error selector with that schema. If it still differs, provide the exact versions, finalized block, and reproduction steps to the development team. Changing the recipient to accept BNB would change the test condition and would not verify the error-selector fix.
+
+---
+
+Applies to: New L1 devnet
+
+## What daily test-token limits apply to dedicated BNB Chain support groups? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/what-daily-test-token-limits-apply-to-dedicated-bnb-chain-support-groups/
+
+### What daily test-token limits apply to dedicated BNB Chain support groups?
+
+### Scope
+These limits concern test-token support in dedicated BNB Chain client groups, not every public BSC Testnet faucet.
+
+### Confirmed allocation
+As confirmed by BNB Chain support on December 11, 2026, the standard allocation for these dedicated groups is **10 tBNB and 100 U per day**. U refers to the testnet United Stables token on BSC Testnet; it is not USDT. These are test tokens for development and testing.
+
+### If more is needed
+Start within the stated daily limits. Explain the testing requirement to the support team if you need a higher allocation. In the source case, support offered to check internally; a higher allocation was not confirmed. Do not assume repeated requests bypass the daily limit or that an exception is guaranteed. Other faucets or group configurations may use different limits.
+
+## Why does the legacy Beacon Chain–BSC bridge return deprecated? - FAQs
+> Source: https://docs.bnbchain.org/faq/why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated/
+
+### Why does the legacy Beacon Chain–BSC bridge return deprecated?
+
+### Answer
+The legacy bridge between Beacon Chain and BSC was retired in November 2024 when BNB Chain Fusion ended cross-chain communication between those two chains. The deployed legacy relay contract intentionally returns `deprecated` for these calls. That response is expected; it is not a Pasteur regression.
+
+Fixes for replaying historical blocks do not restore the bridge for new transfers. This answer applies to the retired Beacon Chain–BSC relay, not to other BSC bridge routes.
+
+### References
+- [Beacon Chain Final Sunset](https://docs.bnbchain.org/announce/final-sunset-bc-mainnet/)
+- [Maintainer clarification](https://github.com/bnb-chain/reth-bsc/issues/625#issuecomment-6788468146)
+
+## v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header" - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin/
+
+### v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header"
+
+### Scope and symptom
+This report concerns a non-mining BSC mainnet RPC node running `reth-bsc` v1.0.0 with `--minimal`. After more than approximately 10,320 blocks (about 80 minutes in the reported environment), a restart failed with `BSC startup recovery: missing saved finalized header`.
+
+### Reported cause
+The saved `bsc_startup_finalized` checkpoint referred to a header outside the minimal node’s retained history. Startup recovery tried to authenticate that checkpoint after its header had been pruned and failed. This is a restart failure after the retention window, rather than an automatic shutdown after 80 minutes.
+
+### Recovery guidance
+The reporter’s temporary workaround in [issue #677](https://github.com/bnb-chain/reth-bsc/issues/677) was to stop the node, clear the `Metadata` table, and restore the previous `storage_v2` setting before restarting. Clearing that table also removes storage settings; do not clear it on a running node or restart without restoring the correct previous setting. Back up the database and configuration before a manual database operation, and consult the issue for the exact commands and the setting used in that environment.
+
+The issue is closed, but the available issue record does not identify a released fix version. Do not assume every release after v1.0.0 contains the fix. Check the release notes for a confirmed fix before choosing an upgrade. The workaround does not establish a permanent fix and should not be generalized to validators or other configurations.
+
+---
+
+Applies to: reth-bsc v1.0.0
+
+---
+
+## callTracer log index restarts at 0 for each transaction in reth-bsc - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc/
+
+### callTracer log index restarts at 0 for each transaction in reth-bsc
+
+### Problem
+In reth-bsc v0.1.4-hotfix, `callTracer` log `index` was reported to restart at `0` for each transaction, while bsc-geth v1.8.2 used a block-wide index matching receipt `logIndex`. Tools consuming traces from both clients must account for this difference.
+
+The reported example is BSC block 138253457, transaction index 2: the first three receipt log indices were `0x18`, `0x19`, and `0x1a`, while the reth-bsc trace returned `0x0`, `0x1`, and `0x2`.
+
+### Fix status and next steps
+Upstream Reth merged [the block-level call-log indexing fix](https://github.com/paradigmxyz/reth/pull/28592). On December 16, 2026, a reth-bsc maintainer [confirmed the fix had been cherry-picked and would be available in the next release](https://github.com/bnb-chain/reth-bsc/issues/673#issuecomment-7757390271).
+
+That confirmation does not identify a released reth-bsc version containing the fix. Check the [reth-bsc releases](https://github.com/bnb-chain/reth-bsc/releases) for an explicit inclusion before upgrading for this issue. After installing a version that includes it, repeat the trace and compare its log indices with the receipts for the same block and transactions. Do not assume that upgrading to the currently latest release alone resolves this discrepancy.
+
+---
+
+Applies to: reth-bsc
