@@ -52,7 +52,7 @@ Alongside the Hooke upgrade, BSC introduces support for an on-chain Builder Key 
 
 Previously, adding or rotating builder signing keys required coordination and configuration updates across validators. The Builder Key Registry provides a shared on-chain source of authorized builder signing addresses.
 
-Validators using local admission checks periodically synchronize the builder list from finalized blocks. This allows them to automatically reflect registered key additions, updates and removals without manually maintaining individual builder allowlists.
+When the Builder Key Registry is enabled on an MEV sentry or validator, it periodically synchronizes the builder list from finalized blocks. This allows registered key additions, updates, and removals to take effect automatically, without requiring individual validators to manually maintain their own builder allowlists.
 
 The same admission policy applies to both `SendBid` and `SendBidBlock`.
 
@@ -85,9 +85,9 @@ Validators running MEV-enabled BSC Geth nodes must configure one of the followin
 
 Validators using local registry admission should ensure that the registry address is configured correctly and that the initial synchronization succeeds before accepting builder bids.
 
-After upgrading, MEV Sentry enables `BuilderKeyRegistry` by default and automatically synchronizes builder signing keys from the on-chain registry for admission checks.
-
 MEV sentry operators should follow the [MEV Sentry release notes](https://github.com/bnb-chain/bsc-mev-sentry/releases) for the corresponding configuration requirements.
+
+After upgrading, MEV Sentry enables `BuilderKeyRegistry` by default and automatically synchronizes builder signing keys from the on-chain registry for admission checks.
 
 ### For Wallet Providers and Users
 
