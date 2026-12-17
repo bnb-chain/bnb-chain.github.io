@@ -13,7 +13,16 @@ The Hooke upgrade is scheduled as follows:
 
 ## Upgrade BSC Node Before Hardfork
 
-All BSC nodes (both Testnet and Mainnet) **must upgrade to a Hooke-compatible release before the hard fork activation time**.
+All BSC Chapel Testnet node operators **must upgrade to the corresponding Hooke-compatible client release and restart their nodes before the hard fork activation time**.
+
+The following client releases are available for BSC Testnet:
+
+- **BSC-Geth**: [v1.8.3](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)
+- **BSC-Reth**: [v1.0.1](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1)
+
+Node operators should review the corresponding release notes for detailed upgrade instructions and configuration requirements.
+
+The Mainnet client releases and exact activation time will be announced separately.
 
 The primary protocol enhancement in Hooke is:
 
