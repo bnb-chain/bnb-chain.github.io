@@ -29,3 +29,5 @@ title: "BSC FAQs"
 - [Why does the legacy Beacon Chain–BSC bridge return deprecated?](../why-does-the-legacy-beacon-chainbsc-bridge-return-deprecated.md)
 - [v1.0.0: --minimal node cannot restart after ~80 min uptime: "BSC startup recovery: missing saved finalized header"](../v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin.md)
 - [callTracer log index restarts at 0 for each transaction in reth-bsc](../calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc.md)
+- [New L1 Devnet-3: check the updated BSC Testnet bridge address](../new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address.md)
+- [What is the BSC post-quantum roadmap and how should developers prepare?](../what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare.md)
