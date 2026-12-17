@@ -10,7 +10,7 @@ The Jenner upgrade happened at:
 - Testnet: October 29, 2026, at 02:30 UTC.
 - Mainnet: December 8, 2026, at 02:30 UTC.
 
-## Upgrade BSC Node to v1.8.2 Before Hardfork
+## Version requirements for the Jenner hard fork
 [v1.8.2](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2) is the hard fork release for BSC Mainnet; the HF name is Jenner. Reth-BSC nodes use [v0.1.4](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4), which sets the same activation time. All BSC Mainnet nodes **must run v1.8.2 or later (or Reth-BSC v0.1.4 or later)**: Jenner activated on Mainnet on December 8, 2026, at 02:30 UTC.
 
 Recommended versions now:
