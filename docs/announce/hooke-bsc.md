@@ -53,6 +53,8 @@ With these precompiles, developers can build applications that support post-quan
 
 Existing accounts and wallets can continue using their current signature schemes. Users are not required to migrate their assets or change their existing keys.
 
+See the [Phase 0 integration guide](../post-quantum/phase-0/integration.md) for the precompile interface or run the [PQC Wallet Demo](../post-quantum/pqc-wallet-demo.md).
+
 For more information, please refer to the [BNB Chain Post-Quantum Security Roadmap](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security).
 
 ### MEV Builder Key Registry

@@ -208,6 +208,12 @@
   - [Roadmap Overview](https://docs.bnbchain.org/bnb-greenfield/roadmap/roadmap/): Support Ethereum compatible address and EIP-712 transactions
   - [Feature Lists](https://docs.bnbchain.org/bnb-greenfield/roadmap/features/): As a decentralized storage network, Greenfield provides a rich set of features and playability.
 
+## Post-Quantum
+
+- [Phase 0 overview](https://docs.bnbchain.org/post-quantum/phase-0/overview/): Hooke availability, signature schemes and BSC verification costs.
+- [Phase 0 integration](https://docs.bnbchain.org/post-quantum/phase-0/integration/): BEP-736 inputs, Solidity checks and ERC-4337 account validation.
+- [PQC Wallet Demo](https://docs.bnbchain.org/post-quantum/pqc-wallet-demo/): Deploy a smart account and send test BNB on a local BSC network.
+
 ## Developer Kit
 
 - [Overview](https://docs.bnbchain.org/developer-kit/): Lightweight index of official BNB Chain developer tools.
