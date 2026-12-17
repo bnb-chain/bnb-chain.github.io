@@ -2282,3 +2282,44 @@ That confirmation does not identify a released reth-bsc version containing the f
 ---
 
 Applies to: reth-bsc
+
+---
+
+## New L1 Devnet-3: check the updated BSC Testnet bridge address - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address/
+
+### New L1 Devnet-3: check the updated BSC Testnet bridge address
+
+### Reported problem and resolution
+In a December 2026 New L1 Devnet-3 support case, a user reported that BSC Testnet bridge transfers were not arriving on New L1. The user later confirmed that the BSC Testnet bridge contract address had changed with the upgrade and that using the new address resolved their problem.
+
+### What to check
+Use the current contract addresses and instructions in the [official New L1 cross-chain bridge documentation](https://docs.bnbchain.org/newl1/developers/cross-chain-bridge/), rather than addresses hardcoded for a previous devnet. Confirm the source and destination networks and retain the source transaction hash if a transfer still does not arrive.
+
+The devnet may be reset. This case does not establish that every delayed transfer has the same cause or that an earlier transfer will be recovered automatically.
+
+---
+
+Applies to: New L1 Devnet-3
+
+---
+
+## What is the BSC post-quantum roadmap and how should developers prepare? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare/
+
+### What is the BSC post-quantum roadmap and how should developers prepare?
+
+BEP-713 describes BNB Chain's phased post-quantum roadmap. BEP-736 proposes verification precompiles on BSC, initially usable through ERC-4337 smart accounts. This does not establish an identical activation schedule for opBNB.
+
+### Timing
+The public roadmap targets testnet availability around January 2027; no mainnet activation date has been announced. A December 10, 2026 support discussion estimated around January 20, subject to development and testing. Treat this as a tentative estimate, not a confirmed hardfork date.
+
+### Existing addresses and integration
+Users do not need to move funds or change wallets as part of this development update. Phase 0 concerns smart-account verification; a later phase proposes optional post-quantum key registration while preserving existing account addresses. Existing accounts do not automatically gain post-quantum protection.
+
+### References
+See the [official roadmap update](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security) and the [ERC-4337 PQ wallet prototype](https://github.com/bnb-chain/erc4337-pqc-wallet-demo). The demo is a development reference, not a production-readiness guarantee.
+
+---
+
+Applies to: BSC and opBNB networks

@@ -954,7 +954,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-16</lastmod>
+         <lastmod>2026-12-17</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -1005,6 +1005,10 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/new-l1-local-devnet-claim-error-selector-differs-from-the-delivered-schema/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1037,6 +1041,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/</loc>
          <lastmod>2026-12-04</lastmod>
     </url>
@@ -1058,7 +1066,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-16</lastmod>
+         <lastmod>2026-12-17</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
