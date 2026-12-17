@@ -78,12 +78,14 @@ For detailed instructions, please refer to the [Builder Key Registry Usage Guide
 
 ### For Validators and MEV Sentry Operators
 
-Validators running MEV-enabled BSC Geth nodes must configure one of the following admission modes before upgrading to a release containing this change:
+Validators running MEV-enabled BSC Geth nodes must configure one of the following admission modes before upgrading to a release containing this change.
 
-- **Local Registry Admission**: Configure `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` with the deployed registry proxy address for the corresponding network. The default synchronization interval is 10 minutes.
-- **Delegated Admission**: Set `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` when relying on a trusted MEV sentry to enforce builder admission. Restrict MEV RPC access to trusted sentries.
+- **Delegated Admission (Recommended)**: Set `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` to delegate builder key validation to a trusted MEV sentry. This mode is recommended for validators using an MEV sentry. MEV RPC access must be restricted to trusted sentries.
+- **Local Registry Admission**: In this mode, the validator independently verifies builder signing keys against the on-chain allowlist, regardless of whether an MEV sentry is used. Configure `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` with the deployed registry proxy address for the corresponding network. The default synchronization interval is 10 minutes.
 
 Validators using local registry admission should ensure that the registry address is configured correctly and that the initial synchronization succeeds before accepting builder bids.
+
+After upgrading, MEV Sentry enables `BuilderKeyRegistry` by default and automatically synchronizes builder signing keys from the on-chain registry for admission checks.
 
 MEV sentry operators should follow the [MEV Sentry release notes](https://github.com/bnb-chain/bsc-mev-sentry/releases) for the corresponding configuration requirements.
 
