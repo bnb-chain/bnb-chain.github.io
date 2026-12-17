@@ -8,7 +8,7 @@ title: "BSC v1.8.2-hotfix"
 
 **Client:** BSC (geth) · **Version:** v1.8.2-hotfix · **Type:** Release · **Recommended upgrade**
 
-- Mainnet activation: **2026-12-03 02:42 UTC**
+- Released: **2026-12-03 02:42 UTC**
 - [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)
 
 v1.8.2-hotfix is a recommended update, especially for public P2P nodes. It builds on v1.8.2, the Jenner hard fork release, so nodes keep Jenner support. No hard fork is involved.

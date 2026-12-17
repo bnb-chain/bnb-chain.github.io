@@ -10,7 +10,7 @@ title: "Reth-BSC v0.1.4-hotfix"
 
 **Client:** BSC-Reth · **Version:** v0.1.4-hotfix · **Type:** Release · **Recommended upgrade**
 
-- Mainnet activation: **2026-11-06 02:53 UTC**
+- Released: **2026-11-06 02:53 UTC**
 - [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4-hotfix)
 
 v0.1.4-hotfix is a recommended update for all reth-bsc node operators on BSC mainnet and testnet, including validators, MEV builders, full nodes and sentry operators. It keeps the Jenner hard fork schedule of v0.1.4.
