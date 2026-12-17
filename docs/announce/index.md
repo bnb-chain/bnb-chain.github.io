@@ -2,12 +2,12 @@
 # Announcement
 
 <div class="doc-announce">
-    <a href="./jenner-bsc/">
+    <a href="./hooke-bsc/">
         <div>
-            <div class="announce-title">Jenner Upgrade of BSC</div>
-            <div class="announce-desc">4 BEPs on BSC</div>
+            <div class="announce-title">Hooke Upgrade of BSC</div>
+            <div class="announce-desc">Post-Quantum Signature Verification and MEV Builder Key Registration</div>
         </div>
-        <span class="announce-date">2026 Late Oct (Testnet) / Late Nov (Mainnet)</span>
+        <span class="announce-date">Testnet: Dec 21, 2026, 06:30 UTC<br>Mainnet target: Mid to late Jan 2027</span>
     </a>
 </div>
 
