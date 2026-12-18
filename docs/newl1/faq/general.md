@@ -32,7 +32,7 @@ Native fee sponsorship lets another account pay the network fee. A sponsor may s
 
 ### Does adding a post-quantum key make my account quantum-safe?
 
-No. In v0.1.3, the original secp256k1 key can still spend funds. It cannot replace the registered post-quantum root or revoke its delegates. See [Post-Quantum Accounts](../core-concepts/post-quantum-accounts.md) for signing and [Privacy](../core-concepts/privacy.md#post-quantum-design-and-its-limits) for shielded note encryption.
+No. The original secp256k1 key can still spend funds. It cannot replace the registered post-quantum root or revoke its delegates. See [Post-Quantum Accounts](../core-concepts/post-quantum-accounts.md) for signing and [Privacy](../core-concepts/privacy.md#post-quantum-design-and-its-limits) for shielded note encryption.
 
 ### Is private order flow the same as private on-chain transactions?
 

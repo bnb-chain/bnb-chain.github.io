@@ -132,9 +132,9 @@ Use `eth_subscribe` with `"newHeads"` for executed blocks or `"newPendingTransac
 
 Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. The response encodes `gasLimit` as a hex quantity. [Convert it to decimal](../examples.md#send-one-wei) before passing it to `newl1-cli` with `--gas-limit`. For native V1 use the [privacy request](#privacy-api). Standard transactions use `eth_estimateGas`. A signed raw envelope returns `-32602`.
 
-For a [post-quantum signature](../../core-concepts/post-quantum-accounts.md#gas) in v0.1.3, set `sigType` to `"ml-dsa-44"` or `"slh-dsa-sha2-128s"`. Include `keyId` for a delegate and omit it for a PQ root.
+For a [post-quantum signature](../../core-concepts/post-quantum-accounts.md#gas), set `sigType` to `"ml-dsa-44"` or `"slh-dsa-sha2-128s"`. Include `keyId` for a delegate and omit it for a PQ root.
 
-The upgrade itself uses `"secp256k1"`. In v0.1.3, simulation uses nonce `0` and can reject upgrade proofs signed for a nonzero nonce. Use the [CLI default gas limit for upgrades](../../core-concepts/post-quantum-accounts.md#gas).
+The upgrade itself uses `"secp256k1"`. The estimator simulates the upgrade with nonce `0` and can reject upgrade proofs signed for a nonzero nonce. Use the [CLI default gas limit for upgrades](../../core-concepts/post-quantum-accounts.md#gas).
 
 ### newl1_getKey
 
