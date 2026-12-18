@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/bnb.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
     
@@ -73,7 +73,7 @@
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0.16.10/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -1331,6 +1331,8 @@
       
         
       
+        
+      
     
     
     
@@ -1564,6 +1566,34 @@
     
   
     Account Abstraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/post-quantum-accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-Quantum Accounts
   
 
     
@@ -1961,6 +1991,17 @@
     <span class="md-ellipsis">
       
         Can users transact without holding BNB?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#does-adding-a-post-quantum-key-make-my-account-quantum-safe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does adding a post-quantum key make my account quantum-safe?
       
     </span>
   </a>
@@ -2465,6 +2506,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#does-adding-a-post-quantum-key-make-my-account-quantum-safe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does adding a post-quantum key make my account quantum-safe?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#is-private-order-flow-the-same-as-private-on-chain-transactions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2624,6 +2676,8 @@
 <p>BNB is the native asset; there is no separate native economic token. The devnet bridge connects New L1 to BSC Testnet. Use testnet BNB (tBNB) only: the bridge contracts are unaudited and the devnet may be reset. Public testnet and mainnet have not launched. See <a href="../../overview/#role-of-bnb">Role of BNB</a> and the <a href="../integration/#how-do-i-move-bnb-between-bsc-and-new-l1">Integration FAQ</a> for bridge instructions.</p>
 <h3 id="can-users-transact-without-holding-bnb">Can users transact without holding BNB?<a class="headerlink" href="#can-users-transact-without-holding-bnb" title="Link to this section">¶</a></h3>
 <p>Native fee sponsorship lets another account pay the network fee. A sponsor may separately offer token repayment where supported, while network gas remains denominated in BNB. This does not make stablecoins a native gas asset. See <a href="../../core-concepts/account-abstraction/#fee-sponsorship">Fee Sponsorship</a> for supported transactions and conditions.</p>
+<h3 id="does-adding-a-post-quantum-key-make-my-account-quantum-safe">Does adding a post-quantum key make my account quantum-safe?<a class="headerlink" href="#does-adding-a-post-quantum-key-make-my-account-quantum-safe" title="Link to this section">¶</a></h3>
+<p>No. In v0.1.3, the original secp256k1 key can still spend funds. It cannot replace the registered post-quantum root or revoke its delegates. See <a href="../../core-concepts/post-quantum-accounts/">Post-Quantum Accounts</a> for signing and <a href="../../core-concepts/privacy/#post-quantum-design-and-its-limits">Privacy</a> for shielded note encryption.</p>
 <h3 id="is-private-order-flow-the-same-as-private-on-chain-transactions">Is private order flow the same as private on-chain transactions?<a class="headerlink" href="#is-private-order-flow-the-same-as-private-on-chain-transactions" title="Link to this section">¶</a></h3>
 <p>A <a href="../../core-concepts/mev/">TEE Gateway</a> protects unpublished flow when clients submit directly over authenticated TLS. Once streamed, those transactions are public. The <a href="../../core-concepts/privacy/#security-assumptions">shielded pool</a> uses proofs to protect note ownership on chain. Deposits, public payouts, and network fees remain observable.</p>
 <h3 id="can-i-treat-a-pre-confirmed-transaction-as-final">Can I treat a pre-confirmed transaction as final?<a class="headerlink" href="#can-i-treat-a-pre-confirmed-transaction-as-final" title="Link to this section">¶</a></h3>
@@ -2658,7 +2712,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
   </span>
 
     
@@ -2781,7 +2835,7 @@
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       

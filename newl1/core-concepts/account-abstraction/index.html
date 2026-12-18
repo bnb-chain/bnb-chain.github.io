@@ -18,14 +18,14 @@
         <link rel="prev" href="../tx-preconfirmation/">
       
       
-        <link rel="next" href="../privacy/">
+        <link rel="next" href="../post-quantum-accounts/">
       
       
         
       
       
       <link rel="icon" href="../../../assets/bnb.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
     
@@ -73,7 +73,7 @@
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0.16.10/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -1333,6 +1333,8 @@
       
         
       
+        
+      
     
     
     
@@ -1865,6 +1867,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../post-quantum-accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-Quantum Accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2885,6 +2915,7 @@
 <ul>
 <li><strong>Atomic batches.</strong> 1–64 user calls in one transaction, one outer signature, one nonce, and one receipt. Either all user-call effects persist or none do.</li>
 <li><strong>Passkey signing.</strong> P256 and WebAuthn let an account use an authenticator-bound key without exporting the private key. Standard secp256k1 signatures remain supported.</li>
+<li><strong><a href="../post-quantum-accounts/">Post-quantum signing</a>.</strong> A secp256k1 account can add a second root for <code>0x76</code> transactions while keeping its original key active.</li>
 <li><strong>Delegated keys.</strong> Authorize additional keys with a call scope, a spend limit, and an expiry: session keys for a game, a bot, or a team member.</li>
 <li><strong>Gas sponsorship.</strong> Another account can pay, so a brand-new unfunded account can make its first transaction.</li>
 </ul>
@@ -2952,8 +2983,9 @@
 <li>Fill in the body. If the transaction is sponsored, decide that before computing the account hash.</li>
 <li>Sponsored only: the fee payer signs the fee-payer hash and the client attaches the signature.</li>
 <li>The account signs:<ul>
-<li>a root key signs the account signing hash directly, and the account is recovered or derived from the signature;</li>
-<li>a delegated key signs <code>keccak256(0x04 || signing_hash || account)</code> instead, and the result is wrapped together with that account address. This prevents replay against another account on which the same key is authorized.</li>
+<li>A classical root signs the account signing hash directly. Its signature identifies the account.</li>
+<li>A classical delegated key signs <code>keccak256(0x04 || signing_hash || account)</code> instead, and the result is wrapped together with that account address. This prevents replay against another account on which the same key is authorized.</li>
+<li>A post-quantum root or delegate signs the <a href="../post-quantum-accounts/#sign-a-transaction">PQ transaction message</a>.</li>
 </ul>
 </li>
 <li>Encode with type <code>0x76</code> and submit.</li>
@@ -3038,9 +3070,19 @@
 <td>Browser or device passkey</td>
 <td>Same derivation as P256; the signature is a WebAuthn assertion</td>
 </tr>
+<tr>
+<td>ML-DSA-44</td>
+<td>Post-quantum root or delegate</td>
+<td>The hash of the carried public key matches its registered commitment</td>
+</tr>
+<tr>
+<td>SLH-DSA-SHA2-128s</td>
+<td>Post-quantum root or delegate</td>
+<td>The carried public key matches its registered commitment</td>
+</tr>
 </tbody>
 </table>
-<p>Any of the three can be a root key or a delegated key. P256 and WebAuthn signatures do not carry a recovery id, so the public key travels inside the signature.</p>
+<p>All five schemes support root and delegated keys. The two PQ schemes require <a href="../post-quantum-accounts/#register-a-root">registration</a> before use. P256 and WebAuthn signatures do not carry a recovery id, so the public key travels inside the signature.</p>
 <div class="admonition warning">
 <p class="admonition-title">Client-side rules that are consensus-enforced</p>
 <p>Every node re-verifies these. A client that deviates receives a rejection or produces a transaction that cannot be imported.</p>
@@ -3061,8 +3103,8 @@
 <tbody>
 <tr>
 <td>Root key</td>
-<td>The account’s own key, and its address is the account. Deploys contracts and manages keys unconditionally. Cannot be revoked.</td>
-<td>None</td>
+<td>Controls the account, deploys contracts, and manages keys. Cannot be revoked.</td>
+<td>Only the secp256k1 root can register a PQ root</td>
 </tr>
 <tr>
 <td>Admin key</td>
@@ -3076,10 +3118,10 @@
 </tr>
 </tbody>
 </table>
-<p>No delegated key can revoke root, so root always retains control. But an admin key can revoke every other delegated key, so a compromised one can lock an account out of its session keys. Issue them accordingly.</p>
+<p>No delegated key can revoke a root. A classical root or admin can manage only classical delegates. A PQ root or admin can add PQ delegates and revoke delegates of either kind. See <a href="../post-quantum-accounts/#delegate-access">Delegate Access</a>.</p>
 <p>Keys are managed through the <code>AccountKeychain</code> precompile at <code>0x0000000000000000000000000000000000004000</code>, with a companion <code>SignatureVerifier</code> at <code>0x0000000000000000000000000000000000004001</code>.</p>
 <h3 id="authorizing-a-key">Authorizing a Key<a class="headerlink" href="#authorizing-a-key" title="Link to this section">¶</a></h3>
-<p>Two paths are available:</p>
+<p>For a PQ delegate, call <code>authorizePqKey</code> and wait for the registration to be committed. Classical delegates have two authorization paths.</p>
 <table>
 <thead>
 <tr>
@@ -3106,7 +3148,7 @@
 <h3 id="scope-limit-expiry">Scope, Limit, Expiry<a class="headerlink" href="#scope-limit-expiry" title="Link to this section">¶</a></h3>
 <p><strong>Scope.</strong> Unscoped means any target and any calldata. Scoped restricts the key to a list of targets, each optionally narrowed to specific 4-byte selectors; a scoped key with an empty list can do nothing. Root bypasses scope entirely.</p>
 <p><strong>Spend limit.</strong> A cap on native outflow, counting the value moved by successful calls plus, when self-paying, <code>gas_limit × effective_gas_price</code>. Size the limit to cover the fee, not just the transfer. A zero period is a lifetime bucket; a non-zero period creates fixed-duration buckets anchored at authorization time. Sponsored gas never counts against the key.</p>
-<p><strong>Revocation is permanent.</strong> A revoked identifier can never be authorized again on that account. An identifier also cannot be re-authorized while its slot is occupied, including one that has expired but not been revoked; rotate to a fresh identifier.</p>
+<p><strong>Revocation is permanent within each authorization domain.</strong> Use a fresh identifier when a delegate expires or is revoked. A first PQ registration can replace a classical record at the derived ID, but no registration can replace an existing PQ record.</p>
 <h3 id="reading-key-state">Reading Key State<a class="headerlink" href="#reading-key-state" title="Link to this section">¶</a></h3>
 <p>Call <a href="../../developers/api/rpc-api-list/#newl1_getkey"><code>newl1_getKey</code></a> for a key’s signature scheme, expiry, revoked and admin flags, scope flag, spend limit, period, and the amount consumed in the current period. A never-authorized key reports blank metadata; a revoked key reports its tombstone.</p>
 <h2 id="gas">Gas<a class="headerlink" href="#gas" title="Link to this section">¶</a></h2>
@@ -3116,6 +3158,7 @@
 <p><strong>Over-estimating is not insurance, it is spend.</strong> Size the limit tightly with <code>newl1_estimateGas</code>, which prices the declared transaction against the selected state. <code>eth_call</code> simulates the call result and <code>eth_estimateGas</code> estimates actual execution usage with the prepaid charge-by-limit behavior disabled.</p>
 </div>
 <p>An AA pays normal EVM gas for its calls plus a surcharge for the machinery it uses: about 5,000 for a P256 signature, 5,000 plus a per-byte cost for a WebAuthn assertion, 3,000 for a delegated-key check, and about 27,000 for an inline key authorization. A spend limit and a large scope cost more because the keychain precompile writes additional storage.</p>
+<p>For a PQ root or delegate, use the <a href="../post-quantum-accounts/#gas">surcharge for its algorithm</a>. It already includes the key check.</p>
 <p>The declared limit must clear the intrinsic cost, AA surcharge, and EIP-7623 calldata floor, or the transaction is rejected at submission. No user transaction may declare more than 16,777,216 gas.</p>
 <h2 id="fee-sponsorship">Fee Sponsorship<a class="headerlink" href="#fee-sponsorship" title="Link to this section">¶</a></h2>
 <p>A fee payer can cover another account’s native gas. The account still advances its nonce and pays any native value moved by its calls.</p>
@@ -3146,7 +3189,7 @@
 <ul>
 <li><strong>The account remains the execution identity.</strong> <code>tx.origin</code> and each top-level user call’s <code>msg.sender</code> are the account, not the delegated key or sponsor.</li>
 <li><strong>Receipts, logs, and block headers retain their standard shapes.</strong> Transaction entries are tagged with type <code>0x76</code>; an indexer that decodes transaction bodies must add the <code>0x76</code> schema and its batch of calls. Receipt/log indexers can reuse the standard formats, but must retain surviving token fee payment logs even when the receipt reports failure. See <a href="#receipts-and-logs">Receipts and Logs</a>.</li>
-<li><strong>A contract can see which key is acting.</strong> The keychain precompile reports the key identifier that signed the current AA, where zero means root, and the account it acts for. The <code>SignatureVerifier</code> precompile can also verify a P256/WebAuthn signature or a keychain-wrapped signature from an active key.</li>
+<li><strong>A contract can see which key is acting.</strong> The keychain precompile reports the key identifier that signed the current AA, where zero means root, and the account it acts for. The <code>SignatureVerifier</code> precompile can also verify a P256/WebAuthn signature or a classical keychain-wrapped signature from an active key.</li>
 </ul>
 <h2 id="contract-creation">Contract Creation<a class="headerlink" href="#contract-creation" title="Link to this section">¶</a></h2>
 <p>CREATE is supported only when all of these are true: it is the first user call, the AA is root-signed and self-paid, and there is no inline <code>key_authorization</code>. A delegated-key CREATE, sponsored top-level CREATE, later CREATE, or CREATE combined with an inline grant is rejected.</p>
@@ -3221,7 +3264,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
   </span>
 
     
@@ -3344,7 +3387,7 @@
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/bnb.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
     
@@ -73,7 +73,7 @@
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0.16.10/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -1846,6 +1846,8 @@
       
         
       
+        
+      
     
     
     
@@ -2079,6 +2081,34 @@
     
   
     Account Abstraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../core-concepts/post-quantum-accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-Quantum Accounts
   
 
     
@@ -3421,7 +3451,9 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <p>Use <code>eth_subscribe</code> with <code>"newHeads"</code> for executed blocks or <code>"newPendingTransactions"</code> for this node’s local admissions.</p>
 <h2 id="account-abstraction-api">Account Abstraction API<a class="headerlink" href="#account-abstraction-api" title="Link to this section">¶</a></h2>
 <h3 id="newl1_estimategas">newl1_estimateGas<a class="headerlink" href="#newl1_estimategas" title="Link to this section">¶</a></h3>
-<p>Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. Use the returned <code>gasLimit</code> when signing. For native V1 use the <a href="#privacy-api">privacy request</a>. Standard transactions use <code>eth_estimateGas</code>. A signed raw envelope returns <code>-32602</code>.</p>
+<p>Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. The response encodes <code>gasLimit</code> as a hex quantity. <a href="../../examples/#send-one-wei">Convert it to decimal</a> before passing it to <code>newl1-cli</code> with <code>--gas-limit</code>. For native V1 use the <a href="#privacy-api">privacy request</a>. Standard transactions use <code>eth_estimateGas</code>. A signed raw envelope returns <code>-32602</code>.</p>
+<p>For a <a href="../../../core-concepts/post-quantum-accounts/#gas">post-quantum signature</a> in v0.1.3, set <code>sigType</code> to <code>"ml-dsa-44"</code> or <code>"slh-dsa-sha2-128s"</code>. Include <code>keyId</code> for a delegate and omit it for a PQ root.</p>
+<p>The upgrade itself uses <code>"secp256k1"</code>. In v0.1.3, simulation uses nonce <code>0</code> and can reject upgrade proofs signed for a nonzero nonce. Use the <a href="../../../core-concepts/post-quantum-accounts/#gas">CLI default gas limit for upgrades</a>.</p>
 <h3 id="newl1_getkey">newl1_getKey<a class="headerlink" href="#newl1_getkey" title="Link to this section">¶</a></h3>
 <p>Reads the on-chain state of a delegated key in the <code>AccountKeychain</code> precompile, the key registry behind the native <code>0x76</code> <a href="../../transaction-types/">account-abstraction transaction</a>.</p>
 <p><strong>Parameters</strong></p>
@@ -3441,8 +3473,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="w">  </span>--data<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","method":"newl1_getKey","params":["0x…","0x…"],"id":1}'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>{
-  "sigType": "0x0",                 // 0x0 secp256k1, 0x1 P256, 0x2 WebAuthn
-  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized
+  "sigType": "0x0",
+  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized or revoked
   "isRevoked": false,
   "isAdmin": false,
   "scoped": true,
@@ -3451,6 +3483,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
   "spent": "0x…"
 }
 </code></pre></div>
+<p>Check <code>isRevoked</code> and <code>expiry</code> before interpreting <code>sigType</code>. Revoked and never-authorized keys both return <code>0x0</code> for <code>expiry</code> and <code>sigType</code>, even if the revoked key used a PQ algorithm. Only revoked keys set <code>isRevoked</code> to <code>true</code>.</p>
+<p>For a registered key with nonzero <code>expiry</code>, the <code>sigType</code> values are <code>0x0</code> (secp256k1), <code>0x1</code> (P256), <code>0x2</code> (WebAuthn), <code>0x5</code> (ML-DSA-44), and <code>0x7</code> (SLH-DSA-SHA2-128s). To identify a revoked PQ delegate’s original algorithm, call <a href="../../../core-concepts/post-quantum-accounts/#read-key-state"><code>getPqKeyCommitment(account, keyId)</code></a>. Revocation preserves the algorithm and commitment.</p>
 <p>This simulates <code>AccountKeychain.getKey</code> against executed state, so it accepts the same block locators as <code>eth_call</code>.</p>
 <h2 id="multi-lane-api">Multi-Lane API<a class="headerlink" href="#multi-lane-api" title="Link to this section">¶</a></h2>
 <h3 id="newl1_laneconfig">newl1_laneConfig<a class="headerlink" href="#newl1_laneconfig" title="Link to this section">¶</a></h3>
@@ -3738,7 +3772,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 03:10:16 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
   </span>
 
     
@@ -3861,7 +3895,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       

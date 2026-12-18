@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/bnb.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
     
@@ -73,7 +73,7 @@
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0.16.10/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -1291,6 +1291,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sign-a-transaction-with-a-post-quantum-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign a Transaction with a Post-Quantum Key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign a Transaction with a Post-Quantum Key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-the-pq-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register the PQ Root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-one-wei" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send One Wei
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-a-delegate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try a Delegate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#read-the-chains-own-features" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1416,6 +1466,8 @@
   
     
     
+      
+        
       
         
       
@@ -1668,6 +1720,34 @@
     
   
     Account Abstraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/post-quantum-accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-Quantum Accounts
   
 
     
@@ -2399,6 +2479,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sign-a-transaction-with-a-post-quantum-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign a Transaction with a Post-Quantum Key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign a Transaction with a Post-Quantum Key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-the-pq-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register the PQ Root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-one-wei" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send One Wei
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-a-delegate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try a Delegate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#read-the-chains-own-features" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2513,7 +2643,7 @@ rpc<span class="o">()</span><span class="w"> </span><span class="o">{</span><spa
 <span class="w">  </span>-d<span class="w"> </span><span class="s2">"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"</span><span class="nv">$1</span><span class="s2">\",\"params\":</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="p">[]</span><span class="si">}</span><span class="s2">}"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'.result // .error'</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
 </code></pre></div>
-<p>Needs <code>curl</code> and <code>jq</code>. Sending transactions uses Foundry’s <code>cast</code>; the subscription uses any WebSocket client.</p>
+<p>Needs <code>curl</code> and <code>jq</code>. Sending transactions uses Foundry’s <code>cast</code> or <code>newl1-cli</code> for the post-quantum example; the subscription uses any WebSocket client.</p>
 <div class="admonition note">
 <p class="admonition-title">Devnet stage</p>
 <p>The endpoints above connect to the devnet, which is highly unstable and subject to breaking changes. Public testnet and mainnet have not launched. See <a href="../../get-started/network-info/">Network Information</a> for network parameters and the newL1Trace explorer. These are protocol demonstrations, not an ecosystem showcase.</p>
@@ -2548,6 +2678,56 @@ rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><spa
 <div class="highlight"><pre><span></span><code>rpc<span class="w"> </span>eth_estimateGas<span class="w"> </span><span class="s2">"[{\"from\":\"</span><span class="nv">$FROM</span><span class="s2">\",\"to\":\"</span><span class="nv">$TO</span><span class="s2">\",\"value\":\"0x1\"}]"</span><span class="w">   </span><span class="c1"># 0x5208 = 21000</span>
 </code></pre></div>
 <p>Estimation runs with charge-by-limit disabled, so it measures real usage. <a href="../../get-started/migrate-from-bsc/#you-pay-for-your-declared-gas-limit">Details</a>.</p>
+<h2 id="sign-a-transaction-with-a-post-quantum-key">Sign a Transaction with a Post-Quantum Key<a class="headerlink" href="#sign-a-transaction-with-a-post-quantum-key" title="Link to this section">¶</a></h2>
+<p>Use <code>newl1-cli</code> v0.1.3 with a matching devnet node. Use the <code>rpc</code> helper above and set <code>RPC</code>, <code>FROM</code>, and <code>TO</code>. The commands check the <a href="../../get-started/network-info/">devnet chain ID</a> (1105). Use a fresh development account with enough devnet BNB for gas. <code>FROM</code> must be the address of the secp256k1 key in <code>./root.hex</code>. This example does not use <code>SK</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Back up both keys</p>
+<p><a href="../../core-concepts/post-quantum-accounts/#register-a-root">Registering a PQ root</a> is a one-time operation. The original key can still spend funds and cannot replace a lost PQ root. Keep both files private. The generated JSON contains an unencrypted secret seed.</p>
+</div>
+<h3 id="register-the-pq-root">Register the PQ Root<a class="headerlink" href="#register-the-pq-root" title="Link to this section">¶</a></h3>
+<p>Start with an existing <code>root.hex</code> file containing the 32-byte private key in hex, optionally prefixed with <code>0x</code>. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave <code>--gas-limit</code> unset for this step because of the <a href="../../core-concepts/post-quantum-accounts/#gas">nonce restriction on upgrade estimates in v0.1.3</a>.</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>./root.hex
+newl1-cli<span class="w"> </span>pq<span class="w"> </span>keygen<span class="w"> </span>--algorithm<span class="w"> </span>ml-dsa-44<span class="w"> </span>--out<span class="w"> </span>./pq-root.json
+<span class="nv">UPGRADE</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>upgrade<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key-file<span class="w"> </span>./root.hex<span class="w"> </span>--pq-key<span class="w"> </span>./pq-root.json<span class="k">)</span>
+rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><span class="s2">"[\"</span><span class="nv">$UPGRADE</span><span class="s2">\"]"</span>
+</code></pre></div>
+<p>If the receipt is <code>null</code>, repeat only the receipt query. Check for <code>status: "0x1"</code> and <a href="../../core-concepts/post-quantum-accounts/#when-the-key-becomes-usable">wait for the registration to be committed</a>. Then check the account.</p>
+<div class="highlight"><pre><span></span><code>newl1-cli<span class="w"> </span>pq<span class="w"> </span>status<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span>
+</code></pre></div>
+<p>Expect <code>mode</code> to be <code>dual-stack</code> and <code>algorithm</code> to be <code>ML-DSA-44</code>. The output also includes the registration height (<code>upgradedAt</code>) and the public-key commitment. The status command reads <code>latest</code>, so it can see an upgrade before the chain commits it.</p>
+<h3 id="send-one-wei">Send One Wei<a class="headerlink" href="#send-one-wei" title="Link to this section">¶</a></h3>
+<p>The account pays for the entire declared gas limit. Estimate the transfer using the CLI’s default fee caps (2 gwei maximum, 1 gwei priority). <a href="../api/rpc-api-list/#newl1_estimategas"><code>newl1_estimateGas</code></a> returns <code>gasLimit</code> as a hex quantity such as <code>0xc8760</code>. The CLI expects the decimal value (<code>821088</code>) for <code>--gas-limit</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PARAMS</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-nc<span class="w"> </span>--arg<span class="w"> </span>account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--arg<span class="w"> </span>to<span class="w"> </span><span class="s2">"</span><span class="nv">$TO</span><span class="s2">"</span><span class="w"> </span><span class="s1">'[{</span>
+<span class="s1">  account: $account, sigType: "ml-dsa-44",</span>
+<span class="s1">  maxFeePerGas: "0x77359400", maxPriorityFeePerGas: "0x3b9aca00",</span>
+<span class="s1">  calls: [{to: $to, value: "0x1"}]</span>
+<span class="s1">}]'</span><span class="k">)</span>
+<span class="k">if</span><span class="w"> </span><span class="nv">GAS_HEX</span><span class="o">=</span><span class="k">$(</span>rpc<span class="w"> </span>newl1_estimateGas<span class="w"> </span><span class="s2">"</span><span class="nv">$PARAMS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'.gasLimit // error(.message)'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nv">GAS_LIMIT</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%d'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GAS_HEX</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">TX</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>sign<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--pq-key<span class="w"> </span>./pq-root.json<span class="w"> </span>--to<span class="w"> </span><span class="s2">"</span><span class="nv">$TO</span><span class="s2">"</span><span class="w"> </span>--value<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--gas-limit<span class="w"> </span><span class="s2">"</span><span class="nv">$GAS_LIMIT</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span>rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><span class="s2">"[\"</span><span class="nv">$TX</span><span class="s2">\"]"</span>
+<span class="k">fi</span>
+</code></pre></div>
+<p>Use the original account address for <code>--account</code>. <code>pq sign</code> submits the transaction and prints its hash. Check for receipt type <code>0x76</code> and status <code>0x1</code>.</p>
+<h3 id="try-a-delegate">Try a Delegate<a class="headerlink" href="#try-a-delegate" title="Link to this section">¶</a></h3>
+<p>The following example gives a test key ten minutes of access. The v0.1.3 CLI grant has no call scope or spending limit. Use <a href="../../core-concepts/post-quantum-accounts/#delegate-access"><code>authorizePqKey</code></a> directly if you need those restrictions.</p>
+<div class="highlight"><pre><span></span><code>newl1-cli<span class="w"> </span>pq<span class="w"> </span>keygen<span class="w"> </span>--algorithm<span class="w"> </span>slh-dsa-sha2-128s<span class="w"> </span>--out<span class="w"> </span>./pq-delegate.json
+<span class="nv">GRANT</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>authorize-key<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--pq-key<span class="w"> </span>./pq-root.json<span class="w"> </span>--new-key<span class="w"> </span>./pq-delegate.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--expiry<span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="k">))</span><span class="s2">"</span><span class="k">)</span>
+rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><span class="s2">"[\"</span><span class="nv">$GRANT</span><span class="s2">\"]"</span>
+</code></pre></div>
+<p>Wait for a successful, committed grant as above. Pass the delegate’s <code>keyId</code> from <code>keygen</code> to <code>pq status</code> and check that <code>active</code> is <code>true</code>. Include <code>--delegate</code> when signing.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">KEY_ID</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span>.keyId<span class="w"> </span>./pq-delegate.json<span class="k">)</span>
+newl1-cli<span class="w"> </span>pq<span class="w"> </span>status<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--key-id<span class="w"> </span><span class="s2">"</span><span class="nv">$KEY_ID</span><span class="s2">"</span>
+<span class="nv">TX</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>sign<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span>--delegate<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--pq-key<span class="w"> </span>./pq-delegate.json<span class="w"> </span>--to<span class="w"> </span><span class="s2">"</span><span class="nv">$TO</span><span class="s2">"</span><span class="w"> </span>--value<span class="w"> </span><span class="m">1</span><span class="k">)</span>
+rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><span class="s2">"[\"</span><span class="nv">$TX</span><span class="s2">\"]"</span>
+</code></pre></div>
+<p>For offline signing, supply <code>--offline</code>, <code>--chain-id</code>, and the account’s <code>--nonce</code> to <code>upgrade</code>, <code>authorize-key</code>, or <code>sign</code>. The command prints a signed transaction that anyone can broadcast. Keep it private until you are ready to submit it.</p>
 <h2 id="read-the-chains-own-features">Read the Chain’s Own Features<a class="headerlink" href="#read-the-chains-own-features" title="Link to this section">¶</a></h2>
 <div class="highlight"><pre><span></span><code>rpc<span class="w"> </span>newl1_laneConfig<span class="w">                                    </span><span class="c1"># live Multi-Lane quota + routes</span>
 rpc<span class="w"> </span>newl1_getKey<span class="w"> </span><span class="s2">"[\"</span><span class="nv">$ACCOUNT</span><span class="s2">\",\"</span><span class="nv">$KEY_ID</span><span class="s2">\"]"</span><span class="w">           </span><span class="c1"># AA delegated-key state</span>
@@ -2576,7 +2756,7 @@ rpc<span class="w"> </span>eth_getProof<span class="w"> </span><span class="s1">
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 05:52:17 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
   </span>
 
     
@@ -2699,7 +2879,7 @@ rpc<span class="w"> </span>eth_getProof<span class="w"> </span><span class="s1">
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       
