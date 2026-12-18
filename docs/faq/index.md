@@ -38,3 +38,4 @@ title: "Frequently Asked Questions"
 - [callTracer log index restarts at 0 for each transaction in reth-bsc](./calltracer-log-index-restarts-at-0-for-each-transaction-in-reth-bsc.md)
 - [New L1 Devnet-3: check the updated BSC Testnet bridge address](./new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address.md)
 - [What is the BSC post-quantum roadmap and how should developers prepare?](./what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare.md)
+- [When will the CAS20 token standard be enabled on BSC Mainnet?](./when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md)
