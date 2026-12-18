@@ -9,12 +9,20 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/announce/all-announcements/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/announce/altai-gnfd/</loc>
          <lastmod>2024-09-20</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/bohr-bsc/</loc>
          <lastmod>2024-08-27</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/announce/bsc-v182-hotfix/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/fermi-bsc/</loc>
@@ -54,7 +62,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/jenner-bsc/</loc>
-         <lastmod>2026-11-03</lastmod>
+         <lastmod>2026-12-17</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/lorentz-bsc/</loc>
@@ -77,12 +85,28 @@
          <lastmod>2026-01-14</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/announce/opbnb-v056/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/announce/pascal-bsc/</loc>
          <lastmod>2025-04-17</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/pasteur-bsc/</loc>
          <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/announce/reth-bsc-v014-hotfix/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/announce/reth-bsc-v100/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/announce/roadmap/</loc>
+         <lastmod>2026-12-17</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/announce/savanna-greenfield/</loc>
