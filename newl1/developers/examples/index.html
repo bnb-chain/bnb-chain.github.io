@@ -2691,13 +2691,13 @@ rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><spa
 </code></pre></div>
 <p>Estimation runs with charge-by-limit disabled, so it measures real usage. <a href="../../get-started/migrate-from-bsc/#you-pay-for-your-declared-gas-limit">Details</a>.</p>
 <h2 id="sign-a-transaction-with-a-post-quantum-key">Sign a Transaction with a Post-Quantum Key<a class="headerlink" href="#sign-a-transaction-with-a-post-quantum-key" title="Link to this section">¶</a></h2>
-<p>Use <code>newl1-cli</code> v0.1.3 with a matching devnet node. Use the <code>rpc</code> helper above and set <code>RPC</code>, <code>FROM</code>, and <code>TO</code>. The commands check the <a href="../../get-started/network-info/">devnet chain ID</a> (1105). Use a fresh development account with enough devnet BNB for gas. <code>FROM</code> must be the address of the secp256k1 key in <code>./root.hex</code>. This example does not use <code>SK</code>.</p>
+<p>Use a <code>newl1-cli</code> build compatible with your devnet node. Set <code>RPC</code>, <code>FROM</code>, and <code>TO</code> and define the <code>rpc</code> helper shown above. The commands check the <a href="../../get-started/network-info/">devnet chain ID</a> (1105). Use a fresh development account with enough devnet BNB for gas. <code>FROM</code> must be the address of the secp256k1 key in <code>./root.hex</code>. This example does not use <code>SK</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Back up both keys</p>
 <p><a href="../../core-concepts/post-quantum-accounts/#register-a-root">Registering a PQ root</a> is a one-time operation. The original key can still spend funds and cannot replace a lost PQ root. Keep both files private. The generated JSON contains an unencrypted secret seed.</p>
 </div>
 <h3 id="register-the-pq-root">Register the PQ Root<a class="headerlink" href="#register-the-pq-root" title="Link to this section">¶</a></h3>
-<p>Start with an existing <code>root.hex</code> file containing the 32-byte private key in hex, optionally prefixed with <code>0x</code>. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave <code>--gas-limit</code> unset for this step because of the <a href="../../core-concepts/post-quantum-accounts/#gas">nonce restriction on upgrade estimates in v0.1.3</a>.</p>
+<p>Start with an existing <code>root.hex</code> file containing the 32-byte private key in hex, optionally prefixed with <code>0x</code>. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave <code>--gas-limit</code> unset for this step because of the <a href="../../core-concepts/post-quantum-accounts/#gas">nonce restriction on upgrade estimates</a>.</p>
 <div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>./root.hex
 newl1-cli<span class="w"> </span>pq<span class="w"> </span>keygen<span class="w"> </span>--algorithm<span class="w"> </span>ml-dsa-44<span class="w"> </span>--out<span class="w"> </span>./pq-root.json
 <span class="nv">UPGRADE</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>upgrade<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span><span class="se">\</span>
@@ -2725,7 +2725,7 @@ rpc<span class="w"> </span>eth_getTransactionReceipt<span class="w"> </span><spa
 </code></pre></div>
 <p>Use the original account address for <code>--account</code>. <code>pq sign</code> submits the transaction and prints its hash. Check for receipt type <code>0x76</code> and status <code>0x1</code>.</p>
 <h3 id="try-a-delegate">Try a Delegate<a class="headerlink" href="#try-a-delegate" title="Link to this section">¶</a></h3>
-<p>The following example gives a test key ten minutes of access. The v0.1.3 CLI grant has no call scope or spending limit. Use <a href="../../core-concepts/post-quantum-accounts/#delegate-access"><code>authorizePqKey</code></a> directly if you need those restrictions.</p>
+<p>This example grants a test key ten minutes of access with no call scope or spending limit. Use <a href="../../core-concepts/post-quantum-accounts/#delegate-access"><code>authorizePqKey</code></a> directly if you need those restrictions.</p>
 <div class="highlight"><pre><span></span><code>newl1-cli<span class="w"> </span>pq<span class="w"> </span>keygen<span class="w"> </span>--algorithm<span class="w"> </span>slh-dsa-sha2-128s<span class="w"> </span>--out<span class="w"> </span>./pq-delegate.json
 <span class="nv">GRANT</span><span class="o">=</span><span class="k">$(</span>newl1-cli<span class="w"> </span>pq<span class="w"> </span>authorize-key<span class="w"> </span>--rpc<span class="w"> </span><span class="s2">"</span><span class="nv">$RPC</span><span class="s2">"</span><span class="w"> </span>--chain-id<span class="w"> </span><span class="m">1105</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--account<span class="w"> </span><span class="s2">"</span><span class="nv">$FROM</span><span class="s2">"</span><span class="w"> </span>--pq-key<span class="w"> </span>./pq-root.json<span class="w"> </span>--new-key<span class="w"> </span>./pq-delegate.json<span class="w"> </span><span class="se">\</span>
@@ -2768,7 +2768,7 @@ rpc<span class="w"> </span>eth_getProof<span class="w"> </span><span class="s1">
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 05:25:10 UTC">December 18, 2026</span>
   </span>
 
     

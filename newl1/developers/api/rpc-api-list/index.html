@@ -3464,8 +3464,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <h2 id="account-abstraction-api">Account Abstraction API<a class="headerlink" href="#account-abstraction-api" title="Link to this section">¶</a></h2>
 <h3 id="newl1_estimategas">newl1_estimateGas<a class="headerlink" href="#newl1_estimategas" title="Link to this section">¶</a></h3>
 <p>Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. The response encodes <code>gasLimit</code> as a hex quantity. <a href="../../examples/#send-one-wei">Convert it to decimal</a> before passing it to <code>newl1-cli</code> with <code>--gas-limit</code>. For native V1 use the <a href="#privacy-api">privacy request</a>. Standard transactions use <code>eth_estimateGas</code>. A signed raw envelope returns <code>-32602</code>.</p>
-<p>For a <a href="../../../core-concepts/post-quantum-accounts/#gas">post-quantum signature</a> in v0.1.3, set <code>sigType</code> to <code>"ml-dsa-44"</code> or <code>"slh-dsa-sha2-128s"</code>. Include <code>keyId</code> for a delegate and omit it for a PQ root.</p>
-<p>The upgrade itself uses <code>"secp256k1"</code>. In v0.1.3, simulation uses nonce <code>0</code> and can reject upgrade proofs signed for a nonzero nonce. Use the <a href="../../../core-concepts/post-quantum-accounts/#gas">CLI default gas limit for upgrades</a>.</p>
+<p>For a <a href="../../../core-concepts/post-quantum-accounts/#gas">post-quantum signature</a>, set <code>sigType</code> to <code>"ml-dsa-44"</code> or <code>"slh-dsa-sha2-128s"</code>. Include <code>keyId</code> for a delegate and omit it for a PQ root.</p>
+<p>The upgrade itself uses <code>"secp256k1"</code>. The estimator simulates the upgrade with nonce <code>0</code> and can reject upgrade proofs signed for a nonzero nonce. Use the <a href="../../../core-concepts/post-quantum-accounts/#gas">CLI default gas limit for upgrades</a>.</p>
 <h3 id="newl1_getkey">newl1_getKey<a class="headerlink" href="#newl1_getkey" title="Link to this section">¶</a></h3>
 <p>Reads the on-chain state of a delegated key in the <code>AccountKeychain</code> precompile, the key registry behind the native <code>0x76</code> <a href="../../transaction-types/">account-abstraction transaction</a>.</p>
 <p><strong>Parameters</strong></p>
@@ -3784,7 +3784,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 02:19:56 UTC">December 18, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 05:25:10 UTC">December 18, 2026</span>
   </span>
 
     
