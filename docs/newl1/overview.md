@@ -12,6 +12,7 @@ Execution runs off the consensus critical path, so ordering never waits on it. S
 
 - **Customize block space.** An application can request its own routes, minimum gas share and access scope. Scope-aware parallel execution is a future direction for scaling across many application lanes. [Multi-Lane](./core-concepts/multi-lane.md)
 - **Trade under auditable ordering rules.** Direct submission to an authenticated TEE avoids global mempool propagation. Searchers see signed SubBlocks and can submit bundles while the block is being built. Future lane-specific ordering policies belong at this builder layer. [MEV and the TEE Gateway](./core-concepts/mev.md)
+- **Sign with a post-quantum key.** Add an ML-DSA-44 or SLH-DSA-SHA2-128s key to an existing secp256k1 account. Both keys can spend from the same address. [Post-Quantum Accounts](./core-concepts/post-quantum-accounts.md)
 - **Pay privately and call public contracts.** Shielded notes hide ownership, asset and amount in private transfers. Hybrid post-quantum encryption protects note delivery, zero-knowledge proofs authorize spending, and AtomicCall lets a user access an approved EVM contract from the pool. [Privacy](./core-concepts/privacy.md)
 
 ## Where New L1 Fits

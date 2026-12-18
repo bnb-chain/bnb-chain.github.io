@@ -36,6 +36,7 @@ None of these are required to run a standard EVM app. They are additive, and the
 | [Transaction pre-confirmation](../core-concepts/tx-preconfirmation.md) | An optional signed Gateway stream shows the candidate order before a validator seals the block. |
 | [MEV and the TEE Gateway](../core-concepts/mev.md) | Private submission, bundle simulation, and delegated block ordering. |
 | [Native account abstraction](../core-concepts/account-abstraction.md) | The `0x76` transaction envelope: atomic call batches, session and admin keys, passkey (WebAuthn/P256) signing, and gas sponsorship, with no bundler and no EntryPoint contract. |
+| [Post-quantum accounts](../core-concepts/post-quantum-accounts.md) | Register a second root on a secp256k1 account and sign `0x76` transactions with either root. [Try the CLI example](./examples.md#sign-a-transaction-with-a-post-quantum-key). |
 | [Multi-Lane](../core-concepts/multi-lane.md) | Governance-configured reserved gas quota per traffic class, so latency-sensitive flows aren't crowded out by unrelated load. |
 | [Shielded pool](../core-concepts/privacy.md) | Shield native BNB or admitted BEP-20 tokens, transfer notes privately, or access an approved EVM contract through AtomicCall. Native privacy envelopes support ordinary node RPC and private Gateway delivery. |
 | [BLS fast finality](../core-concepts/consensus.md) | Fast finality for transaction ordering. The execution result becomes final only after a later block records it and that block also finalizes. |

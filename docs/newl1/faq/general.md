@@ -30,6 +30,10 @@ BNB is the native asset; there is no separate native economic token. The devnet 
 
 Native fee sponsorship lets another account pay the network fee. A sponsor may separately offer token repayment where supported, while network gas remains denominated in BNB. This does not make stablecoins a native gas asset. See [Fee Sponsorship](../core-concepts/account-abstraction.md#fee-sponsorship) for supported transactions and conditions.
 
+### Does adding a post-quantum key make my account quantum-safe?
+
+No. In v0.1.3, the original secp256k1 key can still spend funds. It cannot replace the registered post-quantum root or revoke its delegates. See [Post-Quantum Accounts](../core-concepts/post-quantum-accounts.md) for signing and [Privacy](../core-concepts/privacy.md#post-quantum-design-and-its-limits) for shielded note encryption.
+
 ### Is private order flow the same as private on-chain transactions?
 
 A [TEE Gateway](../core-concepts/mev.md) protects unpublished flow when clients submit directly over authenticated TLS. Once streamed, those transactions are public. The [shielded pool](../core-concepts/privacy.md#security-assumptions) uses proofs to protect note ownership on chain. Deposits, public payouts, and network fees remain observable.

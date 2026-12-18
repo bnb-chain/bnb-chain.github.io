@@ -130,7 +130,11 @@ Use `eth_subscribe` with `"newHeads"` for executed blocks or `"newPendingTransac
 
 ### newl1_estimateGas
 
-Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. Use the returned `gasLimit` when signing. For native V1 use the [privacy request](#privacy-api). Standard transactions use `eth_estimateGas`. A signed raw envelope returns `-32602`.
+Pass an unsigned AA declaration and an optional block tag. Supply the account, signature type, calls and fee caps, plus the delegated key or sponsor details when applicable. The response encodes `gasLimit` as a hex quantity. [Convert it to decimal](../examples.md#send-one-wei) before passing it to `newl1-cli` with `--gas-limit`. For native V1 use the [privacy request](#privacy-api). Standard transactions use `eth_estimateGas`. A signed raw envelope returns `-32602`.
+
+For a [post-quantum signature](../../core-concepts/post-quantum-accounts.md#gas) in v0.1.3, set `sigType` to `"ml-dsa-44"` or `"slh-dsa-sha2-128s"`. Include `keyId` for a delegate and omit it for a PQ root.
+
+The upgrade itself uses `"secp256k1"`. In v0.1.3, simulation uses nonce `0` and can reject upgrade proofs signed for a nonzero nonce. Use the [CLI default gas limit for upgrades](../../core-concepts/post-quantum-accounts.md#gas).
 
 ### newl1_getKey
 
@@ -157,8 +161,8 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
 
 ```jsonc
 {
-  "sigType": "0x0",                 // 0x0 secp256k1, 0x1 P256, 0x2 WebAuthn
-  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized
+  "sigType": "0x0",
+  "expiry": "0xffffffffffffffff",   // max uint64 = no expiry; 0x0 = never authorized or revoked
   "isRevoked": false,
   "isAdmin": false,
   "scoped": true,
@@ -167,6 +171,10 @@ curl -X POST "$RPC" -H "Content-Type: application/json" \
   "spent": "0x…"
 }
 ```
+
+Check `isRevoked` and `expiry` before interpreting `sigType`. Revoked and never-authorized keys both return `0x0` for `expiry` and `sigType`, even if the revoked key used a PQ algorithm. Only revoked keys set `isRevoked` to `true`.
+
+For a registered key with nonzero `expiry`, the `sigType` values are `0x0` (secp256k1), `0x1` (P256), `0x2` (WebAuthn), `0x5` (ML-DSA-44), and `0x7` (SLH-DSA-SHA2-128s). To identify a revoked PQ delegate's original algorithm, call [`getPqKeyCommitment(account, keyId)`](../../core-concepts/post-quantum-accounts.md#read-key-state). Revocation preserves the algorithm and commitment.
 
 This simulates `AccountKeychain.getKey` against executed state, so it accepts the same block locators as `eth_call`.
 

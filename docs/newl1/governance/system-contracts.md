@@ -21,8 +21,8 @@ New L1 predeploys a set of system contracts at genesis, at fixed addresses, cove
 | `Timelock` | `0x0000000000000000000000000000000000002006` | Enforces the mandatory delay between a passed vote and execution. |
 | `LaneRegistry` | `0x0000000000000000000000000000000000003000` | [Multi-Lane](../core-concepts/multi-lane.md) quotas and address routing. |
 | `TEERegistry` | `0x0000000000000000000000000000000000003001` | [MEV](../core-concepts/mev.md) builder, release, and Gateway key eligibility by epoch. |
-| `AccountKeychain` (precompile) | `0x0000000000000000000000000000000000004000` | [Account abstraction](../core-concepts/account-abstraction.md) key registry for authorizing, revoking, and reading delegated keys. |
-| `SignatureVerifier` (precompile) | `0x0000000000000000000000000000000000004001` | Verifies AA signatures (secp256k1 / P256 / WebAuthn) on behalf of the AA pipeline. |
+| `AccountKeychain` (precompile) | `0x0000000000000000000000000000000000004000` | [Account abstraction](../core-concepts/account-abstraction.md) key registry for managing delegated keys and [registering a post-quantum root](../core-concepts/post-quantum-accounts.md#register-a-root). |
+| `SignatureVerifier` (precompile) | `0x0000000000000000000000000000000000004001` | Verifies classical AA signatures (secp256k1 / P256 / WebAuthn). Nodes verify PQ transaction signatures separately during block import. |
 | `PrivacyPool` | `0x0000000000000000000000000000000000005000` | [Privacy](../core-concepts/privacy.md) custody, note tree, program registry, and settlement. The pool calls the verifier registered for each program. |
 
 ## Notes

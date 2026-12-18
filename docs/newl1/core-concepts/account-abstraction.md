@@ -12,6 +12,7 @@ There is nothing to deploy or opt into. There is no bundler, no EntryPoint contr
 
 - **Atomic batches.** 1–64 user calls in one transaction, one outer signature, one nonce, and one receipt. Either all user-call effects persist or none do.
 - **Passkey signing.** P256 and WebAuthn let an account use an authenticator-bound key without exporting the private key. Standard secp256k1 signatures remain supported.
+- **[Post-quantum signing](./post-quantum-accounts.md).** A secp256k1 account can add a second root for `0x76` transactions while keeping its original key active.
 - **Delegated keys.** Authorize additional keys with a call scope, a spend limit, and an expiry: session keys for a game, a bot, or a team member.
 - **Gas sponsorship.** Another account can pay, so a brand-new unfunded account can make its first transaction.
 
@@ -44,8 +45,9 @@ A straightforward gas-only workflow is:
 1. Fill in the body. If the transaction is sponsored, decide that before computing the account hash.
 2. Sponsored only: the fee payer signs the fee-payer hash and the client attaches the signature.
 3. The account signs:
-    - a root key signs the account signing hash directly, and the account is recovered or derived from the signature;
-    - a delegated key signs `keccak256(0x04 || signing_hash || account)` instead, and the result is wrapped together with that account address. This prevents replay against another account on which the same key is authorized.
+    - A classical root signs the account signing hash directly. Its signature identifies the account.
+    - A classical delegated key signs `keccak256(0x04 || signing_hash || account)` instead, and the result is wrapped together with that account address. This prevents replay against another account on which the same key is authorized.
+    - A post-quantum root or delegate signs the [PQ transaction message](./post-quantum-accounts.md#sign-a-transaction).
 4. Encode with type `0x76` and submit.
 
 Chronological order is not a consensus field. A token-fee workflow may instead compute the account hash with the sponsored-presence placeholder, obtain the account signature, and let the sponsor simulate, quote, and sign last. Changing whether the fee payer is present after the account signs invalidates the account signature.
@@ -100,8 +102,10 @@ Transfer events are emitted by the token contract; the protocol does not synthes
 | secp256k1 | Ordinary account key | The usual address, recovered from the signature |
 | P256 (secp256r1) | Passkey or secure-enclave key | Derived from the public key carried by the signature |
 | WebAuthn | Browser or device passkey | Same derivation as P256; the signature is a WebAuthn assertion |
+| ML-DSA-44 | Post-quantum root or delegate | The hash of the carried public key matches its registered commitment |
+| SLH-DSA-SHA2-128s | Post-quantum root or delegate | The carried public key matches its registered commitment |
 
-Any of the three can be a root key or a delegated key. P256 and WebAuthn signatures do not carry a recovery id, so the public key travels inside the signature.
+All five schemes support root and delegated keys. The two PQ schemes require [registration](./post-quantum-accounts.md#register-a-root) before use. P256 and WebAuthn signatures do not carry a recovery id, so the public key travels inside the signature.
 
 !!! warning "Client-side rules that are consensus-enforced"
     Every node re-verifies these. A client that deviates receives a rejection or produces a transaction that cannot be imported.
@@ -118,17 +122,17 @@ Every AA transaction acts for exactly one account. Root, admin, and access are a
 
 | Authority | What it can do | Restrictions |
 |---|---|---|
-| Root key | The account's own key, and its address is the account. Deploys contracts and manages keys unconditionally. Cannot be revoked. | None |
+| Root key | Controls the account, deploys contracts, and manages keys. Cannot be revoked. | Only the secp256k1 root can register a PQ root |
 | Admin key | Authorizes and revokes other delegated keys, including other admin keys. Cannot deploy contracts. Revocable. | Must be unrestricted: no scope, limit, or expiry |
 | Access key | Ordinary delegated key, typically a session key. Cannot manage keys. Revocable. | Bound by its scope, spend limit, and expiry |
 
-No delegated key can revoke root, so root always retains control. But an admin key can revoke every other delegated key, so a compromised one can lock an account out of its session keys. Issue them accordingly.
+No delegated key can revoke a root. A classical root or admin can manage only classical delegates. A PQ root or admin can add PQ delegates and revoke delegates of either kind. See [Delegate Access](./post-quantum-accounts.md#delegate-access).
 
 Keys are managed through the `AccountKeychain` precompile at `0x0000000000000000000000000000000000004000`, with a companion `SignatureVerifier` at `0x0000000000000000000000000000000000004001`.
 
 ### Authorizing a Key
 
-Two paths are available:
+For a PQ delegate, call `authorizePqKey` and wait for the registration to be committed. Classical delegates have two authorization paths.
 
 | Path | How | Max scopes |
 |---|---|---|
@@ -145,7 +149,7 @@ Either path allows at most 64 selectors per scope. Prefer inline authorize-and-u
 
 **Spend limit.** A cap on native outflow, counting the value moved by successful calls plus, when self-paying, `gas_limit × effective_gas_price`. Size the limit to cover the fee, not just the transfer. A zero period is a lifetime bucket; a non-zero period creates fixed-duration buckets anchored at authorization time. Sponsored gas never counts against the key.
 
-**Revocation is permanent.** A revoked identifier can never be authorized again on that account. An identifier also cannot be re-authorized while its slot is occupied, including one that has expired but not been revoked; rotate to a fresh identifier.
+**Revocation is permanent within each authorization domain.** Use a fresh identifier when a delegate expires or is revoked. A first PQ registration can replace a classical record at the derived ID, but no registration can replace an existing PQ record.
 
 ### Reading Key State
 
@@ -159,6 +163,8 @@ Call [`newl1_getKey`](../developers/api/rpc-api-list.md#newl1_getkey) for a key'
     **Over-estimating is not insurance, it is spend.** Size the limit tightly with `newl1_estimateGas`, which prices the declared transaction against the selected state. `eth_call` simulates the call result and `eth_estimateGas` estimates actual execution usage with the prepaid charge-by-limit behavior disabled.
 
 An AA pays normal EVM gas for its calls plus a surcharge for the machinery it uses: about 5,000 for a P256 signature, 5,000 plus a per-byte cost for a WebAuthn assertion, 3,000 for a delegated-key check, and about 27,000 for an inline key authorization. A spend limit and a large scope cost more because the keychain precompile writes additional storage.
+
+For a PQ root or delegate, use the [surcharge for its algorithm](./post-quantum-accounts.md#gas). It already includes the key check.
 
 The declared limit must clear the intrinsic cost, AA surcharge, and EIP-7623 calldata floor, or the transaction is rejected at submission. No user transaction may declare more than 16,777,216 gas.
 
@@ -205,7 +211,7 @@ There are two terminal on-chain outcomes to plan for.
 
 - **The account remains the execution identity.** `tx.origin` and each top-level user call's `msg.sender` are the account, not the delegated key or sponsor.
 - **Receipts, logs, and block headers retain their standard shapes.** Transaction entries are tagged with type `0x76`; an indexer that decodes transaction bodies must add the `0x76` schema and its batch of calls. Receipt/log indexers can reuse the standard formats, but must retain surviving token fee payment logs even when the receipt reports failure. See [Receipts and Logs](#receipts-and-logs).
-- **A contract can see which key is acting.** The keychain precompile reports the key identifier that signed the current AA, where zero means root, and the account it acts for. The `SignatureVerifier` precompile can also verify a P256/WebAuthn signature or a keychain-wrapped signature from an active key.
+- **A contract can see which key is acting.** The keychain precompile reports the key identifier that signed the current AA, where zero means root, and the account it acts for. The `SignatureVerifier` precompile can also verify a P256/WebAuthn signature or a classical keychain-wrapped signature from an active key.
 
 ## Contract Creation
 
