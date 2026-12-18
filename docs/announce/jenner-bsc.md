@@ -5,15 +5,20 @@
 </div>
 
 ## Upgrade Timeline
-The Jenner upgrade is scheduled at:
+The Jenner upgrade happened at:
 
 - Testnet: October 29, 2026, at 02:30 UTC.
 - Mainnet: December 8, 2026, at 02:30 UTC.
 
-## Upgrade BSC Node Before Hardfork
-The hard fork release for the Jenner upgrade has not been published yet; the release version and the exact fork times are still to be announced. All BSC nodes (both Testnet and Mainnet) **must upgrade to the hard fork release before the hard fork time**. Please follow the release notes for the specific version and timing once available.
+## Version requirements for the Jenner hard fork
+[v1.8.2](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2) is the hard fork release for BSC Mainnet; the HF name is Jenner. Reth-BSC nodes use [v0.1.4](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4), which sets the same activation time. All BSC Mainnet nodes **must run v1.8.2 or later (or Reth-BSC v0.1.4 or later)**: Jenner activated on Mainnet on December 8, 2026, at 02:30 UTC.
 
-There are 3 BEPs in Jenner:
+Recommended versions now:
+
+- BSC: [v1.8.2-hotfix](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), recommended especially for public P2P nodes (fixes a BlobPool deadlock that could stall block sync).
+- Reth-BSC: [v1.0.0](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0).
+
+There are 3 BEPs in Jenner, as listed in [BEP-718: Hardfork Meta-Jenner](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-718.md):
 
 - [BEP-702](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-702.md): Compliant Asset Standard on BNB Smart Chain
 - [BEP-703](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-703.md): Payment Lane on BNB Smart Chain
@@ -35,4 +40,4 @@ New flag introduced in this release (no hard fork required, related to the BEP-6
 
 - `--mev.grpc.disable`: disables the BEP-675 BidBlock gRPC service (`BidBlockService`). The gRPC transport is enabled by default when MEV is on; set this flag to opt out. The service port defaults to `8552` (configurable via `[Miner.Mev] GRPCPort` in config.toml).
 
-No flags or configuration fields are removed in this release. Once the hard fork release is published, a simple binary replacement is sufficient to upgrade; any further notices will be listed in the release notes.
+No flags or configuration fields are removed in this release. If you are upgrading from v1.7.x or v1.8.0-alpha, first review the [v1.8.0-alpha](https://github.com/bnb-chain/bsc/releases/tag/v1.8.0-alpha) and [v1.8.1](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) upgrade notes for removed configuration fields, RPC changes and MEV gRPC settings. Otherwise a simple binary replacement is sufficient to upgrade; see the [v1.8.2 release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2) for details.

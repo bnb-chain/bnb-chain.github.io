@@ -61,6 +61,14 @@ nav:
   - Home: index.md
   - Announcements:
     - Announcements: ./announce/index.md
+    # >>> SuperIntern announcements nav (generated — edits are overwritten) >>>
+    - "Roadmap & Releases": "./announce/roadmap.md"
+    - "All announcements": "./announce/all-announcements.md"
+    - "Reth-BSC v1.0.0": "./announce/reth-bsc-v100.md"
+    - "BSC v1.8.2-hotfix": "./announce/bsc-v182-hotfix.md"
+    - "Reth-BSC v0.1.4-hotfix": "./announce/reth-bsc-v014-hotfix.md"
+    - "opBNB v0.5.6": "./announce/opbnb-v056.md"
+    # <<< SuperIntern announcements nav <<<
     - Upcoming:
       - Hooke Hardfork(BSC): ./announce/hooke-bsc.md
       - Token Recovery Tool Sunset — Phase 3 (Self-Service): ./announce/token-recovery-sunset-phase3.md
@@ -752,6 +760,7 @@ extra_javascript:
   - assets/js/mathjax.js
   - assets/js/custom.js
   - assets/js/footer-menu-v2.js
+  - javascripts/superintern-roadmap.js
 
 extra:
   generator: false
