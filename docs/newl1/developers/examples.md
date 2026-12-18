@@ -77,14 +77,14 @@ Estimation runs with charge-by-limit disabled, so it measures real usage. [Detai
 
 ## Sign a Transaction with a Post-Quantum Key
 
-Use `newl1-cli` v0.1.3 with a matching devnet node. Use the `rpc` helper above and set `RPC`, `FROM`, and `TO`. The commands check the [devnet chain ID](../get-started/network-info.md) (1105). Use a fresh development account with enough devnet BNB for gas. `FROM` must be the address of the secp256k1 key in `./root.hex`. This example does not use `SK`.
+Use a `newl1-cli` build compatible with your devnet node. Set `RPC`, `FROM`, and `TO` and define the `rpc` helper shown above. The commands check the [devnet chain ID](../get-started/network-info.md) (1105). Use a fresh development account with enough devnet BNB for gas. `FROM` must be the address of the secp256k1 key in `./root.hex`. This example does not use `SK`.
 
 !!! warning "Back up both keys"
     [Registering a PQ root](../core-concepts/post-quantum-accounts.md#register-a-root) is a one-time operation. The original key can still spend funds and cannot replace a lost PQ root. Keep both files private. The generated JSON contains an unencrypted secret seed.
 
 ### Register the PQ Root
 
-Start with an existing `root.hex` file containing the 32-byte private key in hex, optionally prefixed with `0x`. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave `--gas-limit` unset for this step because of the [nonce restriction on upgrade estimates in v0.1.3](../core-concepts/post-quantum-accounts.md#gas).
+Start with an existing `root.hex` file containing the 32-byte private key in hex, optionally prefixed with `0x`. On Unix, only the owner may have access. Generate the PQ key once and submit the upgrade with the classical key. Leave `--gas-limit` unset for this step because of the [nonce restriction on upgrade estimates](../core-concepts/post-quantum-accounts.md#gas).
 
 ```bash
 chmod 600 ./root.hex
@@ -125,7 +125,7 @@ Use the original account address for `--account`. `pq sign` submits the transact
 
 ### Try a Delegate
 
-The following example gives a test key ten minutes of access. The v0.1.3 CLI grant has no call scope or spending limit. Use [`authorizePqKey`](../core-concepts/post-quantum-accounts.md#delegate-access) directly if you need those restrictions.
+This example grants a test key ten minutes of access with no call scope or spending limit. Use [`authorizePqKey`](../core-concepts/post-quantum-accounts.md#delegate-access) directly if you need those restrictions.
 
 ```bash
 newl1-cli pq keygen --algorithm slh-dsa-sha2-128s --out ./pq-delegate.json

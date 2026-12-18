@@ -4,10 +4,10 @@ title: Post-Quantum Accounts - New L1
 
 # Post-Quantum Accounts
 
-New L1 v0.1.3 supports post-quantum cryptography (PQC) for account signatures. If you have a secp256k1 account, you can register a second root key and use it to sign [account-abstraction transactions](./account-abstraction.md) (`0x76`). The account keeps its address, balance, and nonce. Each transaction needs only one account signature. The two roots can sign independently.
+New L1 supports post-quantum cryptography (PQC) for account signatures. If you have a secp256k1 account, you can register a second root key and use it to sign [account-abstraction transactions](./account-abstraction.md) (`0x76`). The account keeps its address, balance, and nonce. Each transaction needs only one account signature. The two roots can sign independently.
 
-!!! warning "Stage 1 keeps both roots active"
-    Anyone with the secp256k1 private key can still spend the account's funds. Registering a post-quantum (PQ) root protects control of the PQ keys, but it does not make the whole account quantum-safe. You cannot disable classical signing, create a PQ-only account, or rotate the PQ root in v0.1.3.
+!!! warning "Both roots remain active"
+    Anyone with the secp256k1 private key can still spend the account's funds. Registering a post-quantum (PQ) root protects control of the PQ keys, but it does not make the whole account quantum-safe. You cannot disable classical signing, create a PQ-only account, or rotate the PQ root.
 
 To try it with a development account, follow [Sign a Transaction with a Post-Quantum Key](../developers/examples.md#sign-a-transaction-with-a-post-quantum-key). For the separate use of post-quantum encryption to deliver shielded notes, see [Privacy](./privacy.md#post-quantum-design-and-its-limits).
 
@@ -98,7 +98,7 @@ The signing surcharge includes the key check, signature verification, and the ca
 
 The upgrade uses a classical outer signature and pays for proof verification in the call. Do not add the PQ signing surcharge to it. Both columns exclude transaction intrinsic gas and calldata. A PQ-signed `authorizePqKey` call costs another 45,000 gas before optional scope and spending-limit storage.
 
-!!! warning "Upgrade gas estimation in v0.1.3"
-    Use the default gas limit for `newl1-cli pq upgrade` (1,237,000 for ML-DSA-44 or 2,811,000 for SLH-DSA-SHA2-128s). The upgrade proof binds to the transaction nonce, but `newl1_estimateGas` simulates the upgrade with nonce `0`. If the actual nonce is nonzero, simulation can reject a valid proof. Keep the actual nonce when signing the upgrade.
+!!! warning "Use the CLI default gas limit for upgrades"
+    `newl1-cli pq upgrade` defaults to 1,237,000 gas for ML-DSA-44 and 2,811,000 gas for SLH-DSA-SHA2-128s. The upgrade proof binds to the transaction nonce, but `newl1_estimateGas` simulates the upgrade with nonce `0`. If the actual nonce is nonzero, simulation can reject a valid proof. Keep the actual nonce when signing the upgrade.
 
 For transactions signed by a registered PQ root or delegate, use [`newl1_estimateGas`](../developers/api/rpc-api-list.md#newl1_estimategas). New L1 [charges the declared gas limit](../get-started/migrate-from-bsc.md#you-pay-for-your-declared-gas-limit), including any unused margin.
