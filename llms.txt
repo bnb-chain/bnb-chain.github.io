@@ -314,3 +314,5 @@
 - [New L1 Devnet-3: check the updated BSC Testnet bridge address - BSC FAQs](https://docs.bnbchain.org/faq/new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address/): New L1 Devnet-3: check the updated BSC Testnet bridge address - BSC FAQs
 
 - [What is the BSC post-quantum roadmap and how should developers prepare? - BSC FAQs](https://docs.bnbchain.org/faq/what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare/): What is the BSC post-quantum roadmap and how should developers prepare? - BSC FAQs
+
+- [When will the CAS20 token standard be enabled on BSC Mainnet? - BSC FAQs](https://docs.bnbchain.org/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet/): Dated CAS20 configuration status and how to confirm current availability.
