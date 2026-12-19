@@ -27,10 +27,13 @@ title: Network Information - New L1
 | Consensus | enhanced Parlia (turn rotation + BLS fast finality) |
 | Block interval | 200 ms |
 | Turn length (blocks per validator, per rotation) | 16 |
-| EVM | Osaka from genesis on fresh devnets. Check older deployments with `eth_config`. |
+| EVM | Ethereum's Osaka rules from block 0 on fresh devnets. Check older deployments with `eth_config` ([differences](./migrate-from-bsc.md#contracts)) |
 | Base fee | Pinned to `0` (BEP-222), so the priority fee is the entire price |
 | Fee model | Charged on the declared gas limit, not gas used ([details](./migrate-from-bsc.md#you-pay-for-your-declared-gas-limit)) |
+| Gas prices | Osaka's for every opcode and Ethereum precompile except three ([Gas Prices That Differ from Ethereum and BSC](./migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc)) |
 | Per-transaction gas cap | 16,777,216 (BEP-652 / EIP-7825) |
+| Max signed transaction size | 131,072 bytes (128 KiB) |
+| Max contract code size | 65,536 bytes deployed, 131,072 bytes initcode |
 | Block gas limit | 600,000,000 (devnet genesis) |
 
 ## Endpoints
