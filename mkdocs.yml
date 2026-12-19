@@ -68,6 +68,7 @@ nav:
     - "BSC v1.8.2-hotfix": "./announce/bsc-v182-hotfix.md"
     - "Reth-BSC v0.1.4-hotfix": "./announce/reth-bsc-v014-hotfix.md"
     - "opBNB v0.5.6": "./announce/opbnb-v056.md"
+    - "BSC Chapel Testnet Hooke Hard Fork (v1.8.3)": "./announce/bsc-chapel-testnet-hooke-hard-fork-v183.md"
     # <<< SuperIntern announcements nav <<<
     - Upcoming:
       - Hooke Hardfork(BSC): ./announce/hooke-bsc.md
