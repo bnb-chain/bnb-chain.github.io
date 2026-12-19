@@ -328,6 +328,11 @@ nav:
       - Roadmap:
           - Roadmap: ./bnb-greenfield/roadmap/roadmap.md
           - Feature Lists: ./bnb-greenfield/roadmap/features.md
+  - Post-Quantum:
+      - Phase 0:
+          - Overview: ./post-quantum/phase-0/overview.md
+          - Integration: ./post-quantum/phase-0/integration.md
+      - PQC Wallet Demo: ./post-quantum/pqc-wallet-demo.md
   - Developer Kit:
       - Overview: ./developer-kit/index.md
       - BNB Agent Studio:
@@ -423,6 +428,8 @@ plugins:
       fallback_to_build_date: true
   - redirects:
       redirect_maps:
+        'post-quantum/index.md': 'post-quantum/phase-0/overview.md'
+        'post-quantum/phase-0/index.md': 'post-quantum/phase-0/overview.md'
         'newl1/developers/json_rpc/json-rpc-endpoint.md': 'newl1/developers/api/endpoint.md'
         'newl1/developers/json_rpc/newl1-api-list.md': 'newl1/developers/api/rpc-api-list.md'
         'docs.md': 'bnb-smart-chain/index.md'
