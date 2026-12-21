@@ -978,7 +978,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -1011,6 +1011,10 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/</loc>
          <lastmod>2026-10-28</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/</loc>
@@ -1066,7 +1070,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/</loc>
@@ -1085,6 +1089,10 @@
          <lastmod>2026-11-23</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/which-reth-bsc-version-should-node-operators-use/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
@@ -1094,7 +1102,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
