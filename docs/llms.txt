@@ -322,3 +322,8 @@
 - [What is the BSC post-quantum roadmap and how should developers prepare? - BSC FAQs](https://docs.bnbchain.org/faq/what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare/): What is the BSC post-quantum roadmap and how should developers prepare? - BSC FAQs
 
 - [When will the CAS20 token standard be enabled on BSC Mainnet? - BSC FAQs](https://docs.bnbchain.org/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet/): Dated CAS20 configuration status and how to confirm current availability.
+
+
+- [How should builders check MEV payment lane errors and configure registry-based admission?](https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/): Engineering-confirmed error reporting and registry admission guidance.
+
+- [Where does the BNB reserve for Quiet Mode come from and how are council signers chosen?](https://docs.bnbchain.org/faq/where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers/): Dated BEP-745 proposal funding and governance appointment process.
