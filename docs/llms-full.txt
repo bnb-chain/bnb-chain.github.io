@@ -2353,7 +2353,7 @@ The current proposal specifies a fixed five-signer Guardian Council wallet with 
 
 
 ## How should builders check MEV payment lane errors and configure registry-based admission?
-> Source: https://docs.bnbchain.org/faq/mev-payment-lane-rules-and-bsc-testnet-builderregistry-address-for-hooke-upgrade/
+> Source: https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/
 
 ### MEV payment lane errors
 In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check.
