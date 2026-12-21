@@ -32,3 +32,5 @@ title: "BSC FAQs"
 - [New L1 Devnet-3: check the updated BSC Testnet bridge address](../new-l1-devnet-3-check-the-updated-bsc-testnet-bridge-address.md)
 - [What is the BSC post-quantum roadmap and how should developers prepare?](../what-is-the-bsc-post-quantum-roadmap-and-how-should-developers-prepare.md)
 - [When will the CAS20 token standard be enabled on BSC Mainnet?](../when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md)
+- [How should builders check MEV payment lane errors and configure registry-based admission?](../how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a.md)
+- [Where does the BNB reserve for Quiet Mode come from and how are council signers chosen?](../where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers.md)
