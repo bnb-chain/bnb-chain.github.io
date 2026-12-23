@@ -108,6 +108,14 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 ## BSC-Reth
 
 <ol class="si-timeline" markdown="1">
+<li class="si-tl" markdown="1">
+<div class="si-tl__date"><span>Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.0.1</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1)</div>
+</div>
+</li>
 <li class="si-tl si-tl--current" markdown="1">
 <div class="si-tl__date"><span>Released</span><time datetime="2026-12-09T09:21:50+00:00">9 Dec 2026</time><span>09:21 UTC</span></div>
 <div class="si-tl__dot"></div>
@@ -146,6 +154,14 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 ## BSC (geth)
 
 <ol class="si-timeline" markdown="1">
+<li class="si-tl" markdown="1">
+<div class="si-tl__date"><span>Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.8.3</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</div>
+</div>
+</li>
 <li class="si-tl si-tl--superseded" markdown="1">
 <div class="si-tl__date"><span>Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
 <div class="si-tl__dot"></div>
