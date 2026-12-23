@@ -40,10 +40,10 @@ For one transaction, `gasUsed` should not exceed its declared limit. If it looks
 
 ## Contracts
 
-Bytecode runs as-is. Fresh devnets run Ethereum's Osaka EVM rules from block 0. Check the target deployment with `eth_config`. These differences matter most when you deploy:
+Bytecode runs as-is unless it passes a fixed gas amount to a repriced precompile. Fresh devnets run Ethereum's Osaka EVM rules from block 0. Check the target deployment with `eth_config`. These differences matter most when you deploy:
 
 - **Contracts can be larger.** Deployed code may be up to 65,536 bytes and initcode up to 131,072 bytes, instead of Osaka's 24,576 and 49,152. A signed transaction is capped at 131,072 bytes, so a top-level create can't carry the full initcode limit. `CREATE` and `CREATE2` from a contract can.
-- **Three precompiles cost more.** ecAdd, ecPairing, and point evaluation are priced above Ethereum ([Gas Prices That Differ from Ethereum and BSC](#gas-prices-that-differ-from-ethereum-and-bsc)).
+- **Three precompiles cost more than on Ethereum.** They are ecAdd, ecPairing, and point evaluation, and BSC's `0x66` also costs more than on BSC. A contract that passes one of them a fixed gas amount can fail ([Gas Prices That Differ from Ethereum and BSC](#gas-prices-that-differ-from-ethereum-and-bsc)).
 - **New L1 adds its own precompiles**, including a millisecond clock at `0x70`.
 
 [System Contracts](../governance/system-contracts.md#precompiles) lists every precompile and what it does. The list below covers `block.prevrandao` and timestamps. Storage refunds are never paid ([Gas](../developers/foundry.md#gas)), and the EIP-4788 beacon-roots contract isn't deployed ([EVM Differences](../developers/foundry.md#evm-differences)).
@@ -68,17 +68,17 @@ Three Ethereum precompiles cost more on New L1:
 
 Every opcode and every other Ethereum precompile keeps its Osaka price, including `KECCAK256`, ecRecover (`0x01`), ecMul (`0x07`), MODEXP (`0x05`), and the BLS12-381 precompiles (`0x0b` to `0x11`).
 
-!!! warning "A fixed gas amount below New L1's price fails on every call"
-    A contract that passes a fixed gas amount to `0x06`, `0x08`, or `0x0a` gets a failed precompile call every time the amount is below New L1's price. For example, a two-pair ecPairing check funded with Ethereum's 113,000 gas fails, because it costs 149,000 on New L1. If the contract does not check the call's success flag, it does not revert and continues with a wrong result. No gas estimate fixes this, because the amount is in the bytecode, so upgrade the contract or deploy it again with a larger amount. Before launch, search the source for fixed gas amounts passed to these addresses, and to `0x66` for a contract from BSC. Run every path that reaches them against a New L1 node and check the results, not only whether the call reverts, because a test of one path, such as a deposit, can miss a failure on another, such as a withdrawal.
-
-A contract that forwards its remaining gas to these precompiles keeps working and pays the higher price. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
-
 New L1 also has three of BSC's own precompiles, and only `0x66` is priced differently. `0x68` costs the same as on BSC, and so does the BEP-706 timestamp precompile at `0x70` ([price](../governance/system-contracts.md#new-l1-precompiles)):
 
 | Operation | Address | BSC | New L1 |
 |---|---|---|---|
 | BLS signature verification | `0x66` | 1,000 + 3,500 per public key | 120,000 + 6,200 per public key |
 | Double-sign evidence verification | `0x68` | 10,000 + 16 per input byte | Same as BSC: 10,000 + 16 per input byte |
+
+!!! warning "A fixed gas amount below New L1's price fails on every call"
+    A contract that passes a fixed gas amount to `0x06`, `0x08`, or `0x0a`, or to `0x66` for a contract from BSC, gets a failed precompile call every time the amount is below New L1's price. For example, a two-pair ecPairing check funded with Ethereum's 113,000 gas fails, because it costs 149,000 on New L1. If the contract does not check the call's success flag, it does not revert and continues with a wrong result. No gas estimate fixes this, because the amount is in the bytecode. Upgrade or redeploy the contract so that it forwards its remaining gas, or so that it passes a larger amount that covers its largest input, because `0x08` is priced per pair and `0x66` per public key. Before launch, search the source and its dependencies, generated verifier contracts included, for fixed gas amounts passed to these addresses. Then run every path that reaches them on a New L1 node, with `eth_call`, `eth_estimateGas`, or a transaction sent to it, and check the results, not only whether the call reverts, because a test of one path, such as a deposit, can miss a failure on another, such as a withdrawal. A Foundry or anvil fork of a New L1 endpoint does not count, because it executes locally at Ethereum's prices and has no `0x66`, so it passes where the chain fails.
+
+A contract that forwards its remaining gas keeps working only if the transaction, and every outer call, supplies enough gas for New L1's price. That includes the one sixty-fourth of the remaining gas that the EVM holds back on each call, and any gas the contract reserves itself. Such a contract should also check the precompile's success flag. Otherwise a call that runs short fails without reverting, and a gas estimate can settle on a limit at which it does. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
 
 ## Submitting Transactions
 
