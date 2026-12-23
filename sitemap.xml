@@ -978,7 +978,11 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bep-675-mev-bundle-transaction-delay-concern/</loc>
@@ -1027,6 +1031,10 @@
     <url>
          <loc>https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/</loc>
          <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/is-there-a-testnet-version-of-the-propamm-console-available/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/mev-builders-encounter-validator-hostname-not-found-error-when-sending-bids-via/</loc>
@@ -1102,7 +1110,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
