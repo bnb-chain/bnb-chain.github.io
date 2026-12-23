@@ -6,10 +6,13 @@
 
 ## Upgrade Timeline
 
-The Hooke upgrade is scheduled as follows:
+### Chapel Testnet
 
-- Testnet: December 21, 2026, at 06:30 UTC.
-- Mainnet: Targeted for mid to late January 2027. The exact activation time will be announced separately.
+**Passed.** Hooke activated on December 21, 2026, at 06:30 UTC.
+
+### BSC Mainnet
+
+**Upcoming.** Hooke is targeted for mid to late January 2027. The exact activation time will be announced separately.
 
 ## Upgrade BSC Node Before Hardfork
 
