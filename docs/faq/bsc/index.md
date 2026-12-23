@@ -34,3 +34,5 @@ title: "BSC FAQs"
 - [When will the CAS20 token standard be enabled on BSC Mainnet?](../when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md)
 - [How should builders check MEV payment lane errors and configure registry-based admission?](../how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a.md)
 - [Where does the BNB reserve for Quiet Mode come from and how are council signers chosen?](../where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers.md)
+- [Archive node: db/ (MDBX) grew from ~4.3 TiB to ~7-12 TiB soon after v1.0.0 upgrade](../archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade.md)
+- [Is there a testnet version of the propAMM console available?](../is-there-a-testnet-version-of-the-propamm-console-available.md)

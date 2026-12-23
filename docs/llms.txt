@@ -327,3 +327,7 @@
 - [How should builders check MEV payment lane errors and configure registry-based admission?](https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/): Engineering-confirmed error reporting and registry admission guidance.
 
 - [Where does the BNB reserve for Quiet Mode come from and how are council signers chosen?](https://docs.bnbchain.org/faq/where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers/): Dated BEP-745 proposal funding and governance appointment process.
+
+- [Archive node: db/ (MDBX) grew from ~4.3 TiB to ~7-12 TiB soon after v1.0.0 upgrade](https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/): Reported v1.0.0 archive-node MDBX growth, diagnostic guidance and guarded offline compaction.
+
+- [Is there a testnet version of the propAMM console available?](https://docs.bnbchain.org/faq/is-there-a-testnet-version-of-the-propamm-console-available/): Dated relayer availability and testnet or mainnet simulation options.
