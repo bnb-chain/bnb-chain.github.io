@@ -14,6 +14,7 @@ title: "Release & Hardfork Roadmap"
 .si-tl__date { text-align: right; padding-right: 4px; padding-top: 1px; }
 .si-tl__date time { display: block; color: var(--si-text); font-weight: 500; font-size: 14px; }
 .si-tl__date span { display: block; color: var(--si-muted); font-size: 12px; }
+.si-tl__date .si-tl__network { color: var(--si-text); font-weight: 700; }
 .si-tl__dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 4px auto 0; border-radius: 50%; background: var(--doc-bg-1, var(--md-default-bg-color)); border: 3px solid var(--si-muted); box-sizing: border-box; }
 .si-tl--current .si-tl__dot { border-color: var(--si-ok); background: var(--si-ok); }
 .si-tl--upcoming .si-tl__dot { border-color: var(--si-brand); animation: si-pulse 2s infinite; }
@@ -109,7 +110,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 
 <ol class="si-timeline" markdown="1">
 <li class="si-tl" markdown="1">
-<div class="si-tl__date"><span>Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">v1.0.1</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -125,7 +126,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </div>
 </li>
 <li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span>Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">v0.1.4</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -155,7 +156,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 
 <ol class="si-timeline" markdown="1">
 <li class="si-tl" markdown="1">
-<div class="si-tl__date"><span>Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">v1.8.3</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -163,7 +164,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </div>
 </li>
 <li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span>Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">v1.8.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -179,7 +180,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </div>
 </li>
 <li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span>Mainnet activation</span><time datetime="2026-08-25T02:30:00+00:00">25 Aug 2026</time><span>02:30 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-08-25T02:30:00+00:00">25 Aug 2026</time><span>02:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">v1.7.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -221,7 +222,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </div>
 </li>
 <li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span>Mainnet activation</span><time datetime="2026-01-07T03:00:00+00:00">7 Jan 2026</time><span>03:00 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-01-07T03:00:00+00:00">7 Jan 2026</time><span>03:00 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">op-node v0.5.5 / op-geth v0.5.9</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
@@ -229,7 +230,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </div>
 </li>
 <li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span>Mainnet activation</span><time datetime="2025-04-21T03:00:00+00:00">21 Apr 2025</time><span>03:00 UTC</span></div>
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2025-04-21T03:00:00+00:00">21 Apr 2025</time><span>03:00 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">op-node v0.5.3-hotfix / op-geth v0.5.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
