@@ -68,7 +68,10 @@ Three Ethereum precompiles cost more on New L1:
 
 Every opcode and every other Ethereum precompile keeps its Osaka price, including `KECCAK256`, ecRecover (`0x01`), ecMul (`0x07`), MODEXP (`0x05`), and the BLS12-381 precompiles (`0x0b` to `0x11`).
 
-A contract that forwards a fixed gas budget to a repriced precompile needs that budget measured on New L1. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
+!!! warning "A fixed gas amount below New L1's price fails on every call"
+    A contract that passes a fixed gas amount to `0x06`, `0x08`, or `0x0a` gets a failed precompile call every time the amount is below New L1's price. For example, a two-pair ecPairing check funded with Ethereum's 113,000 gas fails, because it costs 149,000 on New L1. If the contract does not check the call's success flag, it does not revert and continues with a wrong result. No gas estimate fixes this, because the amount is in the bytecode, so upgrade the contract or deploy it again with a larger amount. Before launch, search the source for fixed gas amounts passed to these addresses, and to `0x66` for a contract from BSC. Run every path that reaches them against a New L1 node and check the results, not only whether the call reverts, because a test of one path, such as a deposit, can miss a failure on another, such as a withdrawal.
+
+A contract that forwards its remaining gas to these precompiles keeps working and pays the higher price. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
 
 New L1 also has three of BSC's own precompiles, and only `0x66` is priced differently. `0x68` costs the same as on BSC, and so does the BEP-706 timestamp precompile at `0x70` ([price](../governance/system-contracts.md#new-l1-precompiles)):
 
