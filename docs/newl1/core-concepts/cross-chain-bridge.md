@@ -6,7 +6,7 @@ title: Cross-Chain Bridge - New L1
 
 The native bridge moves BNB between BNB Smart Chain (BSC) and New L1 in both directions. It is a lock-and-release bridge: BNB locked in the bridge on one chain is paid out as native BNB from the bridge's reserve on the other. Neither chain mints BNB, and there is no wrapped token, so the total BNB across both chains stays the same.
 
-To bridge BNB or integrate with the bridge, see [Using the Cross-Chain Bridge](../developers/cross-chain-bridge.md).
+To bridge BNB, use [New L1 Bridge](https://newl1bridge.bnbchain.org/deposit). For contract integration, see [Using the Cross-Chain Bridge](../developers/cross-chain-bridge.md).
 
 ## Architecture
 
