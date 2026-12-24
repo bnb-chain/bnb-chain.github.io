@@ -12,7 +12,7 @@
         <meta name="author" content="BNB Chain">
       
       
-        <link rel="canonical" href="https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/">
+        <link rel="canonical" href="https://docs.bnbchain.org/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc/">
       
       
       
@@ -25,7 +25,7 @@
     
     
     
-        <title>How should builders check MEV payment lane errors and configure registry-based admission? - BSC FAQs</title>
+        <title>How should builders and validators configure MEV registry-based admission in BSC Geth? - BSC FAQs</title>
     
 
     
@@ -140,7 +140,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-admission" class="md-skip">
+        <a href="#how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc-geth" class="md-skip">
           Skip to content
         </a>
       
@@ -1261,10 +1261,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-admission" class="md-nav__link">
+  <a href="#how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc-geth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How should builders check MEV payment lane errors and configure registry-based admission?
+        How should builders and validators configure MEV registry-based admission in BSC Geth?
       
     </span>
   </a>
@@ -1283,10 +1283,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#builder-key-registry" class="md-nav__link">
+  <a href="#builder-key-registry-and-release-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Builder Key Registry
+        Builder Key Registry and release scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validator-admission-modes-in-v183" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validator admission modes in v1.8.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#builder-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builder registration
       
     </span>
   </a>
@@ -1318,7 +1340,7 @@
 
 
   
-    <a href="https://github.com/bnb-chain/bnb-chain.github.io/edit/main/docs/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/bnb-chain/bnb-chain.github.io/edit/main/docs/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1326,16 +1348,23 @@
   
 
 
-  <h1>How should builders check MEV payment lane errors and configure registry-based admission? - BSC FAQs</h1>
+  <h1>How should builders and validators configure MEV registry-based admission in BSC Geth? - BSC FAQs</h1>
 
-<div><h3 id="how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-admission">How should builders check MEV payment lane errors and configure registry-based admission?<a class="headerlink" href="#how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-admission" title="Link to this section">¶</a></h3>
+<div><h3 id="how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc-geth">How should builders and validators configure MEV registry-based admission in BSC Geth?<a class="headerlink" href="#how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc-geth" title="Link to this section">¶</a></h3>
 <h3 id="mev-payment-lane-errors">MEV payment lane errors<a class="headerlink" href="#mev-payment-lane-errors" title="Link to this section">¶</a></h3>
-<p>In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through <code>mev_reportIssue</code> and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check.</p>
-<h3 id="builder-key-registry">Builder Key Registry<a class="headerlink" href="#builder-key-registry" title="Link to this section">¶</a></h3>
-<p>The <a href="https://docs.bnbchain.org/announce/hooke-bsc/">Hooke announcement</a> describes registry-based builder admission as a client-level feature that does not require hard fork activation. Do not assume the hard fork timestamp alone activates registry admission.</p>
-<p>Obtain the network, chain ID, deployed proxy address and implementation ABI from the registry administrator, as directed by the <a href="https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md">official usage guide</a>. The source support conversation did not confirm a deployed Chapel address.</p>
-<p>Builders should coordinate registration of all active bid-signing addresses with the administrator before validators switch to registry-based admission. Verify membership using <code>isBuilder(address)</code> on the confirmed proxy. Registration does not guarantee immediate acceptance by downstream validators.</p>
-<p>Validators choosing local registry admission configure <code>ContractAddress</code> under <code>[Eth.Miner.Mev.BuilderRegistry]</code> and verify initial synchronization. Validators delegating admission to a trusted MEV sentry use <code>DelegateAdmissionToSentry = true</code> under <code>[Eth.Miner.Mev]</code> and restrict MEV RPC access to trusted sentries. Sentry operators should follow the corresponding MEV Sentry release instructions.</p>
+<p>In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through <code>mev_reportIssue</code> and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check. Absence of a payment lane error does not establish a builder registration problem.</p>
+<h3 id="builder-key-registry-and-release-scope">Builder Key Registry and release scope<a class="headerlink" href="#builder-key-registry-and-release-scope" title="Link to this section">¶</a></h3>
+<p>The <a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.3">BSC Geth v1.8.3 release</a> targets BSC Chapel testnet (chain ID 97); it does not schedule Mainnet activation. Registry-based builder admission takes effect on client upgrade, independently of hard fork activation. Nodes with MEV disabled require no additional MEV configuration.</p>
+<p>Obtain the network, chain ID, deployed registry proxy address and matching implementation ABI from the registry administrator, as directed by the <a href="https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md">official usage guide</a>. Use the proxy address, not the implementation address. The source support conversations did not confirm a deployed Chapel address.</p>
+<h3 id="validator-admission-modes-in-v183">Validator admission modes in v1.8.3<a class="headerlink" href="#validator-admission-modes-in-v183" title="Link to this section">¶</a></h3>
+<p>Before restarting an MEV-enabled node, configure one of the following modes. Existing <code>Builders</code> entries or <code>SentryURL</code> alone are insufficient; without a registry address or delegated admission, the node fails to start.</p>
+<ul>
+<li><strong>Local registry admission:</strong> Set <code>ContractAddress</code> under <code>[Eth.Miner.Mev.BuilderRegistry]</code> to the confirmed network-specific proxy address. The node begins with an empty registry allowlist and rejects builder bids until the first successful synchronization. It reads <code>getBuilders()</code> from finalized on-chain state; the default refresh interval is 10 minutes. A failed refresh retains the last successfully synchronized allowlist. <code>BuilderRegistry.Enabled</code> is not a field in the v1.8.3 registry configuration.</li>
+<li><strong>Delegated admission:</strong> Set <code>DelegateAdmissionToSentry = true</code> under <code>[Eth.Miner.Mev]</code> only when a trusted MEV sentry enforces the builder allowlist. Restrict access to the node’s MEV JSON-RPC and gRPC endpoints to trusted sentries. This remains a supported mode in v1.8.3; the flag is not obsolete.</li>
+</ul>
+<p>See the <a href="https://docs.bnbchain.org/announce/hooke-bsc/">Hooke announcement</a> for admission guidance. MEV sentry operators should follow the <a href="https://github.com/bnb-chain/bsc-mev-sentry/releases">MEV Sentry release notes</a> for sentry-specific configuration.</p>
+<h3 id="builder-registration">Builder registration<a class="headerlink" href="#builder-registration" title="Link to this section">¶</a></h3>
+<p>Builders should provide their signing addresses, operator name and issue-reporting endpoint URL to the registry administrator. Registry admission applies to both <code>SendBid</code> and <code>SendBidBlock</code>. Builders should coordinate registration of all active bid-signing addresses with the registry administrator before validators switch to registry-based admission. Verify each address using <code>isBuilder(address)</code> on the confirmed proxy. Registration alone does not configure downstream validators or guarantee immediate acceptance.</p>
 <hr>
 <p>Applies to: BSC Chapel Testnet</p></div>
 
@@ -1358,7 +1387,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 12:08:04 UTC">December 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 12:09:50 UTC">December 24, 2026</span>
   </span>
 
     

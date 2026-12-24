@@ -978,7 +978,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/</loc>
@@ -1017,8 +1017,12 @@
          <lastmod>2026-10-28</lastmod>
     </url>
     <url>
-         <loc>https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <loc>https://docs.bnbchain.org/faq/how-should-bsc-validator-operators-investigate-slow-block-imports-and-missed-blo/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.bnbchain.org/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/how-should-builders-investigate-mev-endpoint-timeouts-or-http-403-responses/</loc>
@@ -1110,7 +1114,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
