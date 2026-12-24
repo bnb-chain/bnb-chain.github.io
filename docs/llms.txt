@@ -324,10 +324,12 @@
 - [When will the CAS20 token standard be enabled on BSC Mainnet? - BSC FAQs](https://docs.bnbchain.org/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet/): Dated CAS20 configuration status and how to confirm current availability.
 
 
-- [How should builders check MEV payment lane errors and configure registry-based admission?](https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/): Engineering-confirmed error reporting and registry admission guidance.
+- [How should builders and validators configure MEV registry-based admission in BSC Geth?](https://docs.bnbchain.org/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc/): BSC Geth v1.8.3 local and delegated admission, builder registration and synchronization guidance.
 
 - [Where does the BNB reserve for Quiet Mode come from and how are council signers chosen?](https://docs.bnbchain.org/faq/where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers/): Dated BEP-745 proposal funding and governance appointment process.
 
 - [Archive node: db/ (MDBX) grew from ~4.3 TiB to ~7-12 TiB soon after v1.0.0 upgrade](https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/): Reported v1.0.0 archive-node MDBX growth, diagnostic guidance and guarded offline compaction.
 
 - [Is there a testnet version of the propAMM console available?](https://docs.bnbchain.org/faq/is-there-a-testnet-version-of-the-propamm-console-available/): Dated relayer availability and testnet or mainnet simulation options.
+
+- [How should BSC validator operators investigate slow block imports and missed blocks?](https://docs.bnbchain.org/faq/how-should-bsc-validator-operators-investigate-slow-block-imports-and-missed-blo/): Case-based investigation of slow imports, state-read latency and missed blocks; migration outcome remains provisional.
