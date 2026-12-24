@@ -2352,21 +2352,27 @@ As of December 21, 2026, [BEP-745](https://github.com/bnb-chain/BEPs/pull/745) r
 The current proposal specifies a fixed five-signer Guardian Council wallet with 3-of-5 confirmation. BSC governance appoints or replaces the wallet through an on-chain proposal identifying the wallet address and all five signers. Appointment takes effect when an approved proposal successfully updates the controller. This describes the proposed appointment process; it does not identify an already appointed initial council.
 
 
-## How should builders check MEV payment lane errors and configure registry-based admission?
-> Source: https://docs.bnbchain.org/faq/how-should-builders-check-mev-payment-lane-errors-and-configure-registry-based-a/
+## How should builders and validators configure MEV registry-based admission in BSC Geth?
+> Source: https://docs.bnbchain.org/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc/
 
 ### MEV payment lane errors
-In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check.
+In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check. Absence of a payment lane error does not establish a builder registration problem.
 
-### Builder Key Registry
-The [Hooke announcement](https://docs.bnbchain.org/announce/hooke-bsc/) describes registry-based builder admission as a client-level feature that does not require hard fork activation. Do not assume the hard fork timestamp alone activates registry admission.
+### Builder Key Registry and release scope
+The [BSC Geth v1.8.3 release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3) targets BSC Chapel testnet (chain ID 97); it does not schedule Mainnet activation. Registry-based builder admission takes effect on client upgrade, independently of hard fork activation. Nodes with MEV disabled require no additional MEV configuration.
 
-Obtain the network, chain ID, deployed proxy address and implementation ABI from the registry administrator, as directed by the [official usage guide](https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md). The source support conversation did not confirm a deployed Chapel address.
+Obtain the network, chain ID, deployed registry proxy address and matching implementation ABI from the registry administrator, as directed by the [official usage guide](https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md). Use the proxy address, not the implementation address. The source support conversations did not confirm a deployed Chapel address.
 
-Builders should coordinate registration of all active bid-signing addresses with the administrator before validators switch to registry-based admission. Verify membership using `isBuilder(address)` on the confirmed proxy. Registration does not guarantee immediate acceptance by downstream validators.
+### Validator admission modes in v1.8.3
+Before restarting an MEV-enabled node, configure one of the following modes. Existing `Builders` entries or `SentryURL` alone are insufficient; without a registry address or delegated admission, the node fails to start.
 
-Validators choosing local registry admission configure `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` and verify initial synchronization. Validators delegating admission to a trusted MEV sentry use `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` and restrict MEV RPC access to trusted sentries. Sentry operators should follow the corresponding MEV Sentry release instructions.
+- **Local registry admission:** Set `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` to the confirmed network-specific proxy address. The node begins with an empty registry allowlist and rejects builder bids until the first successful synchronization. It reads `getBuilders()` from finalized on-chain state; the default refresh interval is 10 minutes. A failed refresh retains the last successfully synchronized allowlist. `BuilderRegistry.Enabled` is not a field in the v1.8.3 registry configuration.
+- **Delegated admission:** Set `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` only when a trusted MEV sentry enforces the builder allowlist. Restrict access to the node's MEV JSON-RPC and gRPC endpoints to trusted sentries. This remains a supported mode in v1.8.3; the flag is not obsolete.
 
+See the [Hooke announcement](https://docs.bnbchain.org/announce/hooke-bsc/) for admission guidance. MEV sentry operators should follow the [MEV Sentry release notes](https://github.com/bnb-chain/bsc-mev-sentry/releases) for sentry-specific configuration.
+
+### Builder registration
+Builders should provide their signing addresses, operator name and issue-reporting endpoint URL to the registry administrator. Registry admission applies to both `SendBid` and `SendBidBlock`. Builders should coordinate registration of all active bid-signing addresses with the registry administrator before validators switch to registry-based admission. Verify each address using `isBuilder(address)` on the confirmed proxy. Registration alone does not configure downstream validators or guarantee immediate acceptance.
 
 ## Archive node: db/ (MDBX) grew from ~4.3 TiB to ~7-12 TiB soon after v1.0.0 upgrade
 > Source: https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/
@@ -2412,3 +2418,21 @@ Is there a testnet version of the propAMM console or relayer available for simul
 
 ### Answer
 In the December 2026 support discussion, the team confirmed that a testnet version of the propAMM relayer was not available. You can simulate your integration yourself on testnet; simulation on mainnet is also an option. The absence of a testnet relayer does not mean testing must use mainnet.
+
+## How should BSC validator operators investigate slow block imports and missed blocks?
+> Source: https://docs.bnbchain.org/faq/how-should-bsc-validator-operators-investigate-slow-block-imports-and-missed-blo/
+
+### Problem and observed case
+A running BSC validator can still import blocks too slowly and miss its consensus duties. In a December 2026 support case, the operator reported missed blocks and slashing events. Engineering found individual block imports taking more than four seconds; one log entry showed `elapsed=7.929s` and `mgasps=6.552`. These measurements describe that case, not a universal threshold or proof of a single root cause.
+
+### Investigation
+1. Inspect `Imported new chain segment` log entries around the missed-block or slashing event. Compare import duration and execution throughput (`mgasps`) with normal operation. Engineering noted that import time excludes the time spent waiting for blocks to arrive over P2P.
+2. Check `chain_account_reads` and `chain_storage_reads` for spikes in state-read latency. Benchmark disk performance and compare the node with the [current validator hardware requirements](https://docs.bnbchain.org/bnb-smart-chain/validator/run-val/). The operator in this case was already using local NVMe on bare metal; storage type alone did not establish the cause.
+3. Review the node's `--cache` allocation against available memory. Engineering recommended increasing cache for this case; no single cache value was established as a universal fix.
+4. Investigate peer timeouts and network connectivity separately. Peer timeouts were observed in this case, but they did not explain away the measured block import time.
+
+### Migration and verification
+If measurements show that the existing environment cannot keep up, evaluate a better-performing server and connectivity. Moving to another region alone may not help when disk latency is the bottleneck.
+
+After migration, the operator reported no major stalls so far and expected better stability. This was an initial observation, not confirmation that slashing had permanently stopped. Continue checking block import times, execution throughput, state-read latency, missed blocks and subsequent slashing events after any change.
+
