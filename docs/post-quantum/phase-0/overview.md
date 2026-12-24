@@ -13,7 +13,7 @@ The [Hooke hard fork](../../announce/hooke-bsc.md) introduces two built-in verif
 
 | Network | Hooke activation |
 | --- | --- |
-| BSC Testnet (Chapel) | Scheduled for 21 December 2026 at 06:30 UTC |
+| BSC Testnet (Chapel) | Activated on 21 December 2026 at 06:30 UTC. |
 | BSC Mainnet | The exact activation time is pending. Check the [Hooke announcement](../../announce/hooke-bsc.md) before deploying. |
 
 ## Why two signature schemes?
