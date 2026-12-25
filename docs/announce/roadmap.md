@@ -17,6 +17,7 @@ title: "Release & Hardfork Roadmap"
 .si-tl__date .si-tl__network { color: var(--si-text); font-weight: 700; }
 .si-tl__dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 4px auto 0; border-radius: 50%; background: var(--doc-bg-1, var(--md-default-bg-color)); border: 3px solid var(--si-muted); box-sizing: border-box; }
 .si-tl--current .si-tl__dot { border-color: var(--si-ok); background: var(--si-ok); }
+.si-tl--activated .si-tl__dot { border-color: var(--si-ok); }
 .si-tl--upcoming .si-tl__dot { border-color: var(--si-brand); animation: si-pulse 2s infinite; }
 @keyframes si-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--si-brand) 60%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .md-typeset .si-tl__card { border: 1px solid var(--si-line); border-radius: 10px; background: var(--si-card); padding: 12px 16px; transition: border-color .15s; }
@@ -29,8 +30,9 @@ title: "Release & Hardfork Roadmap"
 .si-badge { display: inline-block; font-size: 11px; line-height: 18px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--si-line); color: var(--si-text-2); white-space: nowrap; }
 .si-badge--mandatory { border-color: color-mix(in srgb, var(--doc-support-warning-2, #FFA260) 70%, transparent); color: var(--doc-support-warning-2, #FFA260); }
 .si-badge--recommended { border-color: color-mix(in srgb, var(--si-info) 70%, transparent); color: var(--si-info); }
+.si-badge--fork { background: color-mix(in srgb, #8B5CF6 16%, transparent); border-color: color-mix(in srgb, #8B5CF6 70%, transparent); color: color-mix(in srgb, #8B5CF6 60%, var(--si-text)); font-weight: 600; }
 .si-badge--upcoming { background: var(--si-brand); border-color: var(--si-brand); color: #1E2026; font-weight: 600; }
-.si-badge--current { background: color-mix(in srgb, var(--si-ok) 18%, transparent); border-color: var(--si-ok); color: var(--si-ok); font-weight: 600; }
+.si-badge--current, .si-badge--activated { background: color-mix(in srgb, var(--si-ok) 18%, transparent); border-color: var(--si-ok); color: var(--si-ok); font-weight: 600; }
 .si-tl__countdown { margin-top: 6px; color: var(--si-brand); font-size: 13px; font-weight: 500; }
 .md-typeset .si-tl__links { margin-top: 8px; font-size: 13px; }
 .md-typeset .si-tl__links a { margin-right: 14px; }
@@ -47,7 +49,8 @@ title: "Release & Hardfork Roadmap"
 .md-typeset a.si-board__card:hover { border-color: var(--si-text-2); text-decoration: none; transform: translateY(-1px); }
 .md-typeset a.si-board__card--next { border-color: var(--si-brand); background: linear-gradient(135deg, color-mix(in srgb, var(--si-brand) 14%, transparent), transparent 65%), var(--si-card); }
 .si-board__client { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--si-text-2); font-weight: 600; }
-.si-board__row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--si-text-2); }
+.si-board__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--si-text-2); }
+.si-board__row > span { flex: none; }
 .si-board__row strong { font-size: 18px; color: var(--si-text); font-weight: 600; }
 .si-board__count { font-size: 13px; font-weight: 500; color: var(--si-brand); }
 .si-board__count--none { color: var(--si-muted); font-weight: 400; }
@@ -89,15 +92,17 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-roadmap" markdown="1">
 
 <div class="si-board">
-<a class="si-board__card" href="#bsc-reth">
-<span class="si-board__client">BSC-Reth</span>
-<span class="si-board__row"><span>Run</span><strong>v1.0.0</strong></span>
-<span class="si-board__count si-board__count--none">No upgrade scheduled</span>
-</a>
-<a class="si-board__card" href="#bsc-geth">
+<a class="si-board__card si-board__card--next" href="#bsc-geth">
 <span class="si-board__client">BSC (geth)</span>
 <span class="si-board__row"><span>Run</span><strong>v1.8.2-hotfix</strong></span>
-<span class="si-board__count si-board__count--none">No upgrade scheduled</span>
+<span class="si-board__row"><span>Next</span><strong>v1.8.3</strong></span>
+<span class="si-board__count">Testnet only · mainnet date to be announced</span>
+</a>
+<a class="si-board__card si-board__card--next" href="#bsc-reth">
+<span class="si-board__client">BSC-Reth</span>
+<span class="si-board__row"><span>Run</span><strong>v1.0.0</strong></span>
+<span class="si-board__row"><span>Next</span><strong>v1.0.1</strong></span>
+<span class="si-board__count">Testnet only · mainnet date to be announced</span>
 </a>
 <a class="si-board__card" href="#opbnb">
 <span class="si-board__client">opBNB</span>
@@ -106,14 +111,88 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 </a>
 </div>
 
-## BSC-Reth
+## BSC (geth)
 
 <ol class="si-timeline" markdown="1">
-<li class="si-tl" markdown="1">
+<li class="si-tl si-tl--upcoming" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time>Date to be announced</time></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">Version to be announced</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge si-badge--fork">Hooke Hard Fork</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md)</div>
+</div>
+</li>
+<li class="si-tl si-tl--activated" markdown="1">
 <div class="si-tl__date"><span class="si-tl__network">Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v1.0.1</span><span class="si-badge">Hooke Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__head"><span class="si-tl__version">v1.8.3</span><span class="si-badge si-badge--activated">Activated</span><span class="si-badge si-badge--fork">Hooke Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</div>
+</div>
+</li>
+<li class="si-tl si-tl--superseded" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.8.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Jenner Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./jenner-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2)</div>
+</div>
+</li>
+<li class="si-tl si-tl--current" markdown="1">
+<div class="si-tl__date"><span>Released</span><time datetime="2026-12-03T02:42:07+00:00">3 Dec 2026</time><span>02:42 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.8.2-hotfix</span><span class="si-badge si-badge--current">Current</span><span class="si-badge">Release</span><span class="si-badge si-badge--recommended">Recommended</span></div>
+<div class="si-tl__links" markdown="span">[Details](./bsc-v182-hotfix.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)</div>
+</div>
+</li>
+<li class="si-tl si-tl--superseded" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-08-25T02:30:00+00:00">25 Aug 2026</time><span>02:30 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.7.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Pasteur Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./pasteur-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.7.7)</div>
+</div>
+</li>
+</ol>
+
+<details class="si-more" markdown="1">
+<summary>Earlier upgrades · 8</summary>
+<div class="si-more__year">2026</div>
+<ul class="si-more__list" markdown="1">
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>28 Apr 2026</span><span class="si-more__what"><span class="si-more__version">v1.7.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Mendel Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./mendel-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.7.2)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>14 Jan 2026</span><span class="si-more__what"><span class="si-more__version">v1.6.4</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Fermi Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./fermi-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.6.4)</span></li>
+</ul>
+<div class="si-more__year">2025</div>
+<ul class="si-more__list" markdown="1">
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>30 Jun 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.16</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Maxwell Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./maxwell-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.16)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>29 Apr 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.10</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Lorentz Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./lorentz-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.10)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Mar 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Pascal Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./pascal-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.7)</span></li>
+</ul>
+<div class="si-more__year">2024</div>
+<ul class="si-more__list" markdown="1">
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>26 Sep 2024</span><span class="si-more__what"><span class="si-more__version">v1.4.14</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Bohr Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./bohr-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.4.14)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Jun 2024</span><span class="si-more__what"><span class="si-more__version">v1.4.8</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Haber Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./haber-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.4.8)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>18 Apr 2024</span><span class="si-more__what"><span class="si-more__version">v1.3.13</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Feynman Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./feynman-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.3.13)</span></li>
+</ul>
+</details>
+
+## BSC-Reth
+
+<ol class="si-timeline" markdown="1">
+<li class="si-tl si-tl--upcoming" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time>Date to be announced</time></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">Version to be announced</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge si-badge--fork">Hooke Hard Fork</span></div>
+<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md)</div>
+</div>
+</li>
+<li class="si-tl si-tl--activated" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.0.1</span><span class="si-badge si-badge--activated">Activated</span><span class="si-badge si-badge--fork">Hooke Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
 <div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1)</div>
 </div>
 </li>
@@ -129,7 +208,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v0.1.4</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__head"><span class="si-tl__version">v0.1.4</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Jenner Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
 <div class="si-tl__links" markdown="span">[Announcement](./jenner-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4)</div>
 </div>
 </li>
@@ -147,66 +226,8 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <summary>Earlier upgrades · 2</summary>
 <div class="si-more__year">2026</div>
 <ul class="si-more__list" markdown="1">
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>25 Aug 2026</span><span class="si-more__what"><span class="si-more__version">v0.1.1</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./pasteur-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.1)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>28 Apr 2026</span><span class="si-more__what"><span class="si-more__version">v0.0.9-beta</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./mendel-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.0.9-beta)</span></li>
-</ul>
-</details>
-
-## BSC (geth)
-
-<ol class="si-timeline" markdown="1">
-<li class="si-tl" markdown="1">
-<div class="si-tl__date"><span class="si-tl__network">Chapel Testnet activation</span><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time><span>06:30 UTC</span></div>
-<div class="si-tl__dot"></div>
-<div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v1.8.3</span><span class="si-badge">Hooke Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
-<div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</div>
-</div>
-</li>
-<li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-12-08T02:30:00+00:00">8 Dec 2026</time><span>02:30 UTC</span></div>
-<div class="si-tl__dot"></div>
-<div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v1.8.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
-<div class="si-tl__links" markdown="span">[Announcement](./jenner-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2)</div>
-</div>
-</li>
-<li class="si-tl si-tl--current" markdown="1">
-<div class="si-tl__date"><span>Released</span><time datetime="2026-12-03T02:42:07+00:00">3 Dec 2026</time><span>02:42 UTC</span></div>
-<div class="si-tl__dot"></div>
-<div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v1.8.2-hotfix</span><span class="si-badge si-badge--current">Current</span><span class="si-badge">Release</span><span class="si-badge si-badge--recommended">Recommended</span></div>
-<div class="si-tl__links" markdown="span">[Details](./bsc-v182-hotfix.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)</div>
-</div>
-</li>
-<li class="si-tl si-tl--superseded" markdown="1">
-<div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-08-25T02:30:00+00:00">25 Aug 2026</time><span>02:30 UTC</span></div>
-<div class="si-tl__dot"></div>
-<div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">v1.7.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
-<div class="si-tl__links" markdown="span">[Announcement](./pasteur-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.7.7)</div>
-</div>
-</li>
-</ol>
-
-<details class="si-more" markdown="1">
-<summary>Earlier upgrades · 8</summary>
-<div class="si-more__year">2026</div>
-<ul class="si-more__list" markdown="1">
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>28 Apr 2026</span><span class="si-more__what"><span class="si-more__version">v1.7.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./mendel-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.7.2)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>14 Jan 2026</span><span class="si-more__what"><span class="si-more__version">v1.6.4</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./fermi-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.6.4)</span></li>
-</ul>
-<div class="si-more__year">2025</div>
-<ul class="si-more__list" markdown="1">
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>30 Jun 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.16</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./maxwell-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.16)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>29 Apr 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.10</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./lorentz-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.10)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Mar 2025</span><span class="si-more__what"><span class="si-more__version">v1.5.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./pascal-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.5.7)</span></li>
-</ul>
-<div class="si-more__year">2024</div>
-<ul class="si-more__list" markdown="1">
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>26 Sep 2024</span><span class="si-more__what"><span class="si-more__version">v1.4.14</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./bohr-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.4.14)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Jun 2024</span><span class="si-more__what"><span class="si-more__version">v1.4.8</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./haber-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.4.8)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>18 Apr 2024</span><span class="si-more__what"><span class="si-more__version">v1.3.13</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./feynman-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.3.13)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>25 Aug 2026</span><span class="si-more__what"><span class="si-more__version">v0.1.1</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Pasteur Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./pasteur-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.1)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>28 Apr 2026</span><span class="si-more__what"><span class="si-more__version">v0.0.9-beta</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Mendel Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./mendel-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.0.9-beta)</span></li>
 </ul>
 </details>
 
@@ -225,7 +246,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2026-01-07T03:00:00+00:00">7 Jan 2026</time><span>03:00 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">op-node v0.5.5 / op-geth v0.5.9</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__head"><span class="si-tl__version">op-node v0.5.5 / op-geth v0.5.9</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Fourier Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
 <div class="si-tl__links" markdown="span">[Announcement](./fourier-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.5.5)</div>
 </div>
 </li>
@@ -233,7 +254,7 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-tl__date"><span class="si-tl__network">Mainnet activation</span><time datetime="2025-04-21T03:00:00+00:00">21 Apr 2025</time><span>03:00 UTC</span></div>
 <div class="si-tl__dot"></div>
 <div class="si-tl__card" markdown="1">
-<div class="si-tl__head"><span class="si-tl__version">op-node v0.5.3-hotfix / op-geth v0.5.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
+<div class="si-tl__head"><span class="si-tl__version">op-node v0.5.3-hotfix / op-geth v0.5.7</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Volta Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></div>
 <div class="si-tl__links" markdown="span">[Announcement](./volta-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.5.3-hotfix)</div>
 </div>
 </li>
@@ -243,9 +264,9 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <summary>Earlier upgrades · 3</summary>
 <div class="si-more__year">2024</div>
 <ul class="si-more__list" markdown="1">
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>24 Sep 2024</span><span class="si-more__what"><span class="si-more__version">v0.5.0</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./fjord-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.5.0)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>27 Aug 2024</span><span class="si-more__what"><span class="si-more__version">op-node v0.4.4 / op-geth v0.4.5</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./wright-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.4.4)</span></li>
-<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Jun 2024</span><span class="si-more__what"><span class="si-more__version">v0.4.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./haber-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.4.2)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>24 Sep 2024</span><span class="si-more__what"><span class="si-more__version">v0.5.0</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Fjord Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./fjord-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.5.0)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>27 Aug 2024</span><span class="si-more__what"><span class="si-more__version">op-node v0.4.4 / op-geth v0.4.5</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Wright Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./wright-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.4.4)</span></li>
+<li markdown="1"><span class="si-more__date">Mainnet activation<br>20 Jun 2024</span><span class="si-more__what"><span class="si-more__version">v0.4.2</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge si-badge--fork">Haber Hard Fork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./haber-opbnb.md) [Release notes](https://github.com/bnb-chain/opbnb/releases/tag/v0.4.2)</span></li>
 </ul>
 </details>
 

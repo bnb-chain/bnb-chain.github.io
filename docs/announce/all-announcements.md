@@ -14,8 +14,10 @@ title: "All announcements"
 .si-tl__date { text-align: right; padding-right: 4px; padding-top: 1px; }
 .si-tl__date time { display: block; color: var(--si-text); font-weight: 500; font-size: 14px; }
 .si-tl__date span { display: block; color: var(--si-muted); font-size: 12px; }
+.si-tl__date .si-tl__network { color: var(--si-text); font-weight: 700; }
 .si-tl__dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 4px auto 0; border-radius: 50%; background: var(--doc-bg-1, var(--md-default-bg-color)); border: 3px solid var(--si-muted); box-sizing: border-box; }
 .si-tl--current .si-tl__dot { border-color: var(--si-ok); background: var(--si-ok); }
+.si-tl--activated .si-tl__dot { border-color: var(--si-ok); }
 .si-tl--upcoming .si-tl__dot { border-color: var(--si-brand); animation: si-pulse 2s infinite; }
 @keyframes si-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--si-brand) 60%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .md-typeset .si-tl__card { border: 1px solid var(--si-line); border-radius: 10px; background: var(--si-card); padding: 12px 16px; transition: border-color .15s; }
@@ -28,8 +30,9 @@ title: "All announcements"
 .si-badge { display: inline-block; font-size: 11px; line-height: 18px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--si-line); color: var(--si-text-2); white-space: nowrap; }
 .si-badge--mandatory { border-color: color-mix(in srgb, var(--doc-support-warning-2, #FFA260) 70%, transparent); color: var(--doc-support-warning-2, #FFA260); }
 .si-badge--recommended { border-color: color-mix(in srgb, var(--si-info) 70%, transparent); color: var(--si-info); }
+.si-badge--fork { background: color-mix(in srgb, #8B5CF6 16%, transparent); border-color: color-mix(in srgb, #8B5CF6 70%, transparent); color: color-mix(in srgb, #8B5CF6 60%, var(--si-text)); font-weight: 600; }
 .si-badge--upcoming { background: var(--si-brand); border-color: var(--si-brand); color: #1E2026; font-weight: 600; }
-.si-badge--current { background: color-mix(in srgb, var(--si-ok) 18%, transparent); border-color: var(--si-ok); color: var(--si-ok); font-weight: 600; }
+.si-badge--current, .si-badge--activated { background: color-mix(in srgb, var(--si-ok) 18%, transparent); border-color: var(--si-ok); color: var(--si-ok); font-weight: 600; }
 .si-tl__countdown { margin-top: 6px; color: var(--si-brand); font-size: 13px; font-weight: 500; }
 .md-typeset .si-tl__links { margin-top: 8px; font-size: 13px; }
 .md-typeset .si-tl__links a { margin-right: 14px; }
@@ -46,7 +49,8 @@ title: "All announcements"
 .md-typeset a.si-board__card:hover { border-color: var(--si-text-2); text-decoration: none; transform: translateY(-1px); }
 .md-typeset a.si-board__card--next { border-color: var(--si-brand); background: linear-gradient(135deg, color-mix(in srgb, var(--si-brand) 14%, transparent), transparent 65%), var(--si-card); }
 .si-board__client { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--si-text-2); font-weight: 600; }
-.si-board__row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--si-text-2); }
+.si-board__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--si-text-2); }
+.si-board__row > span { flex: none; }
 .si-board__row strong { font-size: 18px; color: var(--si-text); font-weight: 600; }
 .si-board__count { font-size: 13px; font-weight: 500; color: var(--si-brand); }
 .si-board__count--none { color: var(--si-muted); font-weight: 400; }
@@ -89,15 +93,20 @@ Every release and hardfork announcement, newest first. The [Roadmap & Releases](
 
 <div class="si-filter" hidden>
 <button type="button" data-si-filter="" aria-pressed="true">All</button>
-<button type="button" data-si-filter="bsc-reth" aria-pressed="false">BSC-Reth</button>
 <button type="button" data-si-filter="bsc-geth" aria-pressed="false">BSC (geth)</button>
+<button type="button" data-si-filter="bsc-reth" aria-pressed="false">BSC-Reth</button>
 <button type="button" data-si-filter="opbnb" aria-pressed="false">opBNB</button>
 </div>
 
+<div class="si-more__year">Mainnet date to be announced</div>
+<ul class="si-more__list" markdown="1">
+<li markdown="1" data-si-client="bsc-reth"><span class="si-more__date">Mainnet activation<br>TBA</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC-Reth</span><span class="si-more__version">Version to be announced</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge">Hardfork</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md)</span></li>
+<li markdown="1" data-si-client="bsc-geth"><span class="si-more__date">Mainnet activation<br>TBA</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC (geth)</span><span class="si-more__version">Version to be announced</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge">Hardfork</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md)</span></li>
+</ul>
 <div class="si-more__year">2026</div>
 <ul class="si-more__list" markdown="1">
-<li markdown="1" data-si-client="bsc-reth"><span class="si-more__date">Chapel Testnet activation<br><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time> · 06:30 UTC</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC-Reth</span><span class="si-more__version">v1.0.1</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1)</span></li>
-<li markdown="1" data-si-client="bsc-geth"><span class="si-more__date">Chapel Testnet activation<br><time datetime="2026-12-21T06:30:00+00:00">21 Dec 2026</time> · 06:30 UTC</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC (geth)</span><span class="si-more__version">v1.8.3</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</span></li>
+<li markdown="1" data-si-client="bsc-reth"><span class="si-more__date">Chapel Testnet activation<br>21 Dec 2026</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC-Reth</span><span class="si-more__version">v1.0.1</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge si-badge--activated">Activated</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1)</span></li>
+<li markdown="1" data-si-client="bsc-geth"><span class="si-more__date">Chapel Testnet activation<br>21 Dec 2026</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC (geth)</span><span class="si-more__version">v1.8.3</span><span class="si-more__title">Hooke Upgrade of BSC</span><span class="si-badge si-badge--activated">Activated</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./hooke-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</span></li>
 <li markdown="1" data-si-client="bsc-reth"><span class="si-more__date">Released<br>9 Dec 2026</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC-Reth</span><span class="si-more__version">v1.0.0</span><span class="si-badge si-badge--current">Current</span><span class="si-badge">Release</span></span><span class="si-more__links" markdown="span">[Details](./reth-bsc-v100.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0)</span></li>
 <li markdown="1" data-si-client="bsc-reth"><span class="si-more__date">Mainnet activation<br>8 Dec 2026</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC-Reth</span><span class="si-more__version">v0.1.4</span><span class="si-more__title">Jenner Upgrade of BSC</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./jenner-bsc.md) [Release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4)</span></li>
 <li markdown="1" data-si-client="bsc-geth"><span class="si-more__date">Mainnet activation<br>8 Dec 2026</span><span class="si-more__what"><span class="si-badge si-badge--client">BSC (geth)</span><span class="si-more__version">v1.8.2</span><span class="si-more__title">Jenner Upgrade of BSC</span><span class="si-badge si-badge--superseded">Superseded</span><span class="si-badge">Hardfork</span><span class="si-badge si-badge--mandatory">Mandatory</span></span><span class="si-more__links" markdown="span">[Announcement](./jenner-bsc.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2)</span></li>
