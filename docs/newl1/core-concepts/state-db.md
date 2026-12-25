@@ -97,7 +97,7 @@ Finalized accumulators are archived one 2 KB row per block, written in the same 
 
 ## What Changes
 
-**If you write contracts or dApps, nothing changes.** Contracts, opcodes, gas costs, and ordinary state reads (`eth_getBalance`, `eth_getStorageAt`, `eth_call`) behave exactly as on any EVM chain, and `stateRoot` is still a 32-byte field on the header.
+**If you write contracts or dApps, the state commitment changes nothing you see.** Ordinary state reads (`eth_getBalance`, `eth_getStorageAt`, `eth_call`) work as on any EVM chain, and `stateRoot` is still a 32-byte field on the header. The EVM differences that do affect contracts, such as precompile prices and code size limits, are listed in [Migrating from BSC](../get-started/migrate-from-bsc.md#contracts).
 
 **If you build bridges, light clients, or anything proof-based, `eth_getProof` always rejects with `-32004`.** The commitment is a sum, not a tree, so there is no inclusion path to hand over as a proof: it can attest that a whole state is what it claims to be, but not that one account belongs to it. Until an accumulator-native inclusion proof ships, verification has to rest on the chain's [BLS finality votes](./consensus.md) and full-node responses rather than on a self-verifying state proof.
 

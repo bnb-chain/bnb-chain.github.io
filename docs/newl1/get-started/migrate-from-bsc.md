@@ -4,7 +4,7 @@ title: Migrating from BSC - New L1
 
 # Migrating from BNB Smart Chain
 
-Same gas asset, same Parlia consensus family, same staking and governance contracts at the same addresses, unmodified EVM. Contracts deploy unchanged and standard tooling connects unchanged. The differences are almost all above the EVM: fees, mempool, block cadence, and how state is committed.
+Same gas asset, same Parlia consensus family, same staking and governance contracts at the same addresses. Contracts deploy unchanged and standard tooling connects unchanged. The differences are almost all above the EVM: fees, mempool, block cadence, and how state is committed. The few inside the EVM are listed under [Contracts](#contracts).
 
 !!! note "Devnet stage"
     Use the hosted devnet endpoints in [Network Information](./network-info.md) to work through this porting checklist. The devnet is highly unstable and subject to breaking changes; public testnet and mainnet have not launched. The native [Cross-Chain Bridge](../developers/cross-chain-bridge.md) connects the devnet to BSC Testnet.
@@ -32,22 +32,53 @@ For one transaction, `gasUsed` should not exceed its declared limit. If it looks
 
 | Area | Notes |
 |---|---|
-| EVM semantics | Fresh devnets activate Osaka at genesis. Check the target deployment with `eth_config`. |
 | Gas asset | BNB. |
 | Staking & governance contracts | `ValidatorSet`, `SlashIndicator`, `SystemReward`, `StakeHub`, `StakeCredit`, `Governor`, `GovToken`, `Timelock` at their BSC addresses ([details](../governance/system-contracts.md)). |
 | Consensus | Parlia + BLS fast finality, with `parlia_getSnapshot` / `parlia_getValidators` / `parlia_getJustifiedNumber`. |
 | BSC-flavored RPC | `eth_getFinalizedHeader`, `eth_getFinalizedBlock`, `eth_getTransactionReceiptsByBlockNumber`, `eth_getTransactionsByBlockNumber`. |
-| Millisecond timestamps | As on BSC: seconds in `header.timestamp`, milliseconds in the low 8 bytes of `mixHash`. |
+| Millisecond timestamps | As on BSC: seconds in `header.timestamp`, milliseconds in the low 8 bytes of `mixHash`. Contracts read the milliseconds from the BEP-706 precompile at `0x70`. |
 
 ## Contracts
 
-Bytecode runs as-is. What changes meaning is anything that reasons about time or block cadence.
+Bytecode runs as-is unless it passes a fixed gas amount to a repriced precompile. Fresh devnets run Ethereum's Osaka EVM rules from block 0. Check the target deployment with `eth_config`. These differences matter most when you deploy:
+
+- **Contracts can be larger.** Deployed code may be up to 65,536 bytes and initcode up to 131,072 bytes, instead of Osaka's 24,576 and 49,152. A signed transaction is capped at 131,072 bytes, so a top-level create can't carry the full initcode limit. `CREATE` and `CREATE2` from a contract can.
+- **Three precompiles cost more than on Ethereum.** They are ecAdd, ecPairing, and point evaluation, and BSC's `0x66` also costs more than on BSC. A contract that passes one of them a fixed gas amount can fail ([Gas Prices That Differ from Ethereum and BSC](#gas-prices-that-differ-from-ethereum-and-bsc)).
+- **New L1 adds its own precompiles**, including a millisecond clock at `0x70`.
+
+[System Contracts](../governance/system-contracts.md#precompiles) lists every precompile and what it does. The list below covers `block.prevrandao` and timestamps. Storage refunds are never paid ([Gas](../developers/foundry.md#gas)), and the EIP-4788 beacon-roots contract isn't deployed ([EVM Differences](../developers/foundry.md#evm-differences)).
+
+What changes meaning is anything that reasons about time or block cadence.
 
 - **`block.number` advances ~5×/second.** Every block-count constant (vesting, `blocksPerDay`, TWAP windows, auction durations) is off by ~3.75× versus BSC. Recompute them, or switch to timestamp math.
-- **`block.timestamp` repeats across roughly five consecutive blocks.** `require(block.timestamp > lastUpdate)`, per-block rate limiting, and timestamp-as-unique-key all break.
+- **`block.timestamp` repeats across roughly five consecutive blocks.** `require(block.timestamp > lastUpdate)`, per-block rate limiting, and timestamp-as-unique-key all break. For sub-second time, `STATICCALL` the precompile at `0x70`. It returns the block's Unix time in milliseconds as one 32-byte big-endian word.
 - **`block.prevrandao` is not randomness.** It returns the same value as `block.difficulty`: Parlia's `2` for an in-turn block, `1` for an out-of-turn one.
 - **The fee payer may not be the sender.** One transaction can also carry up to 64 atomic calls (`0x76`).
 - **EIP-7702 and EIP-4844 transactions are rejected.** For smart accounts, use the native [`0x76` envelope](../developers/transaction-types.md) and the `AccountKeychain` precompile instead.
+
+### Gas Prices That Differ from Ethereum and BSC
+
+Three Ethereum precompiles cost more on New L1:
+
+| Operation | Address | Ethereum | New L1 |
+|---|---|---|---|
+| ecAdd (BN254 point addition) | `0x06` | 150 | 460 |
+| ecPairing (BN254 pairing check) | `0x08` | 45,000 + 34,000 per pair | 59,000 + 45,000 per pair |
+| KZG point evaluation | `0x0a` | 50,000 | 130,000 |
+
+Every opcode and every other Ethereum precompile keeps its Osaka price, including `KECCAK256`, ecRecover (`0x01`), ecMul (`0x07`), MODEXP (`0x05`), and the BLS12-381 precompiles (`0x0b` to `0x11`).
+
+New L1 also has three of BSC's own precompiles, and only `0x66` is priced differently. `0x68` costs the same as on BSC, and so does the BEP-706 timestamp precompile at `0x70` ([price](../governance/system-contracts.md#new-l1-precompiles)):
+
+| Operation | Address | BSC | New L1 |
+|---|---|---|---|
+| BLS signature verification | `0x66` | 1,000 + 3,500 per public key | 120,000 + 6,200 per public key |
+| Double-sign evidence verification | `0x68` | 10,000 + 16 per input byte | Same as BSC: 10,000 + 16 per input byte |
+
+!!! warning "A fixed gas amount below New L1's price fails on every call"
+    A contract that passes a fixed gas amount to `0x06`, `0x08`, or `0x0a`, or to `0x66` for a contract from BSC, gets a failed precompile call every time the amount is below New L1's price. For example, a two-pair ecPairing check funded with Ethereum's 113,000 gas fails, because it costs 149,000 on New L1. If the contract does not check the call's success flag, it does not revert and continues with a wrong result. No gas estimate fixes this, because the amount is in the bytecode. Upgrade or redeploy the contract so that it forwards its remaining gas, or so that it passes a larger amount that covers its largest input, because `0x08` is priced per pair and `0x66` per public key. Before launch, search the source and its dependencies, generated verifier contracts included, for fixed gas amounts passed to these addresses. Then run every path that reaches them on a New L1 node, with `eth_call`, `eth_estimateGas`, or a transaction sent to it, and check the results, not only whether the call reverts, because a test of one path, such as a deposit, can miss a failure on another, such as a withdrawal. A Foundry or anvil fork of a New L1 endpoint does not count, because it executes locally at Ethereum's prices and has no `0x66`, so it passes where the chain fails.
+
+A contract that forwards its remaining gas keeps working only if the transaction, and every outer call, supplies enough gas for New L1's price. That includes the one sixty-fourth of the remaining gas that the EVM holds back on each call, and any gas the contract reserves itself. Such a contract should also check the precompile's success flag. Otherwise a call that runs short fails without reverting, and a gas estimate can settle on a limit at which it does. `eth_estimateGas` and `eth_call` against a New L1 node use New L1's prices. A local EVM such as Foundry's uses Ethereum's prices and underestimates these calls.
 
 ## Submitting Transactions
 
