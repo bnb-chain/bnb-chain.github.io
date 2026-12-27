@@ -54,6 +54,19 @@ You can attempt token recovery using one of the following methods:
 
 ---
 
+### Step 4: Did You Send Tokens to the Token's Own Contract Address?
+
+This case is different: nobody holds a private key for a token contract, so the tokens cannot simply be sent back. It usually happens when the contract address that was copied for **"Add Token"** is later pasted into the **Send** field.
+
+You can recognize it on [BscScan](https://bscscan.com): in the token transfer line of the transaction, the receiving address is the token contract itself.
+
+- **Binance-Peg tokens (e.g., USDT, USDC, BUSD on BSC):** Binance has the [BNB Pioneer Burn Program](https://www.binance.com/en/support/announcement/7bcf4da5671d44a0a5118c2277773bb4) for users who sent such tokens to a verified BEP20 contract by mistake. The loss must be worth more than 1,000 USD, Binance decides on each request, and fees are deducted. Contact Binance support, mention the program and include the TxID.
+- **Other tokens:** Ask the token's issuer. Recovery is only possible if the contract has a function for it.
+
+> *Note: On 27 December 2026, the USDT and BUSD contracts on BSC together held about 21.6 million of their own tokens ([data and method](https://www.acechange.io/sent-usdt-to-contract-address/)).*
+
+---
+
 ### How to Manually Add a Token in MetaMask or Trust Wallet
 
 You’ll need the token’s contract address on the network in question.
@@ -63,6 +76,8 @@ You’ll need the token’s contract address on the network in question.
 3. Copy the contract address.
 4. In your wallet, select **“Add Token”** and paste the contract address.
 5. Confirm the token appears and balance is shown.
+
+> *The contract address is only used to display the token. Never send tokens to it. To receive tokens, copy the address from the **Receive** screen of your wallet.*
 
 ---
 
