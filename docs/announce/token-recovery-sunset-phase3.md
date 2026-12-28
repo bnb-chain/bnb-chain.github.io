@@ -18,7 +18,7 @@ This guide covers everything you need to complete the recovery successfully.
 
 The Token Recover Self-Service Tool is an open-source, locally-run web application that lets you recover BEP2 and BEP8 tokens stranded on the BNB Beacon Chain and move them to your BNB Smart Chain (BSC) address — without relying on any third-party custodial service.
 
-Because the tool runs entirely in your browser from your own machine, your private keys and signatures never leave your device.
+The app runs locally, and your wallet signs the recovery message on your device. Your private keys and seed phrase stay in your wallet. When you click **Get Approval** in Step 3, the tool sends the recovery signature, the Beacon Chain public key, the token symbol, and the BSC destination address to the BNB Chain approval server.
 
 ## What You Will Need Before You Start
 
@@ -113,12 +113,12 @@ If the signature returned by your wallet does not start with `0x`, add the `0x` 
 
 With the signature and public key from Step 2 in hand, click **Get Approval**.
 
-The tool submits your signed data to the BNB Chain approval server, which validates your ownership and returns:
+The tool sends the token symbol, Beacon Chain public key, recovery signature, and BSC destination address to the BNB Chain approval server. The server validates the request and returns:
 
 - `proofs` — a list of Merkle proof hashes
 - `approval_signature` — the server's countersignature authorising the recovery
 
-These values are automatically populated in the tool. You do not need to copy or store them manually — they carry through to Step 4 automatically.
+Approval is off-chain. The BSC transaction is submitted in Step 4. These values are automatically populated in the tool. You do not need to copy or store them manually — they carry through to Step 4 automatically.
 
 If this step returns an error, double-check that the token symbol and BSC address match exactly what you entered in Step 2. Symbol casing matters.
 
@@ -149,7 +149,7 @@ To submit:
 4. Set the gas limit to at least **1,000,000**.
 5. Confirm the transaction in your wallet.
 
-Once the transaction is confirmed on-chain, your tokens will appear in your BSC wallet.
+A successful `recover` transaction on BSC Mainnet starts a **7-day on-chain lock**. After the lock ends, allow **about 23 additional days** for the automated withdrawal service to send the tokens to your BSC destination address. The expected wait is **about 30 days in total**. Do not submit a duplicate recovery request while waiting. See the [Mainnet recovery example](https://github.com/bnb-chain/token-recover-self-service-tools#step-by-step-recovery-example-bnb-chain-mainnet).
 
 Both the owner signature and the approval signature must start with `0x`. If either is missing the prefix, add it before submitting.
 
@@ -191,7 +191,7 @@ Some wallet implementations omit the `0x` prefix. Prepend `0x` to the signature 
 
 ## Security Reminders
 
-- This tool runs entirely in your local browser. Your private key is never transmitted.
+- Your wallet signs locally. Step 3 sends the recovery signature and request details to the approval server. Your private keys and seed phrase stay in your wallet.
 - Always clone the repository directly from [https://github.com/bnb-chain/token-recover-self-service-tools](https://github.com/bnb-chain/token-recover-self-service-tools) — do not use third-party mirrors or modified copies.
 - BNB Chain will never ask you to share your private key or seed phrase to complete a recovery.
 - Report any security vulnerabilities via the repository's Security Policy — do not open a public GitHub issue.
@@ -215,7 +215,7 @@ Some wallet implementations omit the `0x` prefix. Prepend `0x` to the signature 
 3. Select token, enter amount and BSC destination address → sign message with Beacon Chain wallet
 4. Submit signed data → receive Merkle proof and approval signature from server
 5. Build payload → call the `recover` function on the BSC contract with your BSC wallet
-6. Confirm transaction on-chain → tokens arrive in your BSC wallet
+6. Verify that the Mainnet recovery transaction succeeded → allow about 30 days for automatic delivery (7-day lock plus about 23 days of processing)
 
 For the latest updates and known issues, refer to the [GitHub repository](https://github.com/bnb-chain/token-recover-self-service-tools).
 
