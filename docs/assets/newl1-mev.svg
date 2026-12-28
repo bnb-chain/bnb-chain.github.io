@@ -65,7 +65,7 @@
     <path d="M 366 515 L 397 515" fill="none" stroke="#17273c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
     <path d="M 366 524 L 385 524" fill="none" stroke="#5d7188" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
   </g>
-  <text x="370" y="624" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Validator pool</text>
+  <text x="370" y="624" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Validator local tx pool</text>
   <g transform="translate(0.5,0.5)">
     <path d="M 740 500 L 780 515 L 780 539 Q 780 572 740 590 Q 700 572 700 539 L 700 515 Z" fill="#acd4ff" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
     <path d="M 740 510 L 771 522 L 771 540 Q 771 565 740 580 Q 709 565 709 540 L 709 522 Z" fill="#ffffff" stroke="#17273c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
