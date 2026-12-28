@@ -20,12 +20,10 @@ You can use either public and private RPC endpoints to access opBNB.
 
 ### Public Testnet RPC Endpoints(WSS is supported)
 
- - https://opbnb-testnet-rpc.bnbchain.org/
  - https://opbnb-testnet.publicnode.com
 
 ### Public Mainnet RPC Endpoints(WSS is supported)
 
- - https://opbnb-mainnet-rpc.bnbchain.org
  - https://opbnb.publicnode.com
 
 ### Private opBNB RPC Endpoints
@@ -37,4 +35,4 @@ NodeReal supports the opBNB network, you can create your free opBNB RPC endpoint
 
 *To use the above private RPC endpoint, make sure to login to [MegaNode service](https://nodereal.io/meganode) and create your private endpoints.*
 
-
+If you need higher RPC rate limits, you can purchase a [MegaNode plan](https://docs.nodereal.io/docs/pricing-plan) from NodeReal.
