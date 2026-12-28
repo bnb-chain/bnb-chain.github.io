@@ -41,8 +41,6 @@ order: 3
 ### opBNB (chain-id: 204)
 - **RPC Endpoints:**
   - `https://opbnb.publicnode.com`
-  - `https://opbnb-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3`
-  - `https://opbnb-mainnet.nodereal.io/v1/e9a36765eb8a40b9bd12e680a1fd2bc5`
 
   For more details, you can refer to [here](network-info.md).
 
@@ -93,8 +91,6 @@ Refer to the [Block-Hub documentation](../data-archive/block-hub.md) for more de
 ### opBNB (chain-id: 5611)
 - **RPC Endpoints:**
   - `https://opbnb-testnet.publicnode.com`
-  - `https://opbnb-testnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3`
-  - `https://opbnb-testnet.nodereal.io/v1/e9a36765eb8a40b9bd12e680a1fd2bc5`
 
   For more details, you can refer to [here](network-info.md).
 
