@@ -81,7 +81,7 @@ import * as optimismSDK from "npm:@eth-optimism/sdk";
 const gwei = BigInt(1e9);
 const BridgeConfigTestnet = {
   l1URL: "https://bsc-testnet.bnbchain.org",
-  l2URL: "https://opbnb-testnet-rpc.bnbchain.org",
+  l2URL: "https://opbnb-testnet.publicnode.com",
   l1ChainID: 97,
   l2ChainID: 5611,
   contracts: {
@@ -101,7 +101,7 @@ const BridgeConfigTestnet = {
 
 const BridgeConfigMainnet = {
   l1URL: "https://bsc-dataseed.bnbchain.org",
-  l2URL: "https://opbnb-mainnet-rpc.bnbchain.org",
+  l2URL: "https://opbnb.publicnode.com",
   l1ChainID: 56,
   l2ChainID: 204,
   contracts: {
