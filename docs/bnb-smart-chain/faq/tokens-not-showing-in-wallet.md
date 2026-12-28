@@ -38,7 +38,7 @@ If needed, add the network manually:
   RPC URL: `https://bsc-dataseed.bnbchain.org`  
   Chain ID: `56`  
 - For opBNB:  
-  RPC URL: `https://opbnb-mainnet-rpc.bnbchain.org/`  
+  RPC URL: `https://opbnb.publicnode.com/`  
   Chain ID: `204`
 
 ---
