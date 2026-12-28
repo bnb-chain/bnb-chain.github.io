@@ -24,7 +24,7 @@ module.exports = {
   solidity: "0.8.19", //replace your own solidity compiler version
   networks: {
     opbnb: {
-      url: "https://opbnb-testnet-rpc.bnbchain.org/",
+      url: "https://opbnb-testnet.publicnode.com/",
       chainId: 5611, // Replace with the correct chainId for the "opbnb" network
       accounts: ["{{YOUR-PRIVATE-KEY}}"], // Add private keys or mnemonics of accounts to use
       gasPrice: 20000000000,
@@ -107,5 +107,5 @@ Then you can go to the [opBNBScan explorer](https://testnet.opbnbscan.com/addres
 
 !!!info
     For the mainnet contract verification, please change the following URLs:
-    url: "https://opbnb-testnet-rpc.bnbchain.org/" change to "https://opbnb-mainnet-rpc.bnbchain.org/"
+    url: "https://opbnb-testnet.publicnode.com/" change to "https://opbnb.publicnode.com/"
     apiUrl: 'https://open-platform.nodereal.io/{{YOUR-NODEREAL-API-KEY}}/op-bnb-testnet/contract/' change to 'https://open-platform.nodereal.io/{{YOUR-NODEREAL-API-KEY}}/op-bnb-mainnet/contract/'
