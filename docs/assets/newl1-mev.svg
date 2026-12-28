@@ -1,64 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="727" viewBox="0 0 800 727" role="img" aria-labelledby="title desc">
-  <title id="title">MEV transaction lifecycle</title>
-  <desc id="desc">Ordinary RPC submissions enter the local pool. A worker delivers them to configured Gateways while coverage and age timers govern validator forwarding. Searchers read published SubBlocks and submit bundles. A validator checks a complete candidate with the permit proof, or builds locally after expiry. Fee policy follows the source block.</desc>
-  <style>
-    text { font-family: Helvetica, Arial, sans-serif; fill: #1f2937; }
-    .title { font-size: 26px; font-weight: bold; }
-    .subtitle { font-size: 15px; fill: #6b7280; }
-    .label { font-size: 16px; font-weight: bold; }
-    .body { font-size: 15px; }
-    .caption { font-size: 15px; fill: #4b5563; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#4b5563" />
-    </marker>
-  </defs>
-  <rect width="800" height="727" fill="#ffffff" />
-  <text x="400" y="32" text-anchor="middle" class="title">MEV transaction lifecycle</text>
-  <text x="400" y="56" text-anchor="middle" class="subtitle">Gateway ordering, validator fallback and protocol fee settlement</text>
-  <g transform="translate(0 70)">
-    <rect x="24" y="16" width="367" height="85" rx="9" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
-    <text x="207.5" y="43.5" text-anchor="middle" class="label">Wallet via node RPC</text>
-    <text x="207.5" y="63.5" text-anchor="middle" class="body">Admit locally, then deliver asynchronously.</text>
-    <text x="207.5" y="83.5" text-anchor="middle" class="body">Private RPC waits for Gateway acknowledgement.</text>
-    <rect x="409" y="16" width="367" height="85" rx="9" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
-    <text x="592.5" y="43.5" text-anchor="middle" class="label">Searcher or direct client</text>
-    <text x="592.5" y="63.5" text-anchor="middle" class="body">Pin the registered TLS key.</text>
-    <text x="592.5" y="83.5" text-anchor="middle" class="body">Send one transaction or a legacy-only bundle.</text>
-    <rect x="208" y="143" width="568" height="86" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
-    <text x="492.0" y="171.0" text-anchor="middle" class="label">TEE Gateway admits and orders</text>
-    <text x="492.0" y="191.0" text-anchor="middle" class="body">Simulate bundles and screen configured pools.</text>
-    <text x="492.0" y="211.0" text-anchor="middle" class="body">Rank eligible items while preserving the published prefix.</text>
-    <rect x="409" y="255" width="367" height="87" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
-    <text x="592.5" y="283.5" text-anchor="middle" class="label">Signed SubBlocks</text>
-    <text x="592.5" y="303.5" text-anchor="middle" class="body">Publish ordered chunks on a 20/50 ms tick.</text>
-    <text x="592.5" y="323.5" text-anchor="middle" class="body">Searchers can backrun a published trade.</text>
-    <rect x="24" y="255" width="367" height="87" rx="9" fill="#eef6ff" stroke="#6c8ebf" stroke-width="2" />
-    <text x="207.5" y="283.5" text-anchor="middle" class="label">Direct validator forwarding</text>
-    <text x="207.5" y="303.5" text-anchor="middle" class="body">Forward on incomplete coverage after the</text>
-    <text x="207.5" y="323.5" text-anchor="middle" class="body">initial window, or at the inclusion-age limit.</text>
-    <rect x="409" y="373" width="367" height="86" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
-    <text x="592.5" y="401.0" text-anchor="middle" class="label">Complete Gateway candidate</text>
-    <text x="592.5" y="421.0" text-anchor="middle" class="body">Append signed permit + acknowledgement</text>
-    <text x="592.5" y="441.0" text-anchor="middle" class="body">as the last transaction, to 0x3002.</text>
-    <rect x="24" y="373" width="367" height="86" rx="9" fill="#eef6ff" stroke="#6c8ebf" stroke-width="2" />
-    <text x="207.5" y="401.0" text-anchor="middle" class="label">Local validator candidate</text>
-    <text x="207.5" y="421.0" text-anchor="middle" class="body">With an outstanding permit, wait for its</text>
-    <text x="207.5" y="441.0" text-anchor="middle" class="body">original deadline before building locally.</text>
-    <rect x="24" y="488" width="752" height="67" rx="9" fill="#f1f8ee" stroke="#82b366" stroke-width="2" />
-    <text x="400.0" y="516.5" text-anchor="middle" class="label">Validator checks, seals and broadcasts</text>
-    <text x="400.0" y="536.5" text-anchor="middle" class="body">Check body, nonces, gas reservations and any permit proof. An invalid carrier rejects the block.</text>
-    <rect x="24" y="584" width="752" height="60" rx="9" fill="#f1f8ee" stroke="#82b366" stroke-width="2" />
-    <text x="400.0" y="619.0" text-anchor="middle" class="label">Chain settles protocol fees under the source block’s epoch policy</text>
-    <polyline points="315,101 315,140" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="600,101 600,140" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="600,229 600,252" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="82,101 82,252" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="600,342 600,370" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="207,342 207,370" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="207,459 207,485" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="600,459 600,485" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
-    <polyline points="400,555 400,581" stroke="#4b5563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1251" height="726" viewBox="0 0 1251 726" role="img" aria-labelledby="title desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="title">MEV transaction routing</title>
+  <desc id="desc">Wallets submit transactions through an RPC node or directly to the TEE Gateway. Searchers receive signed SubBlocks and submit bundles. The validator verifies a Gateway candidate or builds locally when no permit is active.</desc>
+  <rect fill="#FFFFFF" width="100%" height="100%" x="0" y="0" />
+  <g transform="translate(0.5,0.5)">
+    <rect x="58" y="164" width="76" height="62" rx="8" ry="8" fill="#acd4ff" stroke="#17273c" stroke-width="3.6" />
+    <path d="M 65 176 L 118 152 L 130 178 Z" fill="#ffcc36" stroke="#17273c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <rect x="58" y="176" width="82" height="57" rx="9" ry="9" fill="#ffffff" stroke="#17273c" stroke-width="3.6" />
+    <rect x="107" y="191" width="38" height="26" rx="8" ry="8" fill="#ffcc36" stroke="#17273c" stroke-width="3.6" />
+    <ellipse cx="119" cy="204" rx="3.6" ry="3.6" fill="#17273c" stroke="none" />
+    <path d="M 70 219 L 85 219" fill="none" stroke="#17273c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
   </g>
+  <text x="100" y="274" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Wallet</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 370 225 L 370 237" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 348 237 L 392 237" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <rect x="329" y="156" width="82" height="22" rx="5" ry="5" fill="#ffffff" stroke="#17273c" stroke-width="3.4" />
+    <rect x="335" y="161" width="18" height="12" rx="2" ry="2" fill="#acd4ff" stroke="none" />
+    <ellipse cx="398" cy="167" rx="3" ry="3" fill="#17273c" stroke="none" />
+    <ellipse cx="386" cy="167" rx="3" ry="3" fill="#08776b" stroke="none" />
+    <rect x="329" y="182" width="82" height="22" rx="5" ry="5" fill="#ffffff" stroke="#17273c" stroke-width="3.4" />
+    <rect x="335" y="187" width="18" height="12" rx="2" ry="2" fill="#acd4ff" stroke="none" />
+    <ellipse cx="398" cy="193" rx="3" ry="3" fill="#17273c" stroke="none" />
+    <ellipse cx="386" cy="193" rx="3" ry="3" fill="#08776b" stroke="none" />
+    <rect x="329" y="208" width="82" height="22" rx="5" ry="5" fill="#ffffff" stroke="#17273c" stroke-width="3.4" />
+    <rect x="335" y="213" width="18" height="12" rx="2" ry="2" fill="#acd4ff" stroke="none" />
+    <ellipse cx="398" cy="219" rx="3" ry="3" fill="#17273c" stroke="none" />
+    <ellipse cx="386" cy="219" rx="3" ry="3" fill="#08776b" stroke="none" />
+  </g>
+  <text x="370" y="274" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">RPC node</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 719 150 L 719 240" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 695 174 L 785 174" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 733 150 L 733 240" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 695 188 L 785 188" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 747 150 L 747 240" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 695 202 L 785 202" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 761 150 L 761 240" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 695 216 L 785 216" fill="none" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <rect x="703" y="158" width="74" height="74" rx="10" ry="10" fill="#ffcc36" stroke="#17273c" stroke-width="4" />
+    <rect x="712" y="167" width="56" height="56" rx="6" ry="6" fill="#fff1ae" stroke="#17273c" stroke-width="3" />
+    <path d="M 740 174 L 759 181 L 759 194 Q 759 208 740 217 Q 721 208 721 194 L 721 181 Z" fill="#ffffff" stroke="#17273c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 731 194 L 738 201 L 750 187" fill="none" stroke="#08776b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+  </g>
+  <text x="740" y="274" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">TEE Gateway</text>
+  <g transform="translate(0.5,0.5)">
+    <rect x="1056" y="157" width="80" height="58" rx="6" ry="6" fill="#ffffff" stroke="#17273c" stroke-width="3.5" />
+    <path d="M 1056 173 L 1136 173" fill="none" stroke="#17273c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <ellipse cx="1065" cy="165" rx="2" ry="2" fill="#17273c" stroke="none" />
+    <ellipse cx="1073" cy="165" rx="2" ry="2" fill="#17273c" stroke="none" />
+    <ellipse cx="1081" cy="165" rx="2" ry="2" fill="#17273c" stroke="none" />
+    <path d="M 1066 200 L 1079 187 L 1089 195 L 1109 179" fill="none" stroke="#245fa3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 1088 216 L 1088 227 L 1071 227" fill="none" stroke="#17273c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 1088 227 L 1107 227" fill="none" stroke="#17273c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 1128 219 L 1142 233" fill="none" stroke="#17273c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <ellipse cx="1115" cy="206" rx="21" ry="21" fill="#fff1ae" stroke="#17273c" stroke-width="4" />
+    <path d="M 1105 206 Q 1105 196 1115 196" fill="none" stroke="#d89b00" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+  </g>
+  <text x="1100" y="274" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Searcher</text>
+  <g transform="translate(0.5,0.5)">
+    <rect x="332" y="550" width="76" height="32" rx="5" ry="5" fill="#acd4ff" stroke="#17273c" stroke-width="3.5" />
+    <rect x="332" y="527" width="76" height="32" rx="5" ry="5" fill="#ffffff" stroke="#17273c" stroke-width="3.5" />
+    <rect x="332" y="504" width="76" height="32" rx="5" ry="5" fill="#ffffff" stroke="#17273c" stroke-width="3.5" />
+    <rect x="339" y="511" width="19" height="18" rx="3" ry="3" fill="#ffcc36" stroke="#17273c" stroke-width="2.6" />
+    <path d="M 366 515 L 397 515" fill="none" stroke="#17273c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 366 524 L 385 524" fill="none" stroke="#5d7188" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+  </g>
+  <text x="370" y="624" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Validator pool</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 740 500 L 780 515 L 780 539 Q 780 572 740 590 Q 700 572 700 539 L 700 515 Z" fill="#acd4ff" stroke="#17273c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 740 510 L 771 522 L 771 540 Q 771 565 740 580 Q 709 565 709 540 L 709 522 Z" fill="#ffffff" stroke="#17273c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 722 544 L 735 557 L 759 531" fill="none" stroke="#08776b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+  </g>
+  <text x="740" y="624" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Validator</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 1100 500 L 1141 522 L 1141 568 L 1100 590 L 1059 568 L 1059 522 Z" fill="#ffffff" stroke="#17273c" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 1100 544 L 1141 522 L 1141 568 L 1100 590 Z" fill="#8fe3cd" stroke="#17273c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <path d="M 1059 522 L 1100 500 L 1141 522 L 1100 544 Z" fill="#d5f7eb" stroke="#17273c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+    <ellipse cx="1125" cy="566" rx="20" ry="20" fill="#08776b" stroke="#ffffff" stroke-width="3.3" />
+    <path d="M 1116 566 L 1123 573 L 1135 559" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" />
+  </g>
+  <text x="1100" y="624" fill="#17273C" font-size="25" text-anchor="middle" font-weight="bold">Sealed block</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 100 145 L 100 85 Q 100 75 110 75 L 730 75 Q 740 75 740 85 L 740 134.65" fill="none" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 740 141.65 L 736.5 134.65 L 743.5 134.65 Z" fill="#17273c" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="420" y="53" fill="#17273C" font-size="23" text-anchor="middle" font-weight="bold">Direct submission</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 170 195 L 279.65 195" fill="none" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 286.65 195 L 279.65 198.5 L 279.65 191.5 Z" fill="#17273c" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="230" y="173" fill="#304860" font-size="22" text-anchor="middle">Signed tx</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 450 175 L 634.65 175" fill="none" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 641.65 175 L 634.65 178.5 L 634.65 171.5 Z" fill="#17273c" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="550" y="153" fill="#17273C" font-size="22" text-anchor="middle" font-weight="bold">Ordinary tx</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 450 235 L 634.65 235" fill="none" stroke="#245fa3" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 641.65 235 L 634.65 238.5 L 634.65 231.5 Z" fill="#245fa3" stroke="#245fa3" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="550" y="213" fill="#245FA3" font-size="22" text-anchor="middle" font-weight="bold">Private tx</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 1020 175 L 845.35 175" fill="none" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 838.35 175 L 845.35 171.5 L 845.35 178.5 Z" fill="#17273c" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="930" y="153" fill="#17273C" font-size="22" text-anchor="middle" font-weight="bold">Bundle</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 835 235 L 1009.65 235" fill="none" stroke="#08776b" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 1016.65 235 L 1009.65 238.5 L 1009.65 231.5 Z" fill="#08776b" stroke="#08776b" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="930" y="212" fill="#08776B" font-size="20" text-anchor="middle" font-weight="bold">Signed SubBlocks</text>
+  <text x="930" y="277" fill="#08776B" font-size="20" text-anchor="middle">~20 ms tick</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 370 285 L 370 484.65" fill="none" stroke="#956100" stroke-width="3" stroke-miterlimit="10" stroke-dasharray="9 9" />
+    <path d="M 370 491.65 L 366.5 484.65 L 373.5 484.65 Z" fill="#956100" stroke="#956100" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="195" y="374" fill="#956100" font-size="22" text-anchor="middle" font-weight="bold">Fallback on missing ACK</text>
+  <text x="195" y="401" fill="#956100" font-size="22" text-anchor="middle" font-weight="bold">or inclusion timeout</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 470 545 L 649.65 545" fill="none" stroke="#956100" stroke-width="3" stroke-miterlimit="10" stroke-dasharray="9 9" />
+    <path d="M 656.65 545 L 649.65 548.5 L 649.65 541.5 Z" fill="#956100" stroke="#956100" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="560" y="523" fill="#956100" font-size="22" text-anchor="middle" font-weight="bold">Local build</text>
+  <text x="560" y="587" fill="#956100" font-size="20" text-anchor="middle">No live permit</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 780 285 L 780 484.65" fill="none" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 780 491.65 L 776.5 484.65 L 783.5 484.65 Z" fill="#17273c" stroke="#17273c" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 700 495 L 700 295.35" fill="none" stroke="#245fa3" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 700 288.35 L 703.5 295.35 L 696.5 295.35 Z" fill="#245fa3" stroke="#245fa3" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="620" y="388" fill="#245FA3" font-size="22" text-anchor="middle" font-weight="bold">Permit</text>
+  <text x="905" y="383" fill="#17273C" font-size="22" text-anchor="middle" font-weight="bold">Full candidate</text>
+  <text x="905" y="412" fill="#5D7188" font-size="20" text-anchor="middle">with permit proof</text>
+  <g transform="translate(0.5,0.5)">
+    <path d="M 820 545 L 999.65 545" fill="none" stroke="#08776b" stroke-width="3" stroke-miterlimit="10" />
+    <path d="M 1006.65 545 L 999.65 548.5 L 999.65 541.5 Z" fill="#08776b" stroke="#08776b" stroke-width="3" stroke-miterlimit="10" />
+  </g>
+  <text x="915" y="523" fill="#08776B" font-size="22" text-anchor="middle" font-weight="bold">Verify &amp; seal</text>
+  <text x="1100" y="657" fill="#5D7188" font-size="20" text-anchor="middle">200 ms target</text>
 </svg>

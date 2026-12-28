@@ -10,7 +10,7 @@ New L1 is designed for open, auditable MEV and low-latency trading. Searchers ca
 
 New L1 has no global mempool. Direct routing removes the wait for network-wide transaction propagation from the path to the builder. An RPC node accepts ordinary submissions into its local pool. When Gateway ingress is configured, the node wakes its delivery worker and returns the transaction hash. The worker delivers the transaction asynchronously over prewarmed HTTP/2 connections. Bounded batching and separate submission and block-production connections keep a block build from holding up new transactions. The Gateway packs incrementally on a configurable 20 or 50 ms tick and can emit early when enough bytes accumulate. Subscribers can observe the prefix ahead of the target 200 ms block interval. These are packing and block intervals. A user's time to inclusion also depends on network transit, nonce readiness, capacity and the permit deadline.
 
-![Wallet and searcher flow through RPC routing, TEE SubBlocks, validator fallback, and on-chain settlement](../../assets/newl1-mev.svg)
+![Wallet and searcher submissions, signed SubBlocks, validator fallback, and block sealing](../../assets/newl1-mev.svg)
 
 ## Choosing a submission path
 
