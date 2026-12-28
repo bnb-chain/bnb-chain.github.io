@@ -3048,7 +3048,7 @@
 <p>This guide covers everything you need to complete the recovery successfully.</p>
 <h2 id="what-is-this-tool">What Is This Tool?<a class="headerlink" href="#what-is-this-tool" title="Link to this section">¶</a></h2>
 <p>The Token Recover Self-Service Tool is an open-source, locally-run web application that lets you recover BEP2 and BEP8 tokens stranded on the BNB Beacon Chain and move them to your BNB Smart Chain (BSC) address — without relying on any third-party custodial service.</p>
-<p>Because the tool runs entirely in your browser from your own machine, your private keys and signatures never leave your device.</p>
+<p>The app runs locally, and your wallet signs the recovery message on your device. Your private keys and seed phrase stay in your wallet. When you click <strong>Get Approval</strong> in Step 3, the tool sends the recovery signature, the Beacon Chain public key, the token symbol, and the BSC destination address to the BNB Chain approval server.</p>
 <h2 id="what-you-will-need-before-you-start">What You Will Need Before You Start<a class="headerlink" href="#what-you-will-need-before-you-start" title="Link to this section">¶</a></h2>
 <p>Before beginning, make sure you have the following:</p>
 <ul>
@@ -3109,12 +3109,12 @@
 <p>If the signature returned by your wallet does not start with <code>0x</code>, add the <code>0x</code> prefix manually before proceeding.</p>
 <h3 id="step-3-submit-for-approval-get-merkle-proof">Step 3 — Submit for Approval (Get Merkle Proof)<a class="headerlink" href="#step-3-submit-for-approval-get-merkle-proof" title="Link to this section">¶</a></h3>
 <p>With the signature and public key from Step 2 in hand, click <strong>Get Approval</strong>.</p>
-<p>The tool submits your signed data to the BNB Chain approval server, which validates your ownership and returns:</p>
+<p>The tool sends the token symbol, Beacon Chain public key, recovery signature, and BSC destination address to the BNB Chain approval server. The server validates the request and returns:</p>
 <ul>
 <li><code>proofs</code> — a list of Merkle proof hashes</li>
 <li><code>approval_signature</code> — the server’s countersignature authorising the recovery</li>
 </ul>
-<p>These values are automatically populated in the tool. You do not need to copy or store them manually — they carry through to Step 4 automatically.</p>
+<p>Approval is off-chain. The BSC transaction is submitted in Step 4. These values are automatically populated in the tool. You do not need to copy or store them manually — they carry through to Step 4 automatically.</p>
 <p>If this step returns an error, double-check that the token symbol and BSC address match exactly what you entered in Step 2. Symbol casing matters.</p>
 <h3 id="step-4-build-the-recover-payload-and-submit-on-chain-bnb-smart-chain-wallet">Step 4 — Build the Recover Payload and Submit On-Chain (BNB Smart Chain Wallet)<a class="headerlink" href="#step-4-build-the-recover-payload-and-submit-on-chain-bnb-smart-chain-wallet" title="Link to this section">¶</a></h3>
 <p>This is the final step. Click <strong>Build Recover Payload</strong>.</p>
@@ -3140,7 +3140,7 @@
 <li>Set the gas limit to at least <strong>1,000,000</strong>.</li>
 <li>Confirm the transaction in your wallet.</li>
 </ol>
-<p>Once the transaction is confirmed on-chain, your tokens will appear in your BSC wallet.</p>
+<p>A successful <code>recover</code> transaction on BSC Mainnet starts a <strong>7-day on-chain lock</strong>. After the lock ends, allow <strong>about 23 additional days</strong> for the automated withdrawal service to send the tokens to your BSC destination address. The expected wait is <strong>about 30 days in total</strong>. Do not submit a duplicate recovery request while waiting. See the <a href="https://github.com/bnb-chain/token-recover-self-service-tools#step-by-step-recovery-example-bnb-chain-mainnet">Mainnet recovery example</a>.</p>
 <p>Both the owner signature and the approval signature must start with <code>0x</code>. If either is missing the prefix, add it before submitting.</p>
 <h2 id="two-wallets-are-involved-key-distinction">Two Wallets Are Involved — Key Distinction<a class="headerlink" href="#two-wallets-are-involved-key-distinction" title="Link to this section">¶</a></h2>
 <table>
@@ -3189,7 +3189,7 @@ Confirm your gas limit is set to 1,000,000 or higher. Ensure your BSC wallet has
 Some wallet implementations omit the <code>0x</code> prefix. Prepend <code>0x</code> to the signature string before using it in Step 3 or Step 4.</p>
 <h2 id="security-reminders">Security Reminders<a class="headerlink" href="#security-reminders" title="Link to this section">¶</a></h2>
 <ul>
-<li>This tool runs entirely in your local browser. Your private key is never transmitted.</li>
+<li>Your wallet signs locally. Step 3 sends the recovery signature and request details to the approval server. Your private keys and seed phrase stay in your wallet.</li>
 <li>Always clone the repository directly from <a href="https://github.com/bnb-chain/token-recover-self-service-tools">https://github.com/bnb-chain/token-recover-self-service-tools</a> — do not use third-party mirrors or modified copies.</li>
 <li>BNB Chain will never ask you to share your private key or seed phrase to complete a recovery.</li>
 <li>Report any security vulnerabilities via the repository’s Security Policy — do not open a public GitHub issue.</li>
@@ -3240,7 +3240,7 @@ Some wallet implementations omit the <code>0x</code> prefix. Prepend <code>0x</c
 <li>Select token, enter amount and BSC destination address → sign message with Beacon Chain wallet</li>
 <li>Submit signed data → receive Merkle proof and approval signature from server</li>
 <li>Build payload → call the <code>recover</code> function on the BSC contract with your BSC wallet</li>
-<li>Confirm transaction on-chain → tokens arrive in your BSC wallet</li>
+<li>Verify that the Mainnet recovery transaction succeeded → allow about 30 days for automatic delivery (7-day lock plus about 23 days of processing)</li>
 </ol>
 <p>For the latest updates and known issues, refer to the <a href="https://github.com/bnb-chain/token-recover-self-service-tools">GitHub repository</a>.</p>
 <p>For the complete sunset timeline, refer to the <a href="../token-recovery-sunset-plan/">Token Recovery Tool Sunset Plan</a>.</p></div>
@@ -3264,7 +3264,7 @@ Some wallet implementations omit the <code>0x</code> prefix. Prepend <code>0x</c
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 29, 2026 11:10:55 UTC">June 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 05:29:56 UTC">December 28, 2026</span>
   </span>
 
     
