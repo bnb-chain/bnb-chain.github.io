@@ -1757,9 +1757,12 @@ Applies to: BSC
 
 ### Which reth-bsc version should node operators use?
 
-As of November 13, 2026, the recommended version for BSC mainnet and testnet reth-bsc operators is **v0.1.4-hotfix**. Upgrade as soon as possible and restart the node. This release fixes an upstream issue that could produce an incorrect state root in the legacy calculation path. The fix does not require a database migration or a hardfork.
+Use the Reth-BSC release for the network your node runs:
 
-Check the [latest releases and upgrade instructions](https://github.com/bnb-chain/reth-bsc/releases) for newer versions, and see the [v0.1.4-hotfix release notes](https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4-hotfix) for details.
+- **BSC mainnet:** The current release is [Reth-BSC v1.0.0](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0). If you operate a validator, review the MEV builder admission configuration in the release notes before upgrading.
+- **BSC Chapel testnet (chain ID 97):** [Reth-BSC v1.0.1](https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1) is required for the Hooke hard fork, which activated on December 21, 2026 at 06:30 UTC. If your Chapel node still runs an older release, upgrade and restart it.
+
+Check the [BSC-Reth release and hard fork roadmap](https://docs.bnbchain.org/announce/roadmap/#bsc-reth) for the current version and upgrade status on each network.
 
 ---
 

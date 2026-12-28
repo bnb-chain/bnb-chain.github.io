@@ -1307,8 +1307,12 @@
   <h1>Which reth-bsc version should node operators use? - BSC FAQs</h1>
 
 <div><h3 id="which-reth-bsc-version-should-node-operators-use">Which reth-bsc version should node operators use?<a class="headerlink" href="#which-reth-bsc-version-should-node-operators-use" title="Link to this section">¶</a></h3>
-<p>As of November 13, 2026, the recommended version for BSC mainnet and testnet reth-bsc operators is <strong>v0.1.4-hotfix</strong>. Upgrade as soon as possible and restart the node. This release fixes an upstream issue that could produce an incorrect state root in the legacy calculation path. The fix does not require a database migration or a hardfork.</p>
-<p>Check the <a href="https://github.com/bnb-chain/reth-bsc/releases">latest releases and upgrade instructions</a> for newer versions, and see the <a href="https://github.com/bnb-chain/reth-bsc/releases/tag/v0.1.4-hotfix">v0.1.4-hotfix release notes</a> for details.</p>
+<p>Use the Reth-BSC release for the network your node runs:</p>
+<ul>
+<li><strong>BSC mainnet:</strong> The current release is <a href="https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0">Reth-BSC v1.0.0</a>. If you operate a validator, review the MEV builder admission configuration in the release notes before upgrading.</li>
+<li><strong>BSC Chapel testnet (chain ID 97):</strong> <a href="https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.1">Reth-BSC v1.0.1</a> is required for the Hooke hard fork, which activated on December 21, 2026 at 06:30 UTC. If your Chapel node still runs an older release, upgrade and restart it.</li>
+</ul>
+<p>Check the <a href="https://docs.bnbchain.org/announce/roadmap/#bsc-reth">BSC-Reth release and hard fork roadmap</a> for the current version and upgrade status on each network.</p>
 <hr>
 <p>Applies to: reth-bsc nodes</p></div>
 
@@ -1331,7 +1335,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 13, 2026 03:16:39 UTC">November 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 04:36:25 UTC">December 28, 2026</span>
   </span>
 
     
