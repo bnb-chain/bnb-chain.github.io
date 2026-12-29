@@ -47,3 +47,4 @@ title: "Frequently Asked Questions"
 - [Reth-BSC disables eth_callBundle to avoid unnecessary RPC resource contention](./reth-bsc-disables-eth_callbundle-to-avoid-unnecessary-rpc-resource-contention.md)
 - [Reth-BSC live sync stalls after unexpected withdrawals root](./reth-bsc-live-sync-stalls-after-unexpected-withdrawals-root.md)
 - [Reth-BSC advertises a stale ForkId during network startup](./reth-bsc-advertises-a-stale-forkid-during-network-startup.md)
+- [Snapshot keeps stale `recent_fork_hashes` forever after the validator set shrinks](./snapshot-keeps-stale-recent_fork_hashes-forever-after-the-validator-set-shrinks.md)
