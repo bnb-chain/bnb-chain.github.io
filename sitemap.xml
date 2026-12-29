@@ -978,7 +978,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/</loc>
@@ -1085,6 +1085,10 @@
          <lastmod>2026-11-09</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/snapshot-keeps-stale-recent_fork_hashes-forever-after-the-validator-set-shrinks/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
@@ -1126,7 +1130,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
