@@ -36,3 +36,5 @@ NodeReal supports the opBNB network, you can create your free opBNB RPC endpoint
 *To use the above private RPC endpoint, make sure to login to [MegaNode service](https://nodereal.io/meganode) and create your private endpoints.*
 
 If you need higher RPC rate limits, you can purchase a [MegaNode plan](https://docs.nodereal.io/docs/pricing-plan) from NodeReal.
+
+[Allnodes](https://www.allnodes.com/pricing/opbnb) offers dedicated opBNB full nodes with a private RPC endpoint.
