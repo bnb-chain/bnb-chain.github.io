@@ -32,7 +32,7 @@ To configure your wallet to work with opBNB, you will need to add both the BNB s
    *Testnet*
 
    - Network Name: opBNB Testnet
-   - RPC URL: [https://opbnb-testnet-rpc.bnbchain.org](https://opbnb-testnet-rpc.bnbchain.org)
+   - RPC URL: [https://opbnb-testnet.publicnode.com](https://opbnb-testnet.publicnode.com)
    - ChainID: 5611
    - Symbol: tBNB
    - Explorer: [http://testnet.opbnbscan.com/](http://testnet.opbnbscan.com/)
@@ -40,7 +40,7 @@ To configure your wallet to work with opBNB, you will need to add both the BNB s
    *Mainnet*
 
    - Network Name: opBNB Mainnet
-   - RPC URL: [https://opbnb-mainnet-rpc.bnbchain.org ](https://opbnb-mainnet-rpc.bnbchain.org)
+   - RPC URL: [https://opbnb.publicnode.com ](https://opbnb.publicnode.com)
    - ChainID: 204
    - Symbol: BNB
    - Explorer: [http://opbnbscan.com/](http://opbnbscan.com/)

@@ -157,7 +157,7 @@ Inside the contracts directory, create a new file named `HelloWorld.sol` and add
           provider: () =>
             new HDWalletProvider(
               mnemonic,
-              `https://opbnb-testnet-rpc.bnbchain.org`
+              `https://opbnb-testnet.publicnode.com`
             ),
           network_id: 5611,
           confirmations: 3,
