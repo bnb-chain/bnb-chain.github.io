@@ -68,6 +68,7 @@ nav:
     - "BSC v1.8.2-hotfix": "./announce/bsc-v182-hotfix.md"
     - "Reth-BSC v0.1.4-hotfix": "./announce/reth-bsc-v014-hotfix.md"
     - "opBNB v0.5.6": "./announce/opbnb-v056.md"
+    - "BSC Mainnet Mandatory v1.8.3 Upgrade for Validators": "./announce/bsc-mainnet-mandatory-v183-upgrade-for-validators.md"
     # <<< SuperIntern announcements nav <<<
     - Upcoming:
       - Hooke Hard Fork (BSC Mainnet): ./announce/hooke-bsc.md
