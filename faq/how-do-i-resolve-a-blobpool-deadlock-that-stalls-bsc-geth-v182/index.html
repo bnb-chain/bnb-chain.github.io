@@ -1274,6 +1274,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#current-mainnet-validator-requirement-checked-december-30-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Mainnet validator requirement (checked December 30, 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#problem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1285,10 +1296,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resolution" class="md-nav__link">
+  <a href="#historical-fix-release" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resolution
+        Historical fix release
       
     </span>
   </a>
@@ -1342,11 +1353,13 @@
   <h1>How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2? - BSC FAQs</h1>
 
 <div><h3 id="how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182">How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?<a class="headerlink" href="#how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182" title="Link to this section">¶</a></h3>
+<h3 id="current-mainnet-validator-requirement-checked-december-30-2026">Current Mainnet validator requirement (checked December 30, 2026)<a class="headerlink" href="#current-mainnet-validator-requirement-checked-december-30-2026" title="Link to this section">¶</a></h3>
+<p>All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the <a href="https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/">official mainnet announcement</a>. Nodes with MEV disabled require no additional MEV configuration. Do not use an older release mentioned in a historical case as the current Mainnet validator upgrade target.</p>
 <h3 id="problem">Problem<a class="headerlink" href="#problem" title="Link to this section">¶</a></h3>
 <p>BSC Mainnet operators reported that Geth v1.8.2 nodes stopped importing blocks and that RPC calls touching the transaction pool could hang. The reported deadlock involves BlobPool transaction events being sent while the pool lock is held, together with the transaction announcement path waiting for metadata from that pool.</p>
-<h3 id="resolution">Resolution<a class="headerlink" href="#resolution" title="Link to this section">¶</a></h3>
-<p>The official <strong>v1.8.2-hotfix</strong> release includes the BlobPool deadlock fix. It sends transaction events after releasing the pool lock in both Add and Reset. The release is recommended especially for public P2P node operators.</p>
-<p>Download the appropriate binary from the <a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix">official v1.8.2-hotfix release</a>, verify its published SHA-256 checksum, replace the binary, and restart the node. Confirm that block synchronization and the affected RPC calls resume; a completed upgrade alone is not evidence that a particular node has recovered.</p>
+<h3 id="historical-fix-release">Historical fix release<a class="headerlink" href="#historical-fix-release" title="Link to this section">¶</a></h3>
+<p>The official <strong>v1.8.2-hotfix</strong> release includes the BlobPool deadlock fix. It sends transaction events after releasing the pool lock in both Add and Reset. At that time, the release was recommended especially for public P2P node operators.</p>
+<p>The historical upgrade used the appropriate binary from the <a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix">official v1.8.2-hotfix release</a>; for any upgrade verify its published SHA-256 checksum and use the current applicable release and service procedure. Confirm that block synchronization and the affected RPC calls resume; a completed upgrade alone is not evidence that a particular node has recovered.</p>
 <h3 id="references">References<a class="headerlink" href="#references" title="Link to this section">¶</a></h3>
 <ul>
 <li><a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix">Official release notes and downloads</a></li>
@@ -1375,7 +1388,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 12:21:51 UTC">December 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 12:14:42 UTC">December 30, 2026</span>
   </span>
 
     

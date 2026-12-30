@@ -982,7 +982,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/</loc>
@@ -1014,7 +1014,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-resolve-a-blobpool-deadlock-that-stalls-bsc-geth-v182/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/how-do-i-update-my-validator-nodes-profile-name-logo-and-contact-information/</loc>
@@ -1038,7 +1038,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/is-bsc-v182-hotfix-mandatory-and-how-should-i-assess-upgrade-urgency/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/is-there-a-testnet-version-of-the-propamm-console-available/</loc>
@@ -1093,6 +1093,10 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
+         <loc>https://docs.bnbchain.org/faq/suspicious-wbnb-contract-upgradetoandcall-transaction-analysis/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://docs.bnbchain.org/faq/v100-minimal-node-cannot-restart-after-80-min-uptime-bsc-startup-recovery-missin/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
@@ -1106,11 +1110,11 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/what-should-i-do-when-bsc-legacy-sync-repeatedly-hits-the-request-tracker-limit/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/when-is-the-deadline-for-the-bsc-v182-mainnet-jenner-hardfork-upgrade/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet/</loc>
@@ -1118,7 +1122,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/where-can-i-find-the-current-bsc-mev-sentry-release-and-configure-grpc/</loc>
-         <lastmod>2026-11-23</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/where-does-the-bnb-reserve-for-quiet-mode-come-from-and-how-are-council-signers/</loc>
@@ -1134,7 +1138,7 @@
     </url>
     <url>
          <loc>https://docs.bnbchain.org/faq/bsc/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.bnbchain.org/join-ecosystem/</loc>
