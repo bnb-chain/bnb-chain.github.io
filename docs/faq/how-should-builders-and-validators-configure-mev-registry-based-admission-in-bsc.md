@@ -4,6 +4,9 @@ title: "How should builders and validators configure MEV registry-based admissio
 
 ### How should builders and validators configure MEV registry-based admission in BSC Geth?
 
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. The registry configuration details below remain applicable.
+
 ### MEV payment lane errors
 In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check. Absence of a payment lane error does not establish a builder registration problem.
 
