@@ -94,9 +94,9 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-board">
 <a class="si-board__card si-board__card--next" href="#bsc-geth">
 <span class="si-board__client">BSC (geth)</span>
-<span class="si-board__row"><span>Run</span><strong>v1.8.2-hotfix</strong></span>
-<span class="si-board__row"><span>Next</span><strong>v1.8.3</strong></span>
-<span class="si-board__count">Testnet only · mainnet date to be announced</span>
+<span class="si-board__row"><span>Mainnet full nodes</span><strong>v1.8.2-hotfix</strong></span>
+<span class="si-board__row"><span>Next for mainnet validators</span><strong>v1.8.3</strong></span>
+<span class="si-board__count">Mandatory for mainnet validators by 3 Jan 2027 · Chapel Testnet: Hooke activated</span>
 </a>
 <a class="si-board__card si-board__card--next" href="#bsc-reth">
 <span class="si-board__client">BSC-Reth</span>
@@ -120,6 +120,14 @@ View client versions, upcoming network upgrades, and release history. Browse [al
 <div class="si-tl__card" markdown="1">
 <div class="si-tl__head"><span class="si-tl__version">Version to be announced</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge si-badge--fork">Hooke Hard Fork</span></div>
 <div class="si-tl__links" markdown="span">[Announcement](./hooke-bsc.md)</div>
+</div>
+</li>
+<li class="si-tl si-tl--upcoming" markdown="1">
+<div class="si-tl__date"><span class="si-tl__network">Mainnet validator upgrade deadline</span><time datetime="2027-01-03">3 Jan 2027</time></div>
+<div class="si-tl__dot"></div>
+<div class="si-tl__card" markdown="1">
+<div class="si-tl__head"><span class="si-tl__version">v1.8.3</span><span class="si-badge si-badge--upcoming">Upcoming</span><span class="si-badge">Release</span><span class="si-badge si-badge--mandatory">Mandatory for mainnet validators</span></div>
+<div class="si-tl__links" markdown="span">[Details](./bsc-mainnet-mandatory-v183-upgrade-for-validators.md) [Release notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3)</div>
 </div>
 </li>
 <li class="si-tl si-tl--activated" markdown="1">
