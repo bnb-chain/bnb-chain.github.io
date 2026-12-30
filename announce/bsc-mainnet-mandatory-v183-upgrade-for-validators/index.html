@@ -2660,15 +2660,15 @@
 </li>
 <li>BSC Geth v1.8.3 release date: <strong>17 Dec 2026</strong></li>
 </ul>
-<p>All BSC mainnet validators must upgrade to BSC Geth v1.8.3 by <strong>January 3, 2027</strong>. The Builder Key Registry takes effect upon this upgrade.</p>
+<p>All BSC Mainnet validators must complete the upgrade to BSC Geth v1.8.3 by <strong>January 3, 2027</strong>. Registry-based builder admission takes effect on upgrade for validators with MEV enabled.</p>
 <h3 id="configuration-changes">Configuration Changes<a class="headerlink" href="#configuration-changes" title="Link to this section">¶</a></h3>
-<p>Before restarting BSC Geth, one admission mode must be configured in the validator’s <code>config.toml</code>. The node will fail to start if this is not set.</p>
+<p>If your validator runs BSC Geth with MEV enabled, configure one of the two admission modes below in <code>config.toml</code> before restarting. An MEV-enabled node will fail to start without a valid admission configuration. If MEV is disabled, no additional MEV configuration is required.</p>
 <p><strong>Local admission:</strong>
 Set <code>ContractAddress</code> under <code>[Eth.Miner.Mev.BuilderRegistry]</code> to <code>0xeE66031cD2E7E2c22C7beA0C67f5C2504e6CDe4b</code>. In this mode, the validator syncs the builder key allowlist directly from the on-chain registry and independently verifies each builder’s key, whether or not MEV Sentry has already verified it. Confirm the initial allowlist sync after restart.</p>
 <p><strong>Delegated admission:</strong>
 Set <code>DelegateAdmissionToSentry = true</code> under <code>[Eth.Miner.Mev]</code>. In this mode, the MEV Sentry checks builder keys before forwarding bids. Ensure only trusted sentries have access to the validator’s MEV JSON-RPC and gRPC endpoints.</p>
 <h3 id="mev-sentry-requirement">MEV Sentry Requirement<a class="headerlink" href="#mev-sentry-requirement" title="Link to this section">¶</a></h3>
-<p>Upgrade MEV Sentry to v1.9.0 before upgrading BSC Geth to v1.8.3. No configuration changes are required for the MEV Sentry upgrade.</p>
+<p>If you use MEV Sentry, upgrade it to v1.9.0 before upgrading BSC Geth to v1.8.3. No configuration changes are required for the MEV Sentry upgrade.</p>
 <h3 id="release-links">Release Links<a class="headerlink" href="#release-links" title="Link to this section">¶</a></h3>
 <ul>
 <li>BSC Geth v1.8.3: <a href="https://github.com/bnb-chain/bsc/releases/tag/v1.8.3">https://github.com/bnb-chain/bsc/releases/tag/v1.8.3</a></li>
@@ -2694,7 +2694,7 @@ Set <code>DelegateAdmissionToSentry = true</code> under <code>[Eth.Miner.Mev]</c
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 04:48:31 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 05:50:16 UTC">December 30, 2026</span>
   </span>
 
     
