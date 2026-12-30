@@ -31,3 +31,23 @@ New L1 predeploys a set of system contracts at genesis, at fixed addresses, cove
 - `TokenHub` and `CrossChainHub` are the New L1 side of the native BSC bridge. They sit at the addresses BSC uses for its own `TokenHub` and `CrossChain` contracts, but run new bridge code. Both are initialized at genesis. Bridge governance runs through the token-weighted `Governor` flow: the `Timelock` calls `CrossChainHub` directly for New L1 bridge actions, and records approvals of BSC bridge actions that the validators and guardians then certify on BSC. New L1 has no separate bridge governance contract and no recovery council.
 - The bridge contracts, `LaneRegistry`, `AccountKeychain`/`SignatureVerifier`, `TEERegistry`, and `PrivacyPool` are New L1–original, with no BNB Smart Chain equivalent.
 - `AccountKeychain` and `SignatureVerifier` are enshrined precompiles (Rust logic compiled directly into the EVM's precompile map) rather than deployed bytecode, which is why they sit in their own reserved address band separate from the deployed system contracts above.
+
+## Precompiles
+
+A precompile has no bytecode. The EVM runs it directly when a call reaches its address. Every precompile address is warm, so a `STATICCALL` or a zero-value `CALL` pays the 100-gas warm access cost plus the precompile's own price. A `CALL` that moves value also pays the usual value-transfer gas. `eth_config` lists the precompiles a node runs under the names in the second column.
+
+### New L1 Precompiles
+
+| Address | `eth_config` name | What it does | Gas |
+|---|---|---|---|
+| `0x66` | `NEWL1_BLS_SIGNATURE_VERIFY` | BLS vote-key signature verification. `StakeHub` calls it when a validator registers a vote key. | [Gas Prices That Differ from Ethereum and BSC](../get-started/migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc) |
+| `0x68` | `NEWL1_DOUBLE_SIGN_EVIDENCE_VERIFY` | Double-sign evidence verification. `SlashIndicator` calls it; applications have no use for it. | [Gas Prices That Differ from Ethereum and BSC](../get-started/migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc) |
+| `0x69` | `NEWL1_KOALABEAR_HASH` | KoalaBear Poseidon2 hash used by the shielded pool. Takes at most 16,384 field elements of 4 bytes each. | 100, plus 1 per input byte including the 12-byte header, plus 1,000 per group of 8 elements, rounded up, with at least one group. For example, 9 elements (48 input bytes) cost 2,148. |
+| `0x6a` | `NEWL1_PRIVACY_NATIVE_BRIDGE` | Used only by the shielded pool inside a native `0x77` transaction. Every other call reverts, so applications can't use it. | 3,000 |
+| `0x70` | `NEWL1_BLOCK_TIMESTAMP_MS` | BEP-706 block timestamp. Ignores calldata and returns the block's Unix time in milliseconds as one 32-byte big-endian word. | 20 |
+| `0x4000` | `NEWL1_ACCOUNT_KEYCHAIN` | `AccountKeychain`, the [account abstraction](../core-concepts/account-abstraction.md) key registry. | Priced per function, plus 2 per 32-byte word of input, rounded up |
+| `0x4001` | `NEWL1_SIGNATURE_VERIFIER` | `SignatureVerifier`, which checks secp256k1, P256, WebAuthn, and keychain-wrapped signatures. | `recover` 3,500, `verify` 12,000, `verifyKeychain` and `verifyKeychainAdmin` 15,000, each plus 2 per 32-byte word of input, rounded up |
+
+### Ethereum Precompiles
+
+New L1 runs Ethereum's Osaka precompile set, including P256VERIFY at `0x100`. ecAdd (`0x06`), ecPairing (`0x08`), and point evaluation (`0x0a`) cost more than on Ethereum. [Gas Prices That Differ from Ethereum and BSC](../get-started/migrate-from-bsc.md#gas-prices-that-differ-from-ethereum-and-bsc) gives their prices.
