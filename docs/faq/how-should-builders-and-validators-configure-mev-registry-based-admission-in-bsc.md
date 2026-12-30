@@ -8,7 +8,7 @@ title: "How should builders and validators configure MEV registry-based admissio
 In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check. Absence of a payment lane error does not establish a builder registration problem.
 
 ### Builder Key Registry and release scope
-The [BSC Geth v1.8.3 release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3) targets BSC Chapel testnet (chain ID 97); it does not schedule Mainnet activation. Registry-based builder admission takes effect on client upgrade, independently of hard fork activation. Nodes with MEV disabled require no additional MEV configuration.
+[BSC Geth v1.8.3](https://github.com/bnb-chain/bsc/releases/tag/v1.8.3) supports registry-based builder admission on BSC Chapel Testnet (chain ID 97) and BSC Mainnet (chain ID 56). The change takes effect when the node upgrades to v1.8.3, independently of Hooke hard fork activation. Geth nodes with MEV enabled must configure an admission mode before restarting. Nodes with MEV disabled require no additional MEV configuration. See the [BSC Mainnet validator upgrade announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/) for the mainnet deadline and registry proxy address.
 
 Obtain the network, chain ID, deployed registry proxy address and matching implementation ABI from the registry administrator, as directed by the [official usage guide](https://github.com/bnb-chain/good-will-alliance/blob/main/contracts/builder-key-registry/docs/usage.md). Use the proxy address, not the implementation address. The source support conversations did not confirm a deployed Chapel address.
 
@@ -25,4 +25,4 @@ Builders should provide their signing addresses, operator name and issue-reporti
 
 ---
 
-Applies to: BSC Chapel Testnet
+Applies to: BSC Mainnet and BSC Chapel Testnet
