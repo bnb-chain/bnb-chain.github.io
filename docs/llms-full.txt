@@ -1711,12 +1711,15 @@ Applies to: Reth-BSC deployments using an ext4 blobstore
 
 ### When is the deadline for the BSC v1.8.2 mainnet Jenner hardfork upgrade?
 
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. Do not use an older release mentioned in a historical case as the current Mainnet validator upgrade target.
+
 The BSC Mainnet Jenner hardfork was scheduled for **December 8, 2026, at 02:30:00 UTC** (Unix timestamp `1796697000`). That scheduled activation time has passed.
 
 ### Who must upgrade?
-All BSC Mainnet node operators, MEV builders, and sentry operators were required to run a Jenner-compatible release before the scheduled activation. **v1.8.2** is the original BSC Geth Jenner compatibility release. **v1.8.2-hotfix** adds the later BlobPool deadlock fix and is recommended, especially for public P2P nodes; its release notes do not establish a separate mandatory hotfix minimum for every node.
+All BSC Mainnet node operators, MEV builders, and sentry operators were required to run a Jenner-compatible release before the scheduled activation. **v1.8.2** is the original BSC Geth Jenner compatibility release. **v1.8.2-hotfix** added the later BlobPool deadlock fix and was recommended at that time, especially for public P2P nodes; its release notes do not establish a separate mandatory hotfix minimum for every node.
 
-If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release. Follow the [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify the binary checksum, and check synchronization after restarting.
+If upgrading from v1.7.x or v1.8.0-alpha, review the v1.8.0-alpha and [v1.8.1 upgrade notes](https://github.com/bnb-chain/bsc/releases/tag/v1.8.1) for removed configuration fields, RPC changes, and MEV gRPC settings. These non-consensus changes can take effect before the hardfork. Other client implementations require their own compatible release. The historical [official hotfix instructions](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix) describe binary replacement; for any current upgrade verify the binary checksum and synchronization after restarting.
 
 ### Do applications need new RPC URLs?
 Jenner does not itself prescribe new third-party RPC URLs. If you use a hosted RPC service, follow your provider's upgrade and endpoint notices; do not treat the hardfork as a guarantee that any particular provider URL will remain available. If you operate the underlying nodes, you must upgrade them.
@@ -1982,7 +1985,10 @@ curl -X POST "http://localhost:8545/" -H "Content-Type: application/json"  --dat
 
 ### Where can I find the current BSC MEV Sentry release and configure gRPC?
 
-Check the [BSC MEV Sentry releases](https://github.com/bnb-chain/bsc-mev-sentry/releases) for the current version and upgrade notes. As of November 23, 2026, v1.8.1 is the latest release.
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. Do not use an older release mentioned in a historical case as the current Mainnet validator upgrade target.
+
+Check the [BSC MEV Sentry releases](https://github.com/bnb-chain/bsc-mev-sentry/releases) for the current version and upgrade notes. v1.8.1 was the latest release as checked on November 23, 2026; it is historical context, not the current upgrade target. As checked December 30, 2026, the official v1.9.0 release adds on-chain BuilderKeyRegistry admission and uses the BSC Mainnet proxy by default. See https://github.com/bnb-chain/bsc-mev-sentry/releases/tag/v1.9.0 for network-specific registry settings.
 
 Version 1.8.1 adds gRPC forwarding for BEP-675 `SendBidBlock` between the builder, MEV Sentry and validator. The existing JSON-RPC APIs remain supported. To enable gRPC, configure `GRPCListenAddr` for the sentry endpoint and `GRPCURL` for each target validator, as described in the [v1.8.1 release notes](https://github.com/bnb-chain/bsc-mev-sentry/releases/tag/v1.8.1).
 
@@ -2095,13 +2101,16 @@ Applies to: BC Fusion / BEP-333
 
 ### How do I resolve a BlobPool deadlock that stalls BSC Geth v1.8.2?
 
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. Do not use an older release mentioned in a historical case as the current Mainnet validator upgrade target.
+
 ### Problem
 BSC Mainnet operators reported that Geth v1.8.2 nodes stopped importing blocks and that RPC calls touching the transaction pool could hang. The reported deadlock involves BlobPool transaction events being sent while the pool lock is held, together with the transaction announcement path waiting for metadata from that pool.
 
-### Resolution
-The official **v1.8.2-hotfix** release includes the BlobPool deadlock fix. It sends transaction events after releasing the pool lock in both Add and Reset. The release is recommended especially for public P2P node operators.
+### Historical fix release
+The official **v1.8.2-hotfix** release includes the BlobPool deadlock fix. It sends transaction events after releasing the pool lock in both Add and Reset. At that time, the release was recommended especially for public P2P node operators.
 
-Download the appropriate binary from the [official v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix), verify its published SHA-256 checksum, replace the binary, and restart the node. Confirm that block synchronization and the affected RPC calls resume; a completed upgrade alone is not evidence that a particular node has recovered.
+The historical upgrade used the appropriate binary from the [official v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix); for any upgrade verify its published SHA-256 checksum and use the current applicable release and service procedure. Confirm that block synchronization and the affected RPC calls resume; a completed upgrade alone is not evidence that a particular node has recovered.
 
 ### References
 - [Official release notes and downloads](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix)
@@ -2117,11 +2126,14 @@ Applies to: BSC Geth v1.8.2
 
 ### What should I do when BSC legacy sync repeatedly hits the request tracker limit?
 
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. Do not use an older release mentioned in a historical case as the current Mainnet validator upgrade target.
+
 ### Reported behavior
 A BSC Geth v1.8.2 report describes legacy synchronization repeatedly failing with `request limit reached` and `Request tracker exceeded allowance`. A full per-peer tracker can prevent new sync requests while the peer remains eligible for selection. The original cause of the accumulated requests is unconfirmed.
 
-### Recommended mitigation
-A maintainer recommends trying the official [v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix). Follow its binary replacement and restart procedure, then verify synchronization progress. Its history-sync selection change can reduce repeated selection of the same source in the conditions described in [PR #3842](https://github.com/bnb-chain/bsc/pull/3842); it does not guarantee that a tracker-saturated peer cannot be selected again.
+### Historical maintainer mitigation (December 2026 report)
+At the time of the report, a maintainer recommended trying the official [v1.8.2-hotfix release](https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix). That historical recommendation used binary replacement and restart; verify synchronization progress after any upgrade. Its history-sync selection change can reduce repeated selection of the same source in the conditions described in [PR #3842](https://github.com/bnb-chain/bsc/pull/3842); it does not guarantee that a tracker-saturated peer cannot be selected again.
 
 For an affected node you administer, the report describes a local Geth console workaround: inspect `admin.peers`, identify the affected peer, and call `admin.removePeer` with that peer's full enode URL. If static-peer configuration or reconnect automation reintroduces it, update that configuration as appropriate. Peer cleanup is asynchronous; check the logs and block height afterward.
 
@@ -2133,7 +2145,6 @@ As of December 4, 2026, [PR #3876](https://github.com/bnb-chain/bsc/pull/3876), 
 ---
 
 Applies to: BSC Geth legacy history sync; reported on v1.8.2
-
 
 ## Does the BSC v1.8.2-hotfix apply to both Mainnet and Testnet? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/does-the-bsc-v182-hotfix-apply-to-both-mainnet-and-testnet/
@@ -2179,8 +2190,11 @@ Applies to: BSC Geth v1.8.2-hotfix
 
 ### Is BSC v1.8.2-hotfix mandatory, and how should I assess upgrade urgency?
 
-### Answer
-The v1.8.2-hotfix release is recommended, especially for public P2P nodes. It fixes a BlobPool deadlock that can block transaction processing and stall synchronization.
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. This current validator requirement supersedes using the historical hotfix recommendation below as a current upgrade target.
+
+### Historical v1.8.2-hotfix guidance
+At the time of the source case, the v1.8.2-hotfix release was recommended, especially for public P2P nodes. It fixes a BlobPool deadlock that can block transaction processing and stall synchronization.
 
 First identify the node role, current client version, symptoms, and whether the node exposes RPC or P2P services to the public internet. Do not assume that a validator or a non-public node can safely defer an upgrade. In the source support case, the engineer asked whether the affected node was an RPC node and said publicly exposed nodes could upgrade; no blanket delay exemption for validators was confirmed.
 
@@ -2355,8 +2369,13 @@ As of December 21, 2026, [BEP-745](https://github.com/bnb-chain/BEPs/pull/745) r
 The current proposal specifies a fixed five-signer Guardian Council wallet with 3-of-5 confirmation. BSC governance appoints or replaces the wallet through an on-chain proposal identifying the wallet address and all five signers. Appointment takes effect when an approved proposal successfully updates the controller. This describes the proposed appointment process; it does not identify an already appointed initial council.
 
 
-## How should builders and validators configure MEV registry-based admission in BSC Geth?
+## How should builders and validators configure MEV registry-based admission in BSC Geth? - BSC FAQs
 > Source: https://docs.bnbchain.org/faq/how-should-builders-and-validators-configure-mev-registry-based-admission-in-bsc/
+
+### How should builders and validators configure MEV registry-based admission in BSC Geth?
+
+### Current Mainnet validator requirement (checked December 30, 2026)
+All BSC Mainnet validators must upgrade to BSC Geth v1.8.3 by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Before restarting Geth with MEV enabled, configure local registry admission or trusted-sentry delegated admission as described in the [official mainnet announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Nodes with MEV disabled require no additional MEV configuration. The registry configuration details below remain applicable.
 
 ### MEV payment lane errors
 In the December 16, 2026 support case, the engineering reply stated that payment lane rejection errors are reported through `mev_reportIssue` and should be visible to the builder. The observation that no such errors were found in the preceding three days was specific to that check. Absence of a payment lane error does not establish a builder registration problem.
@@ -2376,6 +2395,10 @@ See the [Hooke announcement](https://docs.bnbchain.org/announce/hooke-bsc/) for 
 
 ### Builder registration
 Builders should provide their signing addresses, operator name and issue-reporting endpoint URL to the registry administrator. Registry admission applies to both `SendBid` and `SendBidBlock`. Builders should coordinate registration of all active bid-signing addresses with the registry administrator before validators switch to registry-based admission. Verify each address using `isBuilder(address)` on the confirmed proxy. Registration alone does not configure downstream validators or guarantee immediate acceptance.
+
+---
+
+Applies to: BSC Mainnet and BSC Chapel Testnet
 
 ## Archive node: db/ (MDBX) grew from ~4.3 TiB to ~7-12 TiB soon after v1.0.0 upgrade
 > Source: https://docs.bnbchain.org/faq/archive-node-db-mdbx-grew-from-43-tib-to-7-12-tib-soon-after-v100-upgrade/
@@ -2520,3 +2543,23 @@ Sources: [issue #723](https://github.com/bnb-chain/reth-bsc/issues/723) and [PR 
 ---
 
 Applies to: Confirmed on reth-bsc v1.0.1 (287abd0), Chapel; pre-fix develop
+## Suspicious WBNB Contract upgradeToAndCall Transaction Analysis - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/suspicious-wbnb-contract-upgradetoandcall-transaction-analysis/
+
+### Suspicious WBNB Contract upgradeToAndCall Transaction Analysis
+
+### Scope and observed behavior
+The support review of transaction `0xa270a0e7a84c0eb509e8140a7cae80c8310f64b6f749d6030183b6aa399f7a16` found that the `upgradeToAndCall` calldata did not upgrade WBNB or change its code, admin permissions, or funds. WBNB on BSC is not an upgradeable proxy and has no upgrade/admin function. In this zero-value call, the calldata reached its payable fallback and emitted `Deposit(sender, 0)`; an unrecognized selector does not necessarily make a WBNB transaction revert.
+
+### How to assess similar reports
+Check the exact chain, destination contract, transaction value, receipt, logs, and verified contract code. This conclusion applies to the reviewed WBNB call and is not a safety guarantee for another contract or transaction. A genuinely upgradeable contract with insufficient access control needs a separate authorization review.
+
+The reviewed calldata resembled a suspicious takeover probe. Continue monitoring suspicious activity; the reviewed call itself required no WBNB contract upgrade or recovery action.
+
+### Transaction
+https://bscscan.com/tx/0xa270a0e7a84c0eb509e8140a7cae80c8310f64b6f749d6030183b6aa399f7a16
+
+---
+
+Applies to: The reviewed zero-value WBNB transaction on BSC Mainnet
+
