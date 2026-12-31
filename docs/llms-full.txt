@@ -2388,6 +2388,8 @@ Obtain the network, chain ID, deployed registry proxy address and matching imple
 ### Validator admission modes in v1.8.3
 Before restarting an MEV-enabled node, configure one of the following modes. Existing `Builders` entries or `SentryURL` alone are insufficient; without a registry address or delegated admission, the node fails to start.
 
+The engineering reply in the December 2026 support case recommended Local admission as an additional validator-side verification step. Delegated admission uses the same builder-key validation logic at the trusted MEV Sentry. Choose according to your deployment architecture; when the sentry and validator run on the same machine or in a similarly trusted environment, Delegated admission can be considered. This is not a universal recommendation to use Delegated admission for every sentry deployment.
+
 - **Local registry admission:** Set `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` to the confirmed network-specific proxy address. The node begins with an empty registry allowlist and rejects builder bids until the first successful synchronization. It reads `getBuilders()` from finalized on-chain state; the default refresh interval is 10 minutes. A failed refresh retains the last successfully synchronized allowlist. `BuilderRegistry.Enabled` is not a field in the v1.8.3 registry configuration.
 - **Delegated admission:** Set `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` only when a trusted MEV sentry enforces the builder allowlist. Restrict access to the node's MEV JSON-RPC and gRPC endpoints to trusted sentries. This remains a supported mode in v1.8.3; the flag is not obsolete.
 
@@ -2562,4 +2564,26 @@ https://bscscan.com/tx/0xa270a0e7a84c0eb509e8140a7cae80c8310f64b6f749d6030183b6a
 ---
 
 Applies to: The reviewed zero-value WBNB transaction on BSC Mainnet
+
+## Can BSC Geth v1.8.3 reuse chain data from a v1.8.2-hotfix sentry full node? - BSC FAQs
+> Source: https://docs.bnbchain.org/faq/can-bsc-geth-v183-reuse-chain-data-from-a-v182-hotfix-sentry-full-node/
+
+### Can BSC Geth v1.8.3 reuse chain data from a v1.8.2-hotfix sentry full node?
+
+### Confirmed recovery scenario
+In a December 2026 support case, an operator had lost the validator and fallback disks and planned to reuse chain data from a synchronized public BSC full node (a SentryNode). The source ran BSC Geth v1.8.2-hotfix with PBSS and `--pruneancient=true`; the replacement validator would run v1.8.3. The engineering reply confirmed that the data was compatible. This confirms that version/data combination in the reported case; it is not a guarantee for every datadir, storage format or client version, and the conversation did not establish the final recovery outcome.
+
+### Safety and startup checks
+Keep an independent backup and use a consistent offline copy of the chain database. Stop the source cleanly before copying; do not copy a database while it is being written. Confirm the copy is complete before starting the replacement.
+
+Ensure that the old validator and any automated failover or restored image cannot sign concurrently with the replacement. Do not put validator signing keys onto a public sentry. See the [official validator security guidance](https://docs.bnbchain.org/bnb-smart-chain/validator/security/) and [validator risk overview](https://docs.bnbchain.org/bnb-smart-chain/validator/overview/).
+
+Keep block production disabled while checking the replacement's configuration, database health and synchronization through its intended trusted peers. Verify that no competing instance can sign before enabling production. Peer isolation alone does not establish that the node is synchronized. Use version-specific documentation for pruning settings; this case does not establish a migration from `--pruneancient` to another flag.
+
+### v1.8.3 MEV configuration
+Follow the [current mainnet v1.8.3 announcement](https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/). Mainnet validators must upgrade by January 3, 2027. If using MEV Sentry, upgrade it to v1.9.0 first. Configure local registry admission or trusted-sentry delegated admission before restarting an MEV-enabled Geth node. No additional MEV configuration is needed when MEV is disabled. A public full-node SentryNode and the MEV Sentry service are different roles.
+
+---
+
+Applies to: BSC Geth v1.8.x+
 

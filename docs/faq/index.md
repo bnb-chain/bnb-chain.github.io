@@ -49,3 +49,4 @@ title: "Frequently Asked Questions"
 - [Reth-BSC advertises a stale ForkId during network startup](./reth-bsc-advertises-a-stale-forkid-during-network-startup.md)
 - [Snapshot keeps stale `recent_fork_hashes` forever after the validator set shrinks](./snapshot-keeps-stale-recent_fork_hashes-forever-after-the-validator-set-shrinks.md)
 - [Suspicious WBNB Contract upgradeToAndCall Transaction Analysis](./suspicious-wbnb-contract-upgradetoandcall-transaction-analysis.md)
+- [Can BSC Geth v1.8.3 reuse chain data from a v1.8.2-hotfix sentry full node?](./can-bsc-geth-v183-reuse-chain-data-from-a-v182-hotfix-sentry-full-node.md)
