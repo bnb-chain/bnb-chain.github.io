@@ -18,6 +18,8 @@ Obtain the network, chain ID, deployed registry proxy address and matching imple
 ### Validator admission modes in v1.8.3
 Before restarting an MEV-enabled node, configure one of the following modes. Existing `Builders` entries or `SentryURL` alone are insufficient; without a registry address or delegated admission, the node fails to start.
 
+The engineering reply in the December 2026 support case recommended Local admission as an additional validator-side verification step. Delegated admission uses the same builder-key validation logic at the trusted MEV Sentry. Choose according to your deployment architecture; when the sentry and validator run on the same machine or in a similarly trusted environment, Delegated admission can be considered. This is not a universal recommendation to use Delegated admission for every sentry deployment.
+
 - **Local registry admission:** Set `ContractAddress` under `[Eth.Miner.Mev.BuilderRegistry]` to the confirmed network-specific proxy address. The node begins with an empty registry allowlist and rejects builder bids until the first successful synchronization. It reads `getBuilders()` from finalized on-chain state; the default refresh interval is 10 minutes. A failed refresh retains the last successfully synchronized allowlist. `BuilderRegistry.Enabled` is not a field in the v1.8.3 registry configuration.
 - **Delegated admission:** Set `DelegateAdmissionToSentry = true` under `[Eth.Miner.Mev]` only when a trusted MEV sentry enforces the builder allowlist. Restrict access to the node's MEV JSON-RPC and gRPC endpoints to trusted sentries. This remains a supported mode in v1.8.3; the flag is not obsolete.
 
