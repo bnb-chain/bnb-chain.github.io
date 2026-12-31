@@ -341,3 +341,5 @@
 - [Snapshot keeps stale `recent_fork_hashes` forever after the validator set shrinks - BSC FAQs](https://docs.bnbchain.org/faq/snapshot-keeps-stale-recent_fork_hashes-forever-after-the-validator-set-shrinks/): Correct fork-hash snapshot window cleanup after validator-set changes; merged fix and release-verification boundary.
 
 - [Suspicious WBNB Contract upgradeToAndCall Transaction Analysis - BSC FAQs](https://docs.bnbchain.org/faq/suspicious-wbnb-contract-upgradetoandcall-transaction-analysis/): Case-scoped WBNB fallback behavior for a suspicious zero-value upgradeToAndCall probe.
+
+- [Can BSC Geth v1.8.3 reuse chain data from a v1.8.2-hotfix sentry full node? - BSC FAQs](https://docs.bnbchain.org/faq/can-bsc-geth-v183-reuse-chain-data-from-a-v182-hotfix-sentry-full-node/): Case-specific compatibility and safe recovery checks for v1.8.2-hotfix PBSS data reused by v1.8.3.
